@@ -17,6 +17,7 @@
   --milk:#FFF0F5;     /* lait fraise */
   --lilac:#C8B5FF;    /* Polly Pocket */
   --butter:#FFD84A;   /* sticker jaune */
+  --ice:#B9DDEA;      /* bleu Romy */
   --display:"Unbounded","Arial Black",system-ui,sans-serif;
   --serif:"Instrument Serif","Times New Roman",Georgia,serif;
   --body:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -80,10 +81,12 @@ nav>*{pointer-events:auto}
 .kicker{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .kicker b{background:var(--cherry);color:var(--gum);padding:6px 10px;border-radius:999px;font-weight:600}
 h1{margin:0;font:900 clamp(54px,12.5vw,190px)/.86 var(--display);letter-spacing:-.055em;text-wrap:balance}
-h1 .l1{display:block}
+h1 .l1,h1 .l2{display:block}
+h1 .l2 em.pre{margin:0 .14em 0 0}
+h1 .bang{color:var(--milk);font-weight:900;margin-left:.04em}
 h1 .pop{display:inline-flex;color:var(--milk);-webkit-text-stroke:0}
 h1 .pop span{display:inline-block;animation:drop .9s cubic-bezier(.3,1.6,.5,1) both;transition:transform .35s cubic-bezier(.3,2,.5,1)}
-h1 .pop span:nth-child(1){animation-delay:1.35s}h1 .pop span:nth-child(2){animation-delay:1.45s}h1 .pop span:nth-child(3){animation-delay:1.55s}
+h1 .pop span:nth-child(1){animation-delay:1.35s}h1 .pop span:nth-child(2){animation-delay:1.43s}h1 .pop span:nth-child(3){animation-delay:1.51s}h1 .pop span:nth-child(4){animation-delay:1.59s}h1 .pop span:nth-child(5){animation-delay:1.67s}
 h1 .pop span:hover{transform:translateY(-14%) rotate(-8deg) scale(1.08)}
 h1 em{font:italic 400 .62em/1 var(--serif);letter-spacing:-.02em;display:inline-block;transform:rotate(-3deg) translateY(-.1em);margin-left:.12em}
 @keyframes drop{0%{transform:translateY(-110%) scaleY(1.3);opacity:0}60%{transform:translateY(6%) scaleY(.85)}100%{transform:none;opacity:1}}
@@ -138,20 +141,6 @@ body.up .band div{animation-direction:reverse}body.up .band.b div{animation-dire
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips span{font:600 13px/1 var(--body);border:1.5px solid currentColor;padding:8px 12px;border-radius:999px}
 .hint{font:600 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
-
-/* ---------- manifeste ---------- */
-.drip{display:block;width:100%;height:clamp(40px,7vw,90px);margin-top:-1px}
-.manif{background:var(--cherry);color:var(--milk);padding-block:clamp(60px,9vw,130px)}
-.manif .eyebrow{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gum);margin:0 0 24px}
-.manif p.big{margin:0;font:800 clamp(30px,5.4vw,78px)/1.04 var(--display);letter-spacing:-.045em;text-wrap:balance}
-.manif .w{color:color-mix(in srgb,var(--milk) 38%,transparent);transition:color .35s}
-.manif .w.on{color:var(--milk)}
-.manif .w.hl.on{color:var(--gum);font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(40px,6vw,80px)}
-@media (max-width:720px){.facts{grid-template-columns:1fr}}
-.fact{border-top:1.5px solid var(--gum);padding-top:14px}
-.fact b{display:block;font:900 clamp(40px,5vw,64px)/1 var(--display);letter-spacing:-.05em;color:var(--gum)}
-.fact span{font-size:15px;opacity:.85}
 
 /* ---------- la capsule (packaging rechargeable) ---------- */
 .tin{--c1:#FF2D87;--c2:#FFB3CF;position:relative;width:100%;max-width:300px;aspect-ratio:1/1.12;justify-self:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -271,15 +260,20 @@ h2.sec em{font:italic 400 1.05em/1 var(--serif);letter-spacing:-.02em;color:var(
 @keyframes lineIn{from{opacity:0;transform:translateY(8px)}}
 .blow{user-select:none;-webkit-user-select:none;touch-action:none;border:0;cursor:pointer;background:var(--cherry);color:var(--milk);font:900 clamp(18px,2vw,22px)/1 var(--display);padding:22px 30px;border-radius:999px;letter-spacing:-.02em;transition:transform .2s}
 .blow:active{transform:scale(.96)}
-.readout{display:flex;gap:28px;margin-top:22px;flex-wrap:wrap}
+.readout{display:flex;gap:clamp(16px,2.4vw,30px);margin-top:22px;flex-wrap:wrap}
 .readout div{font:600 12px/1.2 var(--body);letter-spacing:.12em;text-transform:uppercase}
-.readout b{display:block;font:900 clamp(32px,4vw,52px)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums;text-transform:none}
+.readout b{display:block;font:900 clamp(28px,3.4vw,46px)/1 var(--display);letter-spacing:-.05em;font-variant-numeric:tabular-nums;text-transform:none}
+.readout b i{font:800 .42em/1 var(--display);font-style:normal;margin-left:.15em;opacity:.65}
+.chrono b{transition:color .2s,transform .2s}
+.chrono.warm b{color:#F5A300}
+.chrono.hot b{color:var(--hot);animation:chronoPulse .28s steps(2,end) infinite}
+@keyframes chronoPulse{0%,100%{transform:none}50%{transform:translateY(-3px) scale(1.04)}}
 .verdict{min-height:1.5em;font:italic 400 clamp(22px,2.4vw,30px)/1.2 var(--serif);margin:18px 0 0}
 
 /* ---------- mur de stickers ---------- */
 .wall{background:var(--hot);color:var(--milk);padding-block:clamp(70px,9vw,120px) 30px;overflow:hidden}
 .wall h2.sec em{color:var(--butter)}
-.board{position:relative;height:clamp(380px,46vw,520px);margin-top:20px}
+.board{position:relative;height:clamp(560px,64vw,720px);margin-top:20px}
 .stk{position:absolute;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;font:900 clamp(16px,2vw,24px)/1 var(--display);letter-spacing:-.03em;padding:16px 22px;
   box-shadow:0 10px 0 -2px #2a061444;transition:box-shadow .2s,scale .2s cubic-bezier(.3,1.8,.5,1)}
 .stk.drag{cursor:grabbing;scale:1.1;box-shadow:0 22px 30px -8px #2a061466;z-index:5}
@@ -287,8 +281,46 @@ h2.sec em{font:italic 400 1.05em/1 var(--serif);letter-spacing:-.02em;color:var(
 .s2{background:var(--milk);color:var(--hot);border-radius:50%;width:9em;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:10px}
 .s3{background:var(--cherry);color:var(--gum);border-radius:12px 40px 12px 40px}
 .s4{background:var(--lilac);color:var(--cherry);border-radius:40px 40px 40px 6px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,3vw,36px)}
-.s5{background:var(--gum);color:var(--cherry);clip-path:polygon(50% 0,61% 32%,98% 35%,68% 57%,79% 91%,50% 71%,21% 91%,32% 57%,2% 35%,39% 32%);width:8.5em;aspect-ratio:1;display:grid;place-items:center;text-align:center;font-size:clamp(13px,1.4vw,17px);padding:0}
+.s5{background:var(--butter);color:var(--cherry);clip-path:polygon(50% 0,61% 32%,98% 35%,68% 57%,79% 91%,50% 71%,21% 91%,32% 57%,2% 35%,39% 32%);width:10.5em;aspect-ratio:1;display:grid;place-items:center;text-align:center;font-size:clamp(12px,1.25vw,15px);padding:0 0 .6em}
+
 .s6{background:var(--milk);color:var(--cherry);border-radius:999px;border:3px dashed var(--cherry)}
+/* planche 02 */
+.stk small{display:block;font:600 10px/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:6px}
+.stk i{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.s7{background:var(--gum);color:var(--cherry);border-radius:999px;border:3px solid var(--cherry);font-size:clamp(14px,1.6vw,20px)}
+.s8{background:var(--butter);color:var(--cherry);border-radius:999px;border:3px solid var(--cherry);font-size:clamp(14px,1.6vw,20px)}
+.s9{background:var(--ice);color:var(--cherry);border-radius:999px;border:3px solid var(--cherry);font-size:clamp(14px,1.6vw,20px)}
+.s10{background:repeating-linear-gradient(-45deg,#FFD6E4 0 9px,#FFC2D6 9px 18px);color:var(--cherry);border-radius:2px;font:800 clamp(14px,1.5vw,19px)/1.25 var(--display);text-align:center;max-width:12em;box-shadow:0 8px 0 -3px #2a061433}
+.s11{background:var(--butter);color:var(--cherry);border:3px solid var(--cherry);border-radius:14px;text-align:center;font-size:clamp(14px,1.6vw,20px);line-height:1.1}
+.s12{background:var(--ice);color:var(--cherry);border-radius:50%;width:8.6em;aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:0;font-size:clamp(13px,1.5vw,18px);border:4px dotted var(--milk)}
+.s12 b{display:block;font-size:1.7em;letter-spacing:-.05em}
+.s13{background:var(--milk);color:var(--cherry);border-radius:14px;font-size:clamp(13px,1.4vw,17px);min-width:11em}
+.s13 u{display:block;height:12px;border-radius:999px;background:var(--gum);margin-top:8px;overflow:hidden;text-decoration:none}
+.s13 u::after{content:"";display:block;height:100%;width:99%;background:var(--hot);border-radius:999px}
+.s14{background:var(--cherry);color:var(--butter);border-radius:999px;font-size:clamp(13px,1.4vw,17px)}
+@media (max-width:760px){
+  .board{height:clamp(760px,185vw,980px)}
+  .stk{font-size:clamp(12px,3.2vw,16px);padding:11px 15px;box-shadow:0 7px 0 -2px #2a061444}
+  .s4{font-size:clamp(19px,5vw,26px)}
+  .s2,.s12{width:7.4em}
+  .s5{width:11.4em;font-size:10px}
+  .s10{max-width:8.4em;font-size:13px}
+  .s13{min-width:9.5em;font-size:12px}
+  .s1{left:2%!important;top:2%!important}
+  .s6{left:32%!important;top:10%!important}
+  .s2{left:60%!important;top:1%!important}
+  .s7{left:2%!important;top:25%!important}
+  .s8{left:40%!important;top:20%!important}
+  .s3{left:44%!important;top:30%!important}
+  .s10{left:62%!important;top:36%!important}
+  .s4{left:3%!important;top:47%!important}
+  .s12{left:26%!important;top:43%!important}
+  .s9{left:44%!important;top:54%!important}
+  .s5{left:66%!important;top:52%!important}
+  .s11{left:2%!important;top:75%!important}
+  .s13{left:30%!important;top:84%!important}
+  .s14{left:58%!important;top:70%!important}
+}
 
 /* ---------- footer ---------- */
 footer{background:var(--cherry);color:var(--milk);overflow:hidden;padding-block:clamp(60px,8vw,110px) 28px}
@@ -399,9 +431,8 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
     <div class="goo" aria-hidden="true"><div class="b"></div><div class="b"></div><div class="b"></div><div class="b"></div><div class="b me" id="me"></div></div>
     <div class="wrap">
       <div class="kicker"><b>Nouveau</b> Chewing-gum bi-goût qui change en bouche</div>
-      <h1><span class="l1">Mâche fort,</span><span class="pop" aria-label="pop"><span>P</span><span>O</span><span>P</span></span><em>plus fort.</em></h1>
+      <h1><span class="l1">T'es in ?</span><span class="l2"><em class="pre">T'es</em><span class="pop" aria-label="Popzy"><span>P</span><span>O</span><span>P</span><span>Z</span><span>Y</span></span><b class="bang">!</b></span></h1>
       <div class="hero-low">
-        <p>Le chewing-gum qui change de goût pendant que tu mâches. Zéro routine, beaucoup d'attitude.</p>
         <a class="cta" href="#saveurs" data-hover>Choisir ma saveur
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
@@ -429,20 +460,6 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
     </div>
   </section>
 
-  <svg class="drip" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true" style="background:var(--stage-last,#C8F0DA)" id="dripTop">
-    <path fill="#2A0614" d="M0 90V30c60 0 70 46 120 46s50-50 110-50 40 64 100 64 60-58 130-58 70 30 130 30 50-44 120-44 60 70 120 70 70-62 140-62 70 38 130 38 60-30 100-30V90z"/>
-  </svg>
-  <section class="manif" id="manifeste">
-    <div class="wrap">
-      <p class="eyebrow">Le manifeste Popzy</p>
-      <p class="big" id="manifText">On ne fait pas des bulles pour faire joli. On fait des bulles pour qu'on nous *regarde.* Un goût qui change d'avis, une gomme qui reste *souple,* et toute l'attitude du monde.</p>
-      <div class="facts">
-        <div class="fact rv"><b>2 goûts</b><span>dans chaque dragée, qui se relaient pendant que tu mâches.</span></div>
-        <div class="fact rv"><b>2 min</b><span>pour passer du premier goût au second. Et la gomme ne durcit jamais.</span></div>
-        <div class="fact rv"><b>10</b><span>dragées par étui. Assez pour partager, pas assez pour tout le monde.</span></div>
-      </div>
-    </div>
-  </section>
 
   <section class="capsule" id="capsule">
     <div class="wrap">
@@ -498,6 +515,8 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
         <div class="readout">
           <div>Ta bulle<b id="now">0 cm</b></div>
           <div>Record<b id="best">0 cm</b></div>
+          <div class="chrono" id="chrono">Ton souffle<b id="time">0,00<i>s</i></b></div>
+          <div>Record souffle<b id="bestT">0,00<i>s</i></b></div>
         </div>
         <p class="verdict" id="verdict" aria-live="polite"></p>
       </div>
@@ -518,14 +537,22 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
   <section class="wall">
     <div class="wrap">
       <h2 class="sec">Décore,<br><em>c'est ton mur.</em></h2>
-      <p class="lede">Attrape les stickers, déplace-les, fais ta compo. Personne ne juge.</p>
+      <p class="lede">Planche 01 et 02. Attrape les stickers, déplace-les, fais ta compo. Personne ne juge.</p>
       <div class="board" id="board">
-        <div class="stk s1" style="left:4%;top:8%;rotate:-8deg">Bulle &gt; drama</div>
-        <div class="stk s2" style="left:62%;top:2%;rotate:10deg">2 goûts<br>100 % audace</div>
-        <div class="stk s3" style="left:30%;top:40%;rotate:4deg">Got chew?</div>
-        <div class="stk s4" style="left:8%;top:62%;rotate:-5deg">hot take</div>
-        <div class="stk s5" style="left:70%;top:52%;rotate:-14deg">Goût surprise</div>
-        <div class="stk s6" style="left:40%;top:8%;rotate:-3deg">Pop it, don't drop it</div>
+        <div class="stk s1" style="left:3%;top:4%;rotate:-8deg">Bulle &gt; drama</div>
+        <div class="stk s2" style="left:66%;top:2%;rotate:10deg">2 goûts<br>100 % audace</div>
+        <div class="stk s3" style="left:46%;top:30%;rotate:4deg">Got chew?</div>
+        <div class="stk s4" style="left:4%;top:54%;rotate:-5deg">hot take</div>
+        <div class="stk s5" style="left:72%;top:52%;rotate:-14deg">Goût surprise</div>
+        <div class="stk s6" style="left:30%;top:2%;rotate:-3deg">Pop it, don't drop it</div>
+        <div class="stk s7" style="left:2%;top:28%;rotate:-6deg">#TeamLou</div>
+        <div class="stk s8" style="left:24%;top:26%;rotate:3deg">#TeamNour</div>
+        <div class="stk s9" style="left:48%;top:56%;rotate:-2deg">#TeamRomy</div>
+        <div class="stk s10" style="left:70%;top:34%;rotate:5deg">Zéro routine,<br><i>beaucoup d'attitude.</i></div>
+        <div class="stk s11" style="left:4%;top:80%;rotate:-7deg">⚠ Attention<br><i>bulle fragile</i></div>
+        <div class="stk s12" style="left:22%;top:50%;rotate:6deg"><span><small>Record</small><b>42 cm</b><i>de bulle</i></span></div>
+        <div class="stk s13" style="left:34%;top:80%;rotate:-3deg">Chargement du drama… 99 %<u></u><small>ne ferme pas la story</small></div>
+        <div class="stk s14" style="left:70%;top:84%;rotate:8deg">✦ Validé par Nour</div>
       </div>
     </div>
   </section>
@@ -613,7 +640,7 @@ else{me.style.left='85%';me.style.top='60%'}
 hero.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=hero.getBoundingClientRect();for(let i=0;i<5;i++){const b=document.createElement('i');b.className='floaty';const s=14+Math.random()*34;b.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left+(Math.random()-.5)*80}px;top:${e.clientY-r.top+(Math.random()-.5)*40}px;animation-delay:${i*.06}s`;hero.appendChild(b);setTimeout(()=>b.remove(),1900)}pop(1.2)});
 
 /* bandes */
-const words1=['Got chew?','Pop','Bi-goût','Toute l\'attitude','Change d\'avis'],words2=['Bulle > drama','Surprise','Deux goûts','Chew club','Pop it'];
+const words1=['La marque','La marque','La marque'],words2=['Notre histoire','Notre histoire','Notre histoire'];
 const fill=(el,w)=>{const h=w.map(t=>`<span>${t}</span>`).join('');el.innerHTML=h+h+h+h};fill($('#m1'),words1);fill($('#m2'),words2);
 
 /* saveurs */
@@ -639,12 +666,6 @@ document.documentElement.style.setProperty('--stage-last',flavors[flavors.length
 function onHS(){const r=hs.getBoundingClientRect();const p=clamp(-r.top/(r.height-innerHeight));const dist=Math.max(0,track.scrollWidth-innerWidth);track.style.transform=`translate3d(${-p*dist}px,0,0)`;
   const idx=Math.min(flavors.length-1,Math.floor(p*flavors.length*0.999));if(idx!==lastIdx){lastIdx=idx;const f=flavors[idx];sticky.style.setProperty('--stage',f.bg);sticky.style.setProperty('--ink',f.ink);hs.style.setProperty('--stage',f.bg);count.textContent=String(idx+1).padStart(2,'0')+' / '+String(flavors.length).padStart(2,'0');if(lastIdx>=0)pop(.8+idx*.1)}}
 
-/* manifeste mot à mot */
-const mt=$('#manifText');
-mt.innerHTML=mt.textContent.split(' ').map(w=>{const hl=/^\*.*\*[.,]?$/.test(w);return `<span class="w${hl?' hl':''}">${w.replace(/\*/g,'')}</span>`}).join(' ');
-const ws=$$('.w',mt);
-function onManif(){const r=mt.getBoundingClientRect();const p=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35));const n=Math.round(p*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))}
-
 /* routine */
 const R=[['8:00','Avant les cours','Menthe Givrée',true],['12:45','Après la cantine','Fraise Frisson',true],['16:30','Sortie du collège','Mangue Sunset',false],['18:30','Après le sport','Menthe Givrée',false]];
 const ul=$('#routine');ul.innerHTML=R.map((r,i)=>`<li><time>${r[0]}</time><div><small>${r[1]}</small><strong>${r[2]}</strong></div><button class="sw" type="button" role="switch" aria-checked="${r[3]}" aria-label="Pop de ${r[0]}, ${r[2]}" data-i="${i}"></button></li>`).join('');
@@ -662,14 +683,22 @@ $('#keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 /* jeu de la bulle */
 const gum=$('#gum'),blow=$('#blow'),nowEl=$('#now'),bestEl=$('#best'),ver=$('#verdict'),splat=$('#splat');
 let best=store.get('popzy-best',0);bestEl.textContent=best+' cm';
-let size=0,limit=0,raf=null,holding=false,dead=false;
+const timeEl=$('#time'),bestTEl=$('#bestT'),chronoEl=$('#chrono');
+let bestT=store.get('popzy-best-time',0);const fmtT=ms=>(ms/1000).toFixed(2).replace('.',',')+'<i>s</i>';
+bestTEl.innerHTML=fmtT(bestT);
+let size=0,limit=0,raf=null,holding=false,dead=false,t0=0,elapsed=0;
 const MAXS=9;
-function grow(){if(!holding)return;size+=0.035+size*0.012;gum.style.transform=`scale(${1+size})`;nowEl.textContent=Math.round(size*4)+' cm';gum.classList.toggle('wob',size>limit*.75);if(size>=limit){burst();return}raf=requestAnimationFrame(grow)}
-function start(e){e.preventDefault();if(holding)return;holding=true;dead=false;size=0;limit=MAXS*(.45+Math.random()*.55);ver.textContent='';blow.textContent='Souffle…';try{blow.setPointerCapture(e.pointerId)}catch(_){}grow()}
-function stop(){if(!holding)return;holding=false;cancelAnimationFrame(raf);gum.classList.remove('wob');blow.textContent='Maintenir pour souffler';if(dead)return;const cm=Math.round(size*4);
-  if(cm>best){best=cm;store.set('popzy-best',best);bestEl.textContent=best+' cm';ver.textContent=`Nouveau record : ${cm} cm. ${H().name} est fière de toi.`;pop(.7);celebrate()}else ver.textContent=cm<8?'Mignon. Un peu timide.':cm<20?'Pas mal du tout.':'Énorme. On t\'a vu·e.';
+function grow(){if(!holding)return;size+=0.035+size*0.012;gum.style.transform=`scale(${1+size})`;nowEl.textContent=Math.round(size*4)+' cm';
+  elapsed=performance.now()-t0;timeEl.innerHTML=fmtT(elapsed);
+  const r=size/limit;chronoEl.classList.toggle('warm',r>.55&&r<=.78);chronoEl.classList.toggle('hot',r>.78);
+  gum.classList.toggle('wob',size>limit*.75);if(size>=limit){burst();return}raf=requestAnimationFrame(grow)}
+function start(e){e.preventDefault();if(holding)return;holding=true;dead=false;size=0;elapsed=0;t0=performance.now();timeEl.innerHTML=fmtT(0);chronoEl.classList.remove('warm','hot');limit=MAXS*(.45+Math.random()*.55);ver.textContent='';blow.textContent='Souffle…';try{blow.setPointerCapture(e.pointerId)}catch(_){}grow()}
+function stop(){if(!holding)return;holding=false;cancelAnimationFrame(raf);gum.classList.remove('wob');chronoEl.classList.remove('warm','hot');blow.textContent='Maintenir pour souffler';if(dead)return;const cm=Math.round(size*4);
+  let newT=false;if(elapsed>bestT){bestT=elapsed;store.set('popzy-best-time',bestT);bestTEl.innerHTML=fmtT(bestT);newT=true}
+  if(cm>best){best=cm;store.set('popzy-best',best);bestEl.textContent=best+' cm';ver.textContent=`Nouveau record : ${cm} cm. ${H().name} est fière de toi.`;pop(.7);celebrate()}else if(newT)ver.textContent=`${fmtT(elapsed).replace('<i>s</i>',' s')} de souffle : nouveau record de dur\u00e9e.`;
+  else ver.textContent=cm<8?'Mignon. Un peu timide.':cm<20?'Pas mal du tout.':'\u00c9norme. On t\'a vu\u00b7e.';
   setTimeout(()=>{if(!holding){gum.style.transform='scale(1)';}},900)}
-function burst(){dead=true;holding=false;gum.classList.remove('wob');gum.style.transform='scale(0)';nowEl.textContent='0 cm';ver.textContent=`POP. C'est sur la figure de ${H().name}.`;blow.textContent='Maintenir pour souffler';pop(.5);gooFace();
+function burst(){dead=true;holding=false;gum.classList.remove('wob');chronoEl.classList.remove('warm','hot');gum.style.transform='scale(0)';nowEl.textContent='0 cm';timeEl.innerHTML=fmtT(0);ver.textContent=`POP. C'est sur la figure de ${H().name}.`;blow.textContent='Maintenir pour souffler';pop(.5);gooFace();
   for(let i=0;i<14;i++){const d=document.createElement('i');const a=Math.random()*Math.PI*2,r=80+Math.random()*120;d.style.setProperty('--x',Math.cos(a)*r+'px');d.style.setProperty('--y',Math.sin(a)*r+'px');splat.appendChild(d);setTimeout(()=>d.remove(),650)}
   setTimeout(()=>{gum.style.transform='scale(1)'},700)}
 blow.addEventListener('pointerdown',start);['pointerup','pointercancel','pointerleave'].forEach(t=>blow.addEventListener(t,stop));
@@ -723,7 +752,7 @@ if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(
 
 /* scroll global */
 const mega=$('#mega');let lastY=scrollY,tick=false;
-function onScroll(){const y=scrollY;document.body.classList.toggle('up',y<lastY);lastY=y;onHS();onManif();
+function onScroll(){const y=scrollY;document.body.classList.toggle('up',y<lastY);lastY=y;onHS();
   const r=mega.getBoundingClientRect();const p=clamp((innerHeight-r.top)/innerHeight);if(!reduce)mega.style.transform=`scaleY(${.5+p*.7}) skewX(${(1-p)*-12}deg)`;tick=false}
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);onScroll();
