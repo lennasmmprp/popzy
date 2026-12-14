@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Popzy · Prisme de Kapferer</title>
+<title>Popzy · Présentation de la marque</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
+<link rel="stylesheet" href="deck.css">
 <style>
 /* Layout : le vrai prisme — 3 facettes à gauche, l'hexagone-chewing-gum au centre, 3 facettes à droite, tout tient dans un écran projeté */
 :root{
@@ -39,6 +40,7 @@ button{font:inherit;color:inherit}
 header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
   padding:calc(14px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 6px max(20px,env(safe-area-inset-left,0px))}
 .brand{display:flex;align-items:center;gap:16px;min-width:0}
+.kick{font:700 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--fraise-ink);margin:0 0 6px}
 .logo{font:900 22px/1 var(--display);letter-spacing:-.04em;text-decoration:none;background:var(--cherry);color:#FF8EC3;padding:9px 16px 11px;border-radius:999px;rotate:-4deg;flex-shrink:0}
 h1{margin:0;font:900 clamp(18px,min(2vw,3.4vh),34px)/1 var(--display);letter-spacing:-.04em}
 h1 em{font:italic 400 1.1em/1 var(--serif);letter-spacing:-.01em}
@@ -53,7 +55,8 @@ body.present .btn.main{display:none}
   grid-template-columns:minmax(0,1fr) minmax(280px,min(36vw,62vh)) minmax(0,1fr);
   grid-template-areas:"phy hex per" "rel hex cul" "ref hex men";
   align-items:center;padding:clamp(6px,1.5vh,18px) max(20px,env(safe-area-inset-right,0px)) clamp(16px,3vh,30px) max(20px,env(safe-area-inset-left,0px));
-  min-height:calc(100vh - 80px)}
+  min-height:calc(100vh - 80px - var(--menu-h))}
+body.present .stage{min-height:calc(100vh - 80px)}
 body.present .stage{padding-bottom:96px}
 .center{grid-area:hex;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1vh,10px);align-self:center}
 .axis{font:700 clamp(11px,min(.9vw,1.6vh),15px)/1 var(--body);letter-spacing:.16em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
@@ -135,8 +138,7 @@ body.present .bar{display:flex}
 
 <header>
   <div class="brand">
-    <a class="logo" href="index.html" aria-label="Retour au site Popzy">popzy</a>
-    <h1>Le prisme d'identité <em>de Kapferer</em></h1>
+    <div><p class="kick">Étape 2 · Présentation de la marque</p><h1>Le prisme d'identité <em>de Kapferer</em></h1></div>
   </div>
   <div class="tools">
     <button class="btn" id="snd" type="button" aria-pressed="false">Son : off</button>
@@ -223,6 +225,7 @@ body.present .bar{display:flex}
 </nav>
 
 <script src="sound.js"></script>
+<script src="deck.js"></script>
 <script>
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];

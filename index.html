@@ -58,6 +58,15 @@ nav>*{pointer-events:auto}
 .links a:hover,.links button:hover{background:var(--cherry);color:var(--milk)}
 .links button[aria-pressed="true"]{background:var(--hot);color:var(--milk)}
 @media (max-width:720px){.links a:not(.keep){display:none}}
+/* menu déroulant des pages de présentation */
+.pres{position:relative}
+.pres summary{list-style:none;font:700 14px/1 var(--body);padding:10px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;background:var(--hot);color:var(--milk)}
+.pres summary::-webkit-details-marker{display:none}
+.pres summary::after{content:" ▾"}
+.pres[open] summary{background:var(--cherry)}
+.pres>div{position:absolute;right:0;top:calc(100% + 12px);display:flex;flex-direction:column;gap:2px;min-width:250px;padding:6px;border-radius:22px;background:var(--milk);border:1.5px solid var(--cherry);box-shadow:0 18px 40px -16px #2a061466}
+.pres>div a{display:flex;align-items:center;gap:10px}
+.pres>div b{font:800 11px/1 var(--display);width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--gum);color:var(--cherry);flex-shrink:0}
 
 /* ---------- curseur ---------- */
 #cur{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--hot);z-index:95;pointer-events:none;
@@ -420,7 +429,17 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
   <div class="links">
     <a href="#saveurs">Saveurs</a>
     <a href="#capsule">La capsule</a>
-    <a href="prisme.html">Le prisme</a>
+    <details class="pres">
+      <summary>Présentation</summary>
+      <div>
+        <a class="keep" href="nom.html"><b>1</b>Nommer la marque</a>
+        <a class="keep" href="prisme.html"><b>2</b>Présentation de la marque</a>
+        <a class="keep" href="benefice.html"><b>3</b>Bénéfice produit</a>
+        <a class="keep" href="cross-canal.html"><b>4</b>Stratégie cross-canal</a>
+        <a class="keep" href="parcours.html"><b>5</b>Parcours client</a>
+        <a class="keep" href="social-media.html"><b>6</b>Stratégie social media</a>
+      </div>
+    </details>
     <a href="#bulle" class="keep">Le jeu</a>
     <button id="snd" aria-pressed="false" type="button">Son</button>
   </div>
@@ -572,7 +591,7 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
       </div>
     </div>
     <div class="mega" id="mega" aria-hidden="true">popzy</div>
-    <div class="legal"><span>© 2026 Popzy · Chewing-gum bi-goût</span><span><a href="prisme.html">Le prisme de Kapferer</a> · @popzy.club · #GotChew</span></div>
+    <div class="legal"><span>© 2026 Popzy · Chewing-gum bi-goût</span><span><a href="nom.html">La présentation</a> · @popzy.club · #GotChew</span></div>
   </div>
 </footer>
 <div id="reveal" class="reveal" hidden role="dialog" aria-modal="true" aria-label="Révélation du chewing-gum Popzy">
@@ -614,6 +633,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 
 /* son : petit "pop" synthétisé, coupé par défaut */
 let ac=null, soundOn=false;
+document.addEventListener('click',e=>{const p=$('.pres');if(p&&!p.contains(e.target))p.open=false});
 const snd=$('#snd');
 const rvSnd=$('.rv-snd');rvSnd&&rvSnd.addEventListener('click',()=>{snd.click()});
 snd.addEventListener('click',()=>{soundOn=!soundOn;snd.setAttribute('aria-pressed',soundOn);snd.textContent=soundOn?'Son on':'Son';if(rvSnd)rvSnd.textContent=soundOn?'Son on':'Son';if(soundOn){ac=ac||new (window.AudioContext||window.webkitAudioContext)();pop(1)}});
