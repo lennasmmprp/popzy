@@ -68,3 +68,13 @@
   document.addEventListener('click', e => { if (!e.target.closest('a,button,.pmenu,.dbar')) forward(); });
   show(i);
 })();
+
+/* inclinaison 3D qui suit la souris sur les éléments [data-tilt] */
+document.querySelectorAll('[data-tilt]').forEach(el => {
+  el.addEventListener('pointermove', e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 30 + 'deg');
+    el.style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 20 + 'deg');
+  });
+  el.addEventListener('pointerleave', () => { el.style.removeProperty('--ry'); el.style.removeProperty('--rx'); });
+});

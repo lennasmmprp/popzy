@@ -1,7 +1,7 @@
 /* Pages de présentation Popzy : une diapo à la fois, ← → pour naviguer. Le menu (.pmenu) sert aussi au prisme. */
 :root{
   --cherry:#2A0614; --milk:#FFF0F5; --hot:#FF2D87; --hot-ink:#C8145F; --gum:#FF8EC3; --pink-soft:#FFE1EE;
-  --menthe:#3A86C8; --menthe-ink:#215F99; --menthe-soft:#E1EFF9; --butter:#FFD84A; --lilac:#C8B5FF;
+  --menthe:#3A86C8; --menthe-ink:#215F99; --menthe-soft:#E1EFF9; --butter:#FFD84A; --lilac:#C8B5FF; --ice:#B9DDEA;
   --display:"Unbounded","Arial Black",system-ui,sans-serif;
   --serif:"Instrument Serif","Times New Roman",Georgia,serif;
   --body:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -27,9 +27,12 @@ body.deck::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .deck *{box-sizing:border-box}
 .deck :focus-visible{outline:3px solid var(--hot);outline-offset:3px;border-radius:8px}
-.slide{position:fixed;inset:var(--menu-h) 0 0;display:none;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,30px);
+.slide{position:fixed;inset:var(--menu-h) 0 0;display:none;flex-direction:column;justify-content:flex-start;gap:clamp(14px,2.4vh,30px);
   padding:clamp(18px,4vh,48px) clamp(20px,6vw,110px) 96px;overflow-y:auto}
 .slide.on{display:flex}
+/* centrage « sûr » : une diapo trop haute (mobile) défile depuis le haut au lieu d'être coupée */
+.slide>:first-child{margin-top:auto}
+.slide::after{content:"";margin-top:auto}
 :fullscreen .slide{inset:0}
 .slide>*{animation:rise .6s cubic-bezier(.3,1.5,.5,1) both}
 .slide>*:nth-child(2){animation-delay:.08s}.slide>*:nth-child(3){animation-delay:.16s}.slide>*:nth-child(4){animation-delay:.24s}
@@ -73,6 +76,17 @@ body.deck::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9
 .tbl tbody th{font-weight:800;white-space:nowrap}
 .tbl tr:last-child>*{border-bottom:0}
 
+/* le nom retenu : la diapo forte */
+.slide.reveal-name{background:radial-gradient(circle at 78% 30%,#FF2D8766,transparent 42%),radial-gradient(circle at 10% 90%,#3A86C855,transparent 40%),var(--cherry);color:var(--milk)}
+.reveal-name .kicker{color:var(--gum)}
+.reveal-name .card{color:var(--cherry)}
+.slide .popzy{margin:0;display:flex;font:900 clamp(84px,min(22vw,30vh),300px)/.9 var(--display);letter-spacing:-.06em}
+.popzy span{display:inline-block;animation:letter .7s cubic-bezier(.3,1.8,.5,1) both,bob 2.6s ease-in-out infinite alternate;
+  animation-delay:calc(.2s + var(--i)*.08s),calc(1.3s + var(--i)*.15s)}
+.popzy .zy{color:var(--gum);text-shadow:0 0 .25em #FF2D8799}
+@keyframes letter{from{opacity:0;transform:translateY(.4em) scale(.3) rotate(-14deg)}}
+@keyframes bob{to{transform:translateY(-.06em) rotate(2deg)}}
+
 /* étapes du parcours */
 .steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px;counter-reset:s}
 .steps>div{position:relative;background:#fff;border-radius:22px;padding:16px 14px;box-shadow:0 14px 30px -18px #2a061455;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
@@ -108,3 +122,37 @@ blockquote.q b{font:900 .7em/1 var(--display);font-style:normal;letter-spacing:-
 @media (prefers-reduced-motion:reduce){
   .deck *,.deck *::before{animation:none!important;transition:none!important}
 }
+
+/* stickers : cartes façon autocollants du site (contour encre, ombre décalée, légère inclinaison) */
+.stickers>div,.trio>div{position:relative;background:var(--c,#fff);border:2.5px solid var(--cherry);border-radius:34px 34px 34px 10px;padding:clamp(16px,1.8vw,26px);
+  box-shadow:5px 6px 0 var(--cherry);rotate:-1.5deg;transition:rotate .35s cubic-bezier(.3,1.8,.5,1),scale .35s cubic-bezier(.3,1.8,.5,1)}
+.stickers>div:nth-child(even),.trio>div:nth-child(even){rotate:1.5deg}
+.stickers>div:hover,.trio>div:hover{rotate:0deg;scale:1.04}
+.stickers{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.stickers.check>div{padding-right:52px}
+.stickers.check>div::after{content:"✓";position:absolute;top:-12px;right:14px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;
+  background:var(--cherry);color:var(--gum);font:900 17px/1 var(--display);rotate:12deg}
+.stickers h3{margin:0 0 8px;font:900 clamp(17px,min(1.6vw,2.9vh),27px)/1.05 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.stickers p{margin:0;font-size:clamp(14px,min(1.15vw,2.1vh),19px)}
+
+/* .big avec une 2e ligne plus grosse */
+.big .xl{display:block;margin-top:.12em;font-size:1.75em;line-height:.95}
+
+.trio h3{margin:0 0 4px;font:900 clamp(17px,min(1.6vw,2.9vh),27px)/1.05 var(--display);letter-spacing:-.04em}
+.trio p{margin:0;font-size:clamp(13px,min(1.1vw,2vh),18px)}
+
+/* le trio Popzy */
+.trio{grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,28px)}
+.trio>div{background:var(--c);text-align:center;padding:10px 8px 14px;overflow:hidden}
+.trio img{display:block;width:100%;height:auto;max-height:min(32vh,300px);object-fit:contain;object-position:bottom}
+
+/* références en 3D : images sans cadre, inclinées dans l'espace, qui flottent et suivent la souris (data-tilt, voir deck.js) */
+.ref3d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px);perspective:1100px;padding:10px 0 20px}
+.ref3d figure{--ry:16deg;--rx:4deg;position:relative;margin:0;transform-style:preserve-3d;transform:rotateY(var(--ry)) rotateX(var(--rx));
+  transition:transform .3s ease-out;animation:rise .7s cubic-bezier(.3,1.5,.5,1) both,float 4s ease-in-out .7s infinite alternate}
+.ref3d figure:nth-child(2){--ry:-16deg;animation-delay:.15s,1.6s}
+.ref3d img{display:block;width:100%;height:min(30vh,280px);object-fit:cover;border-radius:28px;box-shadow:0 40px 50px -26px #2a0614aa,0 0 0 1px #2a061422}
+.ref3d figcaption{position:absolute;left:18px;bottom:-14px;transform:translateZ(60px) rotate(-4deg);background:var(--cherry);color:var(--gum);
+  font:900 clamp(14px,1.3vw,20px)/1 var(--display);letter-spacing:-.03em;padding:10px 16px 12px;border-radius:999px}
+.ref3d figure:nth-child(2) figcaption{left:auto;right:18px;rotate:8deg}
+@keyframes float{to{translate:0 -12px}}
