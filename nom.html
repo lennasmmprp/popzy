@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Popzy · Nommer la marque</title>
+<title>Popzy · Présentation de la marque</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
 <link rel="stylesheet" href="deck.css">
 </head>
@@ -12,8 +12,8 @@
 
 <section class="slide cover">
   <p class="kicker">Étape 1</p>
-  <h1>Nommer <em>la marque</em></h1>
-  <p class="lead">Comment on est arrivées à Popzy.</p>
+  <h1>Présentation <em>de la marque</em></h1>
+  <p class="lead">Comment on est arrivées à Popzy, et qui elle est.</p>
   <span class="num" aria-hidden="true">01</span>
 </section>
 
@@ -80,6 +80,124 @@
   </div>
 </section>
 
+<!-- Le prisme d'identité : vue d'ensemble, une diapo par facette, synthèse.
+     Les hexagones sont dessinés par le script en bas (data-on = la facette à allumer). -->
+<section class="slide">
+  <p class="kicker">Le prisme d'identité de Kapferer</p>
+  <h2>Qui est <em>Popzy ?</em></h2>
+  <div class="prism">
+    <div class="side a">
+      <a href="#8">Physique</a><a href="#11">Relation</a><a href="#12">Reflet</a>
+    </div>
+    <div class="hexcol">
+      <p class="axis">Émetteur construit</p>
+      <div class="hexbox" data-on="all"></div>
+      <p class="axis">Destinataire construit</p>
+    </div>
+    <div class="side b">
+      <a href="#9">Personnalité</a><a href="#10">Culture</a><a href="#13">Mentalisation</a>
+    </div>
+  </div>
+  <p class="legend"><span class="a">Extériorisation : ce qu'on voit de la marque</span><span class="b">Intériorisation : ce que la marque porte en elle</span></p>
+</section>
+
+<section class="slide facet a">
+  <div class="hexbox" data-on="physique"></div>
+  <div>
+    <p class="kicker">Facette 1 / 6 · Extériorisation</p>
+    <h2>Physique</h2>
+    <div class="lead lines">
+      <p>Deux saveurs, une seule bulle.</p>
+      <p>Packaging durable, ludique et coloré.</p>
+      <p>Identité visuelle :</p>
+    </div>
+    <img class="logo-img" src="img/logo-popzy.png" alt="Logo Popzy" width="520" height="188">
+  </div>
+</section>
+
+<section class="slide facet b">
+  <div class="hexbox" data-on="personnalite"></div>
+  <div>
+    <p class="kicker">Facette 2 / 6 · Intériorisation</p>
+    <h2>Personnalité</h2>
+    <div class="lead lines">
+      <p>Trois héroïnes pétillantes, aventurières et joviales.</p>
+      <p>Populaires mais sélectives.</p>
+      <p>Ton : fun, bienveillant, joyeusement maladroit.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide facet b">
+  <div class="hexbox" data-on="culture"></div>
+  <div>
+    <p class="kicker">Facette 3 / 6 · Intériorisation</p>
+    <h2>Culture</h2>
+    <div class="lead lines">
+      <p>Ici, chacun a sa place.</p>
+      <p>Partage et créativité d'abord : on est aimé pour ce qu'on est, pas pour ce qu'on a.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide facet a">
+  <div class="hexbox" data-on="relation"></div>
+  <div>
+    <p class="kicker">Facette 4 / 6 · Extériorisation</p>
+    <h2>Relation</h2>
+    <div class="lead lines">
+      <p>Le pote qui met de bonne humeur.</p>
+      <p>Good vibes et petits conseils cachés dans chaque emballage.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide facet a">
+  <div class="hexbox" data-on="reflet"></div>
+  <div>
+    <p class="kicker">Facette 5 / 6 · Extériorisation</p>
+    <h2>Reflet</h2>
+    <div class="lead lines">
+      <p>Un collégien de 10-15 ans, croqué au feutre : fun, actif, extraverti, croqueur de vie et partageur.</p>
+      <p>Son moment fort : la récré.</p>
+      <p>Lui consomme, ses parents achètent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide facet b">
+  <div class="hexbox" data-on="mentalisation"></div>
+  <div>
+    <p class="kicker">Facette 6 / 6 · Intériorisation</p>
+    <h2>Mentalisation</h2>
+    <div class="lead lines">
+      <p><b>Enfant :</b> « Je suis à la mode, populaire, j'ose aller vers les autres et je me sens bien. »</p>
+      <p><b>Parent :</b> « Mon enfant est dans le coup, inclus et protégé du harcèlement. »</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide synth">
+  <img class="logo-img" src="img/logo-popzy.png" alt="Logo Popzy" width="520" height="188">
+  <p class="big">Deux saveurs,<span class="xl">une seule bulle.</span></p>
+</section>
+
+<script>
+/* hexagone du prisme : côtés gauche roses (extériorisation), droits bleus (intériorisation), logo au centre */
+document.querySelectorAll('.hexbox').forEach((box, n) => {
+  const V = r => [-90, -30, 30, 90, 150, 210].map(d => [200 + r * Math.cos(d * Math.PI / 180), 200 + r * Math.sin(d * Math.PI / 180)].map(v => v.toFixed(1)));
+  const inner = V(150), outer = V(176);
+  // côté = deux sommets (0 haut, puis sens horaire)
+  const E = { physique: [5, 0, 'a'], personnalite: [0, 1, 'b'], culture: [1, 2, 'b'], mentalisation: [2, 3, 'b'], reflet: [3, 4, 'a'], relation: [4, 5, 'a'] };
+  const on = box.dataset.on;
+  const edges = Object.entries(E).map(([k, [i, j, s]]) =>
+    `<line class="edge ${s}${on === 'all' || on === k ? ' on' : ''}" x1="${outer[i][0]}" y1="${outer[i][1]}" x2="${outer[j][0]}" y2="${outer[j][1]}"/>`).join('');
+  box.innerHTML = `<svg viewBox="0 0 400 400" aria-hidden="true">
+    <defs><linearGradient id="hg${n}"><stop offset=".5" stop-color="#FF2D87"/><stop offset=".5" stop-color="#3A86C8"/></linearGradient></defs>
+    <polygon points="${inner.join(' ')}" fill="url(#hg${n})" stroke="#2A0614" stroke-width="6" stroke-linejoin="round"/>
+    ${edges}</svg><img src="img/logo-popzy.png" alt="">`;
+});
+</script>
 <script src="deck.js"></script>
 </body>
 </html>

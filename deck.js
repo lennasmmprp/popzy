@@ -1,8 +1,8 @@
-/* Menu des pages + navigation des diapos. Pour ajouter une page : une ligne dans PAGES. */
+/* Menu des pages + navigation des diapos. Pour ajouter une page : une ligne dans PAGES.
+   Une 3e valeur true = la page suit la précédente dans la même étape (pas d'entrée à elle dans le menu). */
 (() => {
   const PAGES = [
-    ['nom.html', 'Nommer la marque'],
-    ['prisme.html', 'Présentation de la marque'],
+    ['nom.html', 'Présentation de la marque'],
     ['benefice.html', 'Bénéfice produit'],
     ['cross-canal.html', 'Stratégie cross-canal'],
     ['parcours.html', 'Parcours client'],
@@ -10,19 +10,21 @@
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
   const at = PAGES.findIndex(p => p[0] === here);
+  const steps = PAGES.filter(p => !p[2]);
+  const step = steps.indexOf(PAGES.slice(0, at + 1).filter(p => !p[2]).pop());
 
   /* ---------- menu ---------- */
   const nav = document.createElement('nav');
   nav.className = 'pmenu';
   nav.setAttribute('aria-label', 'Pages de la présentation');
   nav.innerHTML = '<a class="home" href="index.html" aria-label="Retour au site Popzy">popzy</a><ol>' +
-    PAGES.map(([href, label], i) => `<li><a href="${href}"${i === at ? ' aria-current="page"' : ''}><b>${i + 1}</b><span>${label}</span></a></li>`).join('') + '</ol>';
+    steps.map(([href, label], i) => `<li><a href="${href}"${i === step ? ' aria-current="page"' : ''}><b>${i + 1}</b><span>${label}</span></a></li>`).join('') + '</ol>';
   document.body.prepend(nav);
   nav.querySelector('[aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' });
 
   /* ---------- diapos ---------- */
   const slides = [...document.querySelectorAll('.slide')];
-  if (!slides.length) return; // le prisme garde sa propre navigation
+  if (!slides.length) return;
   document.body.classList.add('deck');
 
   const next = PAGES[at + 1];
@@ -82,6 +84,8 @@
   document.querySelectorAll('.slide.cover').forEach(s => s.insertAdjacentHTML('beforeend',
     `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
       <circle cx="100" cy="100" r="46"/><text><textPath href="#sealPath" textLength="474">T'ES IN ? T'ES POPZY ! ✺ T'ES IN ? T'ES POPZY ! ✺</textPath></text></svg>`));
+  // un lien vers #n dans une diapo (ex. les facettes du prisme) y amène directement
+  addEventListener('hashchange', () => show((parseInt(location.hash.slice(1)) || 1) - 1, ['50%', '50%']));
   show(i);
 })();
 
