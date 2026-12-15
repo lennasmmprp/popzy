@@ -39,9 +39,18 @@
   const $ = id => document.getElementById(id);
 
   let i = Math.min(slides.length, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1;
-  function show(n) {
+  /* changement de diapo : la nouvelle s'ouvre comme une bulle depuis le point d'où on vient (clic, flèche droite ou gauche) */
+  function show(n, from) {
+    const old = slides[i];
     i = Math.max(0, Math.min(slides.length - 1, n));
+    const cur = slides[i];
     slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    if (from && old !== cur) {
+      old.classList.add('leaving');
+      clearTimeout(old.t); old.t = setTimeout(() => old.classList.remove('leaving'), 800);
+      cur.style.setProperty('--ox', from[0]); cur.style.setProperty('--oy', from[1]);
+      cur.classList.remove('wipe'); void cur.offsetWidth; cur.classList.add('wipe');
+    }
     slides[i].scrollTop = 0;
     $('dCount').textContent = `${i + 1} / ${slides.length}`;
     $('dPrev').disabled = i === 0;
@@ -49,12 +58,12 @@
     $('dProg').style.width = `${(i + 1) / slides.length * 100}%`;
     history.replaceState(null, '', '#' + (i + 1));
   }
-  const forward = () => (i === slides.length - 1 && next) ? location.href = next[0] : show(i + 1);
-  const back = () => (i === 0 && at > 0) ? location.href = PAGES[at - 1][0] + '#99' : show(i - 1);
+  const forward = (from = ['92%', '88%']) => (i === slides.length - 1 && next) ? location.href = next[0] : show(i + 1, from);
+  const back = () => (i === 0 && at > 0) ? location.href = PAGES[at - 1][0] + '#99' : show(i - 1, ['8%', '88%']);
   const fullscreen = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
-  $('dNext').onclick = forward;
-  $('dPrev').onclick = back;
+  $('dNext').onclick = () => forward();
+  $('dPrev').onclick = () => back();
   $('dFs').onclick = fullscreen;
   document.addEventListener('keydown', e => {
     if (e.target.closest('input,textarea')) return;
@@ -65,7 +74,14 @@
     else if (e.key === 'End') show(slides.length - 1);
   });
   // clic n'importe où sur la diapo = suivante (pratique avec une télécommande ou un pavé tactile)
-  document.addEventListener('click', e => { if (!e.target.closest('a,button,.pmenu,.dbar')) forward(); });
+  document.addEventListener('click', e => { if (e.target.closest('a,button,.pmenu,.dbar')) return;
+    const r = slides[i].getBoundingClientRect();
+    forward([e.clientX - r.left + 'px', e.clientY - r.top + 'px']);
+  });
+  /* sceau qui tourne sur les couvertures */
+  document.querySelectorAll('.slide.cover').forEach(s => s.insertAdjacentHTML('beforeend',
+    `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
+      <circle cx="100" cy="100" r="46"/><text><textPath href="#sealPath" textLength="474">T'ES IN ? T'ES POPZY ! ✺ T'ES IN ? T'ES POPZY ! ✺</textPath></text></svg>`));
   show(i);
 })();
 

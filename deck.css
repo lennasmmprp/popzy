@@ -144,7 +144,7 @@ blockquote.q b{font:900 .7em/1 var(--display);font-style:normal;letter-spacing:-
 /* le trio Popzy */
 .trio{grid-template-columns:repeat(3,1fr);gap:clamp(10px,2vw,28px)}
 .trio>div{text-align:center}
-.trio img{display:block;width:100%;height:auto;max-height:min(24vh,260px);object-fit:contain;object-position:bottom}
+.trio img{display:block;width:100%;height:auto;max-height:min(34vh,380px);object-fit:contain;object-position:bottom}
 
 /* références en 3D : images sans cadre, inclinées dans l'espace, qui flottent et suivent la souris (data-tilt, voir deck.js) */
 .ref3d{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,64px);perspective:1100px;padding:10px 0 20px}
@@ -163,3 +163,57 @@ blockquote.q b{font:900 .7em/1 var(--display);font-style:normal;letter-spacing:-
 /* texte découpé en lignes espacées */
 .lines p{margin:0}
 .lines p+p{margin-top:.7em}
+
+/* ================= v2 : plus de relief, plus de mouvement ================= */
+/* chaque diapo a son fond : des bulles de couleur qui dérivent lentement (3 palettes qui tournent) */
+.slide{isolation:isolate;background:var(--milk);--b1:var(--gum);--b2:var(--ice);--b3:var(--butter)}
+.slide:nth-of-type(3n+2){--b1:var(--butter);--b2:var(--lilac);--b3:var(--gum)}
+.slide:nth-of-type(3n){--b1:var(--ice);--b2:var(--gum);--b3:var(--lilac)}
+.slide::before{content:"";position:fixed;inset:-15%;z-index:-1;pointer-events:none;opacity:.6;
+  background:radial-gradient(circle at 82% 18%,var(--b1),transparent 24%),radial-gradient(circle at 10% 82%,var(--b2),transparent 22%),radial-gradient(circle at 55% 105%,var(--b3),transparent 18%);
+  animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-5%,4%) rotate(6deg) scale(1.08)}}
+.slide.reveal-name::before{opacity:.35}
+
+/* transition : la nouvelle diapo s'ouvre en bulle par-dessus l'ancienne */
+.slide.leaving{display:flex;z-index:0}
+.slide.on{z-index:1}
+.slide.wipe{animation:wipe .8s cubic-bezier(.65,0,.25,1)}
+@keyframes wipe{from{clip-path:circle(0 at var(--ox,50%) var(--oy,50%))}to{clip-path:circle(150% at var(--ox,50%) var(--oy,50%))}}
+
+/* titres qui montent en se dé-floutant */
+.slide h1,.slide h2{animation-name:curtain;animation-duration:.8s;animation-timing-function:cubic-bezier(.2,.9,.3,1)}
+.slide h2.popzy{animation-name:rise}
+@keyframes curtain{from{opacity:0;transform:translateY(.5em) skewY(3deg);filter:blur(10px)}}
+
+/* coup de surligneur jaune sous les mots en italique des grandes phrases */
+.big em{background:linear-gradient(transparent 60%,#FFD84Acc 60% 90%,transparent 90%) no-repeat 0 0/0 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  animation:mark .9s .7s cubic-bezier(.65,0,.25,1) forwards}
+@keyframes mark{to{background-size:100% 100%}}
+
+/* cartes, étapes, tableaux : façon autocollants Popzy (contour encre, ombre décalée, couleurs franches) */
+.card,.steps>div{border:2.5px solid var(--cherry);box-shadow:5px 6px 0 var(--cherry);border-radius:28px 28px 28px 8px;rotate:-1deg;
+  transition:rotate .35s cubic-bezier(.3,1.8,.5,1),scale .35s cubic-bezier(.3,1.8,.5,1),box-shadow .35s}
+.cards>.card:nth-child(even),.steps>div:nth-child(even){rotate:1.2deg}
+.card:hover,.steps>div:hover{rotate:0deg;scale:1.03;box-shadow:8px 10px 0 var(--cherry)}
+.card.p{background:#FFC4DF}.card.b{background:var(--ice)}.card.y{background:var(--butter)}.card.l{background:var(--lilac)}
+.card .ico{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:#fff;border:2px solid var(--cherry);box-shadow:2px 3px 0 var(--cherry)}
+.card:hover .ico{animation:wiggle .5s}
+@keyframes wiggle{30%{rotate:-14deg;scale:1.15}60%{rotate:10deg}}
+.steps>div{background:#fff}
+.tbl{border:2.5px solid var(--cherry);box-shadow:6px 7px 0 var(--cherry);background:#fff}
+.tbl tbody tr{transition:background .2s;animation:rise .5s cubic-bezier(.3,1.5,.5,1) both}
+.tbl tbody tr:nth-child(2){animation-delay:.08s}.tbl tbody tr:nth-child(3){animation-delay:.16s}.tbl tbody tr:nth-child(4){animation-delay:.24s}
+.tbl tbody tr:nth-child(5){animation-delay:.32s}.tbl tbody tr:nth-child(6){animation-delay:.4s}.tbl tbody tr:nth-child(7){animation-delay:.48s}
+.tbl tbody tr:hover{background:#FFE1EE}
+
+/* couvertures : grand numéro en contour qui flotte, sceau qui tourne */
+.cover h1{font-size:clamp(40px,min(7vw,12vh),130px)}
+.cover .num{color:transparent;-webkit-text-stroke:3px var(--hot);opacity:.55;animation:float 5s ease-in-out infinite alternate}
+.seal{position:absolute;top:clamp(16px,6vh,64px);right:clamp(20px,6vw,110px);width:clamp(100px,13vw,180px);animation:spin 18s linear infinite}
+.seal circle{fill:var(--hot)}
+.seal text{font:800 15px var(--display);fill:var(--cherry)}
+@keyframes spin{to{rotate:360deg}}
+
+/* barre de progression en dégradé */
+.progress{height:5px;background:linear-gradient(90deg,var(--hot),var(--gum),var(--butter))}
