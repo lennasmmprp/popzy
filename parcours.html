@@ -6,82 +6,391 @@
 <title>Popzy · Parcours client</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
 <link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="clair.css">
+<style>
+/* commun : un visuel à gauche, la réplique de l'ado + 3 lignes à droite */
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,5vw,90px);align-items:center;flex:1}
+.say{margin:0;font:900 clamp(30px,min(4vw,7vh),70px)/1 var(--display);letter-spacing:-.05em;text-wrap:balance;animation:rise .7s .2s both}
+.say::before{content:"« ";color:var(--hot)}.say::after{content:" »";color:var(--hot)}
+.facts{list-style:none;margin:clamp(16px,3vh,34px) 0 0;padding:0;display:grid;gap:clamp(10px,2vh,22px)}
+.facts li{display:grid;grid-template-columns:clamp(110px,11vw,180px) 1fr;gap:16px;align-items:baseline;padding-top:clamp(8px,1.4vh,14px);border-top:2px solid #3a0a2226;
+  font-size:clamp(17px,min(1.6vw,2.8vh),27px);font-weight:600;line-height:1.25;animation:slidein .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.6s + var(--i,0) * .25s)}
+.facts li:nth-child(2){--i:1}.facts li:nth-child(3){--i:2}
+.facts b{font:800 clamp(12px,1vw,15px)/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink)}
+.facts li:last-child{font-weight:800}
+
+/* 2. vue d'ensemble : une route, une bulle qui roule d'étape en étape */
+.road{position:relative;display:grid;grid-template-columns:repeat(5,1fr);align-items:start;margin-top:4vh;--b:clamp(56px,5vw,84px)}
+.road::before{content:"";position:absolute;left:4%;right:4%;top:calc(var(--b) / 2 - 4px);height:8px;border-radius:9px;background:repeating-linear-gradient(90deg,var(--hot) 0 26px,transparent 26px 40px);transform-origin:left;animation:grow-x 1.4s .2s cubic-bezier(.65,0,.25,1) both}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.road div{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;animation:pop .7s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.6s + var(--i) * .25s)}
+.road b{position:relative;display:grid;place-items:center;width:var(--b);aspect-ratio:1;border-radius:50%;background:var(--c);font:900 clamp(22px,2vw,34px)/1 var(--display);box-shadow:inset -6px -8px 0 #3a0a2214,0 6px 0 var(--txt)}
+.road h3{margin:0;font:900 clamp(20px,min(2.2vw,3.8vh),38px)/1 var(--display);letter-spacing:-.05em}
+.road p{margin:0;font-size:clamp(14px,min(1.25vw,2.3vh),20px);font-weight:600;line-height:1.25;max-width:17ch}
+/* étapes au clic : l'étape active grossit, son détail s'affiche dessous */
+.road div{transition:opacity .4s,scale .5s cubic-bezier(.3,1.7,.5,1)}
+.road b{transform-origin:50% 85%;transition:scale .5s cubic-bezier(.3,1.7,.5,1),box-shadow .3s}
+[data-at]:not([data-at="0"]) .road div:not(.act)>:not(b){opacity:.4}[data-at]:not([data-at="0"]) .road div:not(.act) b{filter:saturate(.35) brightness(1.08)}
+.road div.done>:not(b){opacity:.75!important}
+.road div.act h3,.road div.act p{scale:1.1;translate:0 16px;transition:translate .5s,scale .5s cubic-bezier(.3,1.7,.5,1)}.road div.act h3{color:var(--hot-ink)}
+.road div.act b{scale:1.3;box-shadow:inset -6px -8px 0 #3a0a2214,0 6px 0 var(--txt),0 0 0 10px #fff,0 0 0 14px var(--hot)}
+.zoom{display:grid;margin-top:clamp(20px,5vh,56px);min-height:clamp(150px,26vh,260px)}
+.zoom>*{grid-area:1/1}
+.zoom>div{display:none;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,4vw,70px);align-items:center}
+.zoom>div.act{display:grid;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both}
+.zoom .facts{margin:0}
+.feel{margin:0;font:italic 400 clamp(48px,min(6.4vw,11vh),120px)/.9 var(--serif);color:var(--hot-ink);text-shadow:6px 6px 0 var(--c)}
+.hint{margin:0;align-self:center;justify-self:center;font-weight:700;opacity:.55;animation:rise .6s 2s both}
+[data-at]:not([data-at="0"]) .hint{display:none}
+
+/* 3. découvrir : un téléphone dont le fil défile tout seul */
+.phone{justify-self:center;width:min(19vw,34vh);aspect-ratio:9/18;border-radius:38px;background:#fff;padding:12px;box-shadow:12px 14px 0 var(--hot);overflow:hidden;rotate:-4deg;animation:pop .8s cubic-bezier(.3,1.6,.5,1) both}
+.feed{display:flex;flex-direction:column;gap:12px;animation:scroll 9s 1s ease-in-out infinite}
+@keyframes scroll{0%,22%{translate:0 0}33%,55%{translate:0 calc(-100% / 3)}66%,88%{translate:0 calc(-200% / 3)}100%{translate:0 0}}
+.feed span{aspect-ratio:9/13;border-radius:26px;background:var(--c);display:flex;align-items:flex-end;padding:16px;font:900 clamp(15px,1.4vw,22px)/1.05 var(--display);letter-spacing:-.04em}
+
+
+/* 5. acheter : le ticket de caisse s'imprime */
+.ticket{justify-self:center;width:min(100%,360px);background:#fff;padding:26px 26px 40px;font:600 clamp(15px,min(1.3vw,2.4vh),21px)/1.5 var(--body);rotate:3deg;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/22px 100%;
+  filter:drop-shadow(8px 10px 0 #3a0a2222);animation:print 1.6s .4s steps(12) both}
+@keyframes print{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.ticket h3{margin:0 0 10px;text-align:center;font:900 clamp(22px,2vw,32px)/1 var(--display);letter-spacing:-.04em}
+.ticket p{margin:0;display:flex;justify-content:space-between;border-bottom:2px dashed #3a0a2233;padding:6px 0}
+.ticket .ok{margin-top:16px;text-align:center;font:900 clamp(18px,1.6vw,26px)/1 var(--display);color:var(--hot);border:3px solid var(--hot);border-radius:12px;padding:10px;rotate:-6deg;animation:slam .6s 2.2s both}
+
+/* 6. vivre : la bulle change de couleur en boucle */
+.blob{justify-self:center;position:relative;width:min(30vw,52vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:radial-gradient(circle at 30% 25%,#fff 0 8%,transparent 20%),var(--yl);box-shadow:inset -20px -26px 40px #3a0a2218;
+  animation:pop .9s cubic-bezier(.3,1.7,.5,1) both,taste 6s 1s infinite,breathe 3s 1s ease-in-out infinite alternate}
+@keyframes taste{0%,100%{background-color:var(--yl)}33%{background-color:var(--bl)}66%{background-color:var(--mt)}}
+@keyframes breathe{to{scale:1.06}}
+.blob span{font:900 clamp(26px,min(3.2vw,5.6vh),56px)/.95 var(--display);letter-spacing:-.05em}
+.blob em{display:block;font:italic 400 .8em/1 var(--serif);color:var(--hot-ink)}
+
+/* 7. revenir : une checklist qui se coche */
+.todo{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,2.6vh,30px);justify-self:center}
+.todo li{display:grid;grid-template-columns:auto 1fr;gap:4px clamp(14px,1.6vw,24px);align-items:center}
+.todo i{grid-row:span 2;position:relative;width:clamp(44px,4vw,66px);aspect-ratio:1;border-radius:14px;background:#fff;box-shadow:4px 5px 0 var(--hot)}
+.todo i::after{content:"";position:absolute;left:30%;top:12%;width:28%;height:52%;border:solid var(--hot);border-width:0 8px 8px 0;rotate:45deg;animation:pop .45s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(.8s + var(--i) * .8s)}
+.todo li:nth-child(2){--i:1}.todo li:nth-child(3){--i:2}
+.todo h3{margin:0;font:900 clamp(30px,min(3.6vw,6.4vh),62px)/1 var(--display);letter-spacing:-.05em}
+.todo p{margin:0;font-size:clamp(15px,min(1.4vw,2.5vh),23px);font-weight:600;line-height:1.25}
+
+/* 8. la boucle : trois réseaux qui tournent autour de Popzy */
+.orbit{justify-self:center;position:relative;width:min(30vw,50vh);aspect-ratio:1}
+.orbit::before{content:"";position:absolute;inset:8%;border-radius:50%;border:4px dashed var(--hot);animation:spin 18s linear infinite}
+.orbit>b{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;background:var(--hot);color:#fff;font:900 clamp(16px,1.6vw,26px)/1 var(--display);animation:pop .7s .2s cubic-bezier(.3,1.7,.5,1) both}
+.orbit span{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;padding:12px 18px;border-radius:999px;background:var(--c);font:900 clamp(14px,1.3vw,21px)/1 var(--display);letter-spacing:-.03em;box-shadow:0 5px 0 var(--txt);
+  animation:pop .6s cubic-bezier(.3,1.7,.5,1) both,bobc 3s ease-in-out infinite alternate;animation-delay:calc(.5s + var(--i) * .3s),calc(1.2s + var(--i) * .4s)}
+@keyframes bobc{from{translate:-50% -50%}to{translate:-50% calc(-50% - 14px)}}
+.loopline{margin:0;font:900 clamp(24px,min(3vw,5.4vh),52px)/1.1 var(--display);letter-spacing:-.05em;animation:slidein .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.6s + var(--i) * .3s)}
+.loopline em{font:italic 400 1.15em/1 var(--serif);color:var(--hot-ink)}
+
+@media (max-width:760px){
+  .two{grid-template-columns:1fr}
+  .road{grid-template-columns:1fr;gap:14px}.road::before{display:none}.zoom>div{grid-template-columns:1fr}.road div{translate:none!important;flex-direction:row;text-align:left}
+  .phone{width:46vw}.blob,.orbit{width:62vw}
+  .facts li{grid-template-columns:1fr;gap:2px}
+}
+
+/* parcours en 7 blocs : lignes compactes, frein / levier / KPI repérables d'un coup d'œil */
+.vis{position:relative;justify-self:center;display:grid;justify-items:center}
+.emo{position:absolute;right:-6%;bottom:4%;margin:0;padding:.15em .5em .25em;border-radius:999px;background:#fff;font:italic 400 clamp(30px,min(3.6vw,6.4vh),62px)/1 var(--serif);color:var(--hot-ink);
+  box-shadow:5px 6px 0 var(--hot);rotate:-6deg;animation:slam .6s 1s both;z-index:2}
+.facts.six{gap:clamp(4px,1vh,12px);margin-top:clamp(10px,2vh,22px)}
+.facts.six li{font-size:clamp(14px,min(1.25vw,2.25vh),21px);font-weight:600;padding-top:clamp(5px,.9vh,10px);grid-template-columns:clamp(120px,11vw,170px) 1fr}
+.facts.six li:last-child{font-weight:600}
+.facts li:nth-child(4){--i:3}.facts li:nth-child(5){--i:4}.facts li:nth-child(6){--i:5}
+.facts .no b,.duo2 .no{color:#c2185b}
+.facts .no b::before,.duo2 .no::before{content:"✕ "}
+.facts .yes b::before,.duo2 .yes::before{content:"✓ "}
+.facts .kpi{font-weight:800!important}
+.facts .kpi b{background:var(--hot);color:#fff;padding:5px 9px;border-radius:999px;justify-self:start}
+.slide .say{font-size:clamp(26px,min(3.2vw,5.6vh),56px)}
+.def{margin:clamp(8px,1.4vh,14px) 0 0;font-size:clamp(14px,min(1.25vw,2.25vh),21px);font-weight:600;animation:rise .6s .5s both}
+.def b{color:var(--hot-ink)}
+
+/* 2. barre du funnel au-dessus de la frise */
+.funnel{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:2vh;animation:rise .6s .2s both}
+.funnel span{text-align:center;padding:9px 6px;border-radius:999px;background:#fff;font:800 clamp(11px,.95vw,14px)/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink);box-shadow:0 3px 0 #3a0a2222}
+.funnel .ret{grid-column:span 2;background:var(--hot);color:#fff}
+.road{margin-top:2.4vh}
+.road h3{font-size:clamp(15px,min(1.55vw,2.8vh),26px);text-wrap:balance}
+.road p{font-style:italic;font-family:var(--serif);font-weight:400;font-size:clamp(17px,min(1.5vw,2.7vh),25px)}
+
+/* 2bis. considération : un profil Instagram */
+.insta{width:min(25vw,46vh);background:#fff;border-radius:30px;padding:clamp(14px,1.6vw,22px);box-shadow:12px 14px 0 var(--hot);rotate:3deg;animation:pop .8s cubic-bezier(.3,1.6,.5,1) both}
+.ig-head{display:flex;align-items:center;gap:12px}
+.ig-head i{width:clamp(44px,4vw,64px);aspect-ratio:1;border-radius:50%;background:var(--pk);box-shadow:0 0 0 3px #fff,0 0 0 6px var(--hot)}
+.ig-head b{display:block;font:900 clamp(16px,1.5vw,24px)/1 var(--display)}
+.ig-head small{font-size:clamp(11px,.9vw,14px);font-weight:600;opacity:.7}
+.ig-stats{display:flex;justify-content:space-between;margin:14px 0;font-size:clamp(11px,.85vw,13px);font-weight:600;text-align:center}
+.ig-stats b{display:block;font:900 clamp(13px,1.1vw,17px)/1.2 var(--display)}
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.ig-grid span{aspect-ratio:1;background:var(--c);border-radius:8px;display:flex;align-items:flex-end;padding:7px;font:800 clamp(10px,.85vw,13px)/1.1 var(--body);animation:pop .5s both;animation-delay:calc(.6s + var(--i) * .15s)}
+
+/* 3. conversion côté ado : le présentoir en caisse, les capsules arrivent une à une */
+.shelf{width:min(26vw,46vh);background:#fff;border-radius:28px;padding:clamp(16px,1.8vw,26px);box-shadow:12px 14px 0 var(--hot);rotate:-3deg;animation:pop .8s cubic-bezier(.3,1.6,.5,1) both}
+.shelf p{margin:0 0 14px;text-align:center;font:900 clamp(18px,1.8vw,30px)/1 var(--display);letter-spacing:-.04em}
+.shelf div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:14px;border-bottom:8px solid var(--txt)}
+.shelf i{aspect-ratio:3/4;border-radius:40% 40% 18px 18px;background:radial-gradient(circle at 30% 25%,#fff 0 10%,transparent 25%),var(--c);box-shadow:inset -6px -8px 0 #3a0a2214,0 0 0 3px var(--txt);animation:pop .5s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(.6s + var(--i) * .15s)}
+
+/* 5. checklist à 4 lignes */
+.todo-t{margin:0 0 10px;justify-self:start;font:800 clamp(12px,1vw,15px)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink)}
+.todo li:nth-child(4){--i:3}
+.todo h3{font-size:clamp(24px,min(2.8vw,5vh),48px)}
+.todo{gap:clamp(8px,1.8vh,20px)}
+
+/* 6. la boucle à 5 étapes */
+.orbit span{padding:10px 14px;font-size:clamp(12px,1.1vw,18px)}
+.orbit .adv{background:var(--hot);color:#fff}
+.orbit>b{font-size:clamp(22px,2.2vw,36px)}
+.loopline{display:flex;gap:16px;align-items:baseline;font-size:clamp(20px,min(2.4vw,4.3vh),42px)}
+.loopline small{flex:none;display:grid;place-items:center;width:1.5em;aspect-ratio:1;border-radius:50%;background:var(--hot);color:#fff;font-size:.6em}
+.emo.up{position:static;margin-top:4vh;justify-self:end}
+.loopline+.loopline{margin-top:.5em}
+/* 4. expérience : une BD en 4 cases, la case 2 change de couleur comme le goût */
+.bd{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(30vw,50vh)}
+.bd div{position:relative;aspect-ratio:1;border-radius:24px;background:var(--c);border:4px solid var(--txt);box-shadow:6px 7px 0 var(--txt);padding:14px;display:flex;flex-direction:column;justify-content:flex-end;
+  animation:pop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.3s + var(--i) * .45s);rotate:calc((var(--i) - 1.5) * 2deg)}
+.bd small{position:absolute;left:12px;top:10px;font:900 clamp(13px,1.1vw,17px)/1 var(--display);opacity:.5}
+.bd b{font:900 clamp(15px,min(1.5vw,2.6vh),25px)/1.05 var(--display);letter-spacing:-.04em}
+.bd span{position:absolute;right:10px;top:12px;padding:6px 12px;border-radius:999px;background:var(--hot);color:#fff;font:italic 400 clamp(20px,1.9vw,32px)/1 var(--serif);rotate:8deg;
+  animation:slam .5s both,wiggle 2s ease-in-out infinite;animation-delay:calc(.7s + var(--i) * .45s),calc(2.5s + var(--i) * .3s)}
+.bd .swap{animation:pop .6s cubic-bezier(.3,1.7,.5,1) both,taste 3s 1s infinite;animation-delay:calc(.3s + var(--i) * .45s),2s}
+.bd .sp{background:#fff;color:var(--hot-ink);box-shadow:0 0 0 3px var(--hot)}
+@media (max-width:760px){.funnel span{font-size:9px}.emo{right:0}.bd{width:80vw}}
+</style>
 </head>
-<body>
+<body class="bp">
 
 <section class="slide cover">
   <p class="kicker">Étape 4</p>
-  <h1>Le parcours <em>client</em></h1>
-  <p class="lead">De la première vidéo à la capsule qu'on garde.</p>
-  <span class="num" aria-hidden="true">04</span>
+  <h1>Le parcours <span>client</span></h1>
+  <p class="lead">Ce qu'elle vit, de la première vidéo à la capsule qu'elle collectionne.</p>
+  <div class="bubbles" aria-hidden="true">
+    <i style="--c:var(--yl);--d:.2s;width:clamp(120px,18vw,300px);aspect-ratio:1;right:6%;top:8%"></i>
+    <i style="--c:var(--mt);--d:.4s;width:clamp(70px,9vw,150px);aspect-ratio:1;right:30%;top:16%"></i>
+    <i style="--c:var(--bl);--d:.6s;width:clamp(70px,8vw,140px);aspect-ratio:1;right:3%;top:46%"></i>
+    <i style="--c:#fff;--d:.8s;width:clamp(50px,6vw,100px);aspect-ratio:1;right:22%;top:64%"></i>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Awareness</span><span>Considération</span><span>Conversion</span><span>Expérience produit</span><span>Fidélisation &amp; Advocacy</span>
+    <span>Awareness</span><span>Considération</span><span>Conversion</span><span>Expérience produit</span><span>Fidélisation &amp; Advocacy</span>
+  </div></div>
 </section>
 
-<section class="slide">
+<section class="slide sf" data-steps="5">
   <p class="kicker">Vue d'ensemble</p>
-  <h2>5 étapes, zéro rupture</h2>
-  <div class="steps">
-    <div><h3>Découvrir</h3><p>Elle voit une trend Popzy.</p><small>TikTok · YouTube Shorts</small></div>
-    <div><h3>Désirer</h3><p>Ses potes l'ont déjà, elle va voir la marque.</p><small>Snapchat · Instagram</small></div>
-    <div><h3>Acheter</h3><p>Elle réclame en caisse, le parent dit oui.</p><small>Magasin · affichage</small></div>
-    <div><h3>Vivre</h3><p>Le goût change, elle montre sa langue.</p><small>Le produit · la capsule</small></div>
-    <div><h3>Revenir</h3><p>Elle poste, rejoint le club, rachète une recharge.</p><small>Site · Snap · magasin</small></div>
+  <h2>5 étapes, <em>zéro rupture</em></h2>
+  <div class="funnel" aria-label="Phases du funnel">
+    <span>Haut de funnel</span><span>Milieu de funnel</span><span>Bas de funnel</span><span class="ret">Rétention</span>
+  </div>
+  <div class="road">
+    <div data-step="1" style="--i:0;--c:var(--pk)"><b>1</b><h3>Awareness</h3><p>elle découvre</p></div>
+    <div data-step="2" style="--i:1;--c:var(--bl)"><b>2</b><h3>Considé&shy;ration</h3><p>elle compare</p></div>
+    <div data-step="3" style="--i:2;--c:var(--mt)"><b>3</b><h3>Conversion</h3><p>elle obtient</p></div>
+    <div data-step="4" style="--i:3;--c:var(--yl)"><b>4</b><h3>Expérience produit</h3><p>elle vit</p></div>
+    <div data-step="5" style="--i:4;--c:var(--pk)"><b>5</b><h3>Fidélisation &amp; Advocacy</h3><p>elle revient et le montre</p></div>
+  </div>
+  <div class="zoom">
+    <p class="hint">Flèche → ou clic : on avance étape par étape</p>
+    <div data-step="1" style="--c:var(--pk)"><p class="feel">Curiosité</p><ul class="facts">
+      <li><b>Ce qu'elle fait</b>Elle tombe sur une vidéo où une fille montre sa langue qui change de couleur.</li>
+      <li><b>KPI</b>Taux de complétion des vidéos : elle regarde jusqu'au bout.</li></ul></div>
+    <div data-step="2" style="--c:var(--bl)"><p class="feel">Envie</p><ul class="facts">
+      <li><b>Ce qu'elle fait</b>Elle va voir le compte Instagram et en parle avec ses potes.</li>
+      <li><b>KPI</b>Visites du profil Instagram et nouveaux abonnés.</li></ul></div>
+    <div data-step="3" style="--c:var(--mt)"><p class="feel">Impatience</p><ul class="facts">
+      <li><b>Ce qu'elle fait</b>Elle réclame en caisse, le parent vérifie puis valide.</li>
+      <li><b>KPI</b>Ventes en caisse par point de vente (sell-out).</li></ul></div>
+    <div data-step="4" style="--c:var(--yl)"><p class="feel">Surprise</p><ul class="facts">
+      <li><b>Ce qu'elle fait</b>Le goût bascule, elle le fait goûter et customise sa capsule.</li>
+      <li><b>KPI</b>Nombre de scans du QR code du pack.</li></ul></div>
+    <div data-step="5" style="--c:var(--pk)"><p class="feel">Appartenance</p><ul class="facts">
+      <li><b>Ce qu'elle fait</b>Elle rachète, collectionne et poste son custom #GotChew.</li>
+      <li><b>KPI</b>Taux de réachat des recharges et nombre de posts #GotChew.</li></ul></div>
   </div>
 </section>
 
-<section class="slide">
-  <p class="kicker">1 · Découvrir</p>
-  <h2>« C'est quoi ce chewing-gum ? »</h2>
-  <div class="cards">
-    <div class="card p"><h3>Où</h3><p>TikTok entre 17h et 19h, YouTube Shorts le soir au lit.</p></div>
-    <div class="card b"><h3>Ce que Popzy fait</h3><p>Réactions au changement de goût, POV cour de récré, mini-séries des 3 héroïnes.</p></div>
-    <div class="card y"><h3>Ce qu'on attend</h3><p>Elle regarde jusqu'au bout, elle s'abonne.</p></div>
+<section class="slide yl">
+  <p class="kicker">1 · Awareness · elle découvre que Popzy existe</p>
+  <div class="two">
+    <div class="vis">
+      <div class="phone" aria-hidden="true"><div class="feed">
+        <span style="--c:var(--pk)">POV : sa langue change de couleur</span>
+        <span style="--c:var(--bl)">Le goût vient de changer !</span>
+        <span style="--c:var(--mt)">La trend #GotChew</span>
+        <span style="--c:var(--pk)">POV : sa langue change de couleur</span>
+      </div></div>
+      <p class="emo">Curiosité</p>
+    </div>
+    <div>
+      <p class="say">C'est quoi ce chewing-gum ?</p>
+      <ul class="facts six">
+        <li><b>Ce qu'elle fait</b>Elle tombe sur une fille qui montre sa langue qui change de couleur, et regarde la vidéo deux fois.</li>
+        <li><b>Déclencheur</b>Une trend Popzy dans son fil « Pour toi ».</li>
+        <li><b>Points de contact</b>TikTok, affichage bus et métro sur son trajet, la cour de récré.</li>
+        <li class="no"><b>Frein</b>« Déjà vu, encore un bonbon. »</li>
+        <li class="yes"><b>Levier</b>Le goût qui change se voit en 3 secondes : une preuve, pas une promesse.</li>
+        <li class="kpi"><b>KPI</b>Taux de complétion des vidéos (elle regarde jusqu'au bout) et portée (combien de filles différentes).</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="slide">
-  <p class="kicker">2 · Désirer</p>
-  <h2>« Attends, Nour l'a déjà ? »</h2>
-  <div class="cards">
-    <div class="card p"><h3>Où</h3><p>Snapchat (stories des potes), Instagram (la vitrine).</p></div>
-    <div class="card b"><h3>Ce que Popzy fait</h3><p>UGC repartagé, sondage « t'es quelle Popzy ? », fiches produit et annonce des drops.</p></div>
-    <div class="card y"><h3>Ce qu'on attend</h3><p>Elle veut la sienne et sait où la trouver.</p></div>
+<section class="slide bl">
+  <p class="kicker">2 · Considération · elle vérifie que c'est vraiment cool</p>
+  <div class="two">
+    <div class="vis">
+      <div class="insta" aria-hidden="true">
+        <div class="ig-head"><i></i><div><b>popzy</b><small>Chewing-gum qui change de goût</small></div></div>
+        <div class="ig-stats"><span><b>48</b>posts</span><span><b>12 k</b>abonnées</span><span><b>Où acheter</b>en bio</span></div>
+        <div class="ig-grid">
+          <span style="--c:var(--pk);--i:0">Sa langue</span><span style="--c:var(--yl);--i:1">Les saveurs</span><span style="--c:var(--mt);--i:2">La capsule</span>
+          <span style="--c:var(--lc);--i:3">Son custom</span><span style="--c:var(--pk);--i:4">En vrai</span><span style="--c:var(--bl);--i:5">Drop</span>
+        </div>
+      </div>
+      <p class="emo">Envie</p>
+    </div>
+    <div>
+      <p class="say">Attends, Nour l'a déjà ?</p>
+      <ul class="facts six">
+        <li><b>Ce qu'elle fait</b>Elle va voir le compte Instagram (les saveurs, la capsule en vrai) et en parle avec ses potes. Nour, la Cool, a validé : c'est cool.</li>
+        <li><b>Déclencheur</b>Une pote a déjà la capsule accrochée au sac.</li>
+        <li><b>Points de contact</b>Instagram (la vitrine), commentaires TikTok, bouche-à-oreille.</li>
+        <li class="no"><b>Frein</b>« C'est vraiment bien, ou c'est juste de la pub ? »</li>
+        <li class="yes"><b>Levier</b>La preuve sociale : des filles de son âge qui l'utilisent, pas des mannequins.</li>
+        <li class="kpi"><b>KPI</b>Visites du profil Instagram, nouveaux abonnés, posts enregistrés (elle garde l'info pour plus tard).</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="slide">
-  <p class="kicker">3 · Acheter</p>
-  <h2>« Maman, s'il te plaît ! »</h2>
-  <div class="cards">
-    <div class="card p"><h3>Côté ado</h3><p>Elle repère le présentoir capsule en caisse et réclame.</p></div>
-    <div class="card b"><h3>Côté parent</h3><p>Il a déjà vu l'affiche du bus : « Avant qu'ils vous le demandent, achetez ça à vos ados. » Marque connue, petit prix : il dit oui.</p></div>
-    <div class="card y"><h3>Ce qu'on attend</h3><p>Premier achat : une capsule + une recharge.</p></div>
+<section class="slide mt">
+  <p class="kicker">3 · Conversion (1/2) · côté ado : elle réclame</p>
+  <div class="two">
+    <div class="vis">
+      <div class="shelf" aria-hidden="true">
+        <p>En caisse</p>
+        <div><i style="--c:var(--pk);--i:0"></i><i style="--c:var(--yl);--i:1"></i><i style="--c:var(--bl);--i:2"></i><i style="--c:var(--lc);--i:3"></i><i style="--c:var(--pk);--i:4"></i><i style="--c:#fff;--i:5"></i></div>
+      </div>
+      <p class="emo up">Impatience</p>
+    </div>
+    <div>
+      <p class="say">Maman, s'il te plaît !</p>
+      <ul class="facts six">
+        <li><b>Ce qu'elle fait</b>Elle repère le présentoir capsule en caisse et réclame.</li>
+        <li><b>Déclencheur</b>La tête de gondole Popzy, visible dès l'entrée du rayon.</li>
+        <li><b>Points de contact</b>Grande surface, Relay.</li>
+        <li class="no"><b>Frein</b>Ne pas trouver le produit en magasin.</li>
+        <li class="yes"><b>Levier</b>Être en caisse, juste à côté des bonbons.</li>
+        <li class="kpi"><b>KPI</b>Ventes en caisse par point de vente (sell-out).</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="slide">
-  <p class="kicker">4 · Vivre</p>
-  <h2>« T'as vu ma langue ? ☠️ »</h2>
-  <div class="cards">
-    <div class="card p"><h3>Le moment waouh</h3><p>Le goût bascule en bouche, la couleur change : elle le fait goûter à ses potes.</p></div>
-    <div class="card b"><h3>La capsule</h3><p>Accrochée au sac, customisée avec des stickers : elle se voit dans la cour.</p></div>
-    <div class="card y"><h3>Ce qu'on attend</h3><p>Elle en parle, elle le montre.</p></div>
+<section class="slide mt">
+  <p class="kicker">3 · Conversion (2/2) · côté parent : il valide</p>
+  <div class="two">
+    <div class="vis">
+      <div class="ticket" aria-hidden="true">
+        <h3>popzy</h3>
+        <p><span>1 capsule</span><span>x1</span></p>
+        <p><span>1 recharge</span><span>x1</span></p>
+        <p><span>Parent rassuré</span><span>oui</span></p>
+        <div class="ok">Premier achat</div>
+      </div>
+      <p class="emo up">Confiance</p>
+    </div>
+    <div>
+      <p class="say">C'est quoi cette marque ?</p>
+      <ul class="facts six">
+        <li><b>Ce qu'il fait</b>Il hésite, regarde le pack et vérifie Popzy sur Instagram avant de dire oui.</li>
+        <li><b>Déclencheur</b>La demande de son enfant, en caisse.</li>
+        <li><b>Points de contact</b>Instagram (réassurance), l'affiche du bus déjà vue.</li>
+        <li class="no"><b>Frein</b>« Marque inconnue », « trop de sucre ».</li>
+        <li class="yes"><b>Levier</b>Un Instagram clair, une marque déjà vue, un petit prix.</li>
+        <li class="kpi"><b>KPI</b>Part des premiers achats « capsule + recharge ».</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="slide">
-  <p class="kicker">5 · Revenir</p>
-  <h2>« Je suis une Popzy. »</h2>
-  <div class="cards">
-    <div class="card p"><h3>Partager</h3><p>Story avec #GotChew, record au jeu de la bulle.</p></div>
-    <div class="card b"><h3>Rejoindre</h3><p>QR code sur le pack → Gummy Club (avec l'accord du parent).</p></div>
-    <div class="card y"><h3>Racheter</h3><p>Notification Snap d'un drop → recharge ou édition limitée en caisse.</p></div>
+<section class="slide pk">
+  <p class="kicker">4 · Expérience produit · le moment où elle comprend</p>
+  <div class="two">
+    <div class="vis">
+      <div class="bd" aria-hidden="true">
+        <div style="--c:#fff;--i:0"><small>1</small><b>Elle mâche</b><span>miam</span></div>
+        <div class="swap" style="--c:var(--pk);--i:1"><small>2</small><b>Le goût bascule</b><span>pop !</span></div>
+        <div style="--c:var(--yl);--i:2"><small>3</small><b>Elle montre sa langue</b><span>waouh</span></div>
+        <div style="--c:var(--bl);--i:3"><small>4</small><b>Elle customise sa capsule</b><span class="sp">strass</span></div>
+      </div>
+      <p class="emo up">Surprise</p>
+    </div>
+    <div>
+      <p class="say">T'as vu ma langue ?</p>
+      <ul class="facts six">
+        <li><b>Ce qu'elle fait</b>Elle le fait goûter à ses potes. Romy, la Futée, met des strass sur sa capsule.</li>
+        <li><b>Déclencheur</b>Le goût qui bascule en bouche.</li>
+        <li><b>Points de contact</b>La capsule, le QR code du pack, YouTube Shorts, Snapchat.</li>
+        <li class="no"><b>Frein</b>Le goût ne change pas assez : déception.</li>
+        <li class="yes"><b>Levier</b>Le QR code ouvre une suite : un épisode, une idée de custom.</li>
+        <li class="kpi"><b>KPI</b>Nombre de scans du QR code.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="slide">
+<section class="slide yl">
+  <p class="kicker">5 · Fidélisation &amp; Advocacy · elle revient et elle en parle</p>
+  <div class="two">
+    <div class="vis">
+      <p class="todo-t">Ce qu'elle fait</p>
+      <ul class="todo">
+        <li><i></i><h3>Racheter</h3><p>des recharges.</p></li>
+        <li><i></i><h3>Collectionner</h3><p>les éditions limitées.</p></li>
+        <li><i></i><h3>Poster</h3><p>son custom avec #GotChew.</p></li>
+        <li><i></i><h3>Rejoindre</h3><p>le Gummy Club.</p></li>
+      </ul>
+      <p class="emo up">Appartenance</p>
+    </div>
+    <div>
+      <p class="say">Je suis une Popzy.</p>
+      <p class="def"><b>Fidélisation</b> : elle rachète. <b>Advocacy</b> : elle en parle sans qu'on la paie.</p>
+      <ul class="facts six">
+        <li><b>Déclencheur</b>Une notification Snap annonce un drop.</li>
+        <li><b>Points de contact</b>Snapchat, YouTube Shorts (sa collection, ses customs), TikTok (ses vidéos), Gummy Club, magasin.</li>
+        <li class="no"><b>Frein</b>La lassitude : plus rien de nouveau à attendre.</li>
+        <li class="yes"><b>Levier</b>Des drops et des éditions limitées à collectionner, son post repartagé par la marque.</li>
+        <li class="kpi"><b>KPI</b>Taux de réachat des recharges, inscrites au Gummy Club (avec l'accord du parent), posts #GotChew.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide sf">
   <p class="kicker">La boucle</p>
-  <p class="big">TikTok fait <em>connaître</em>, Instagram fait <em>acheter</em>, Snap fait <em>revenir</em>.</p>
-  <p class="lead">Et chaque achat ramène une nouvelle Popzy sur les réseaux.</p>
+  <h2>Son post devient <em>la découverte d'une autre</em></h2>
+  <div class="two">
+    <div class="orbit" aria-hidden="true">
+      <b>Elle</b>
+      <span style="--i:0;--c:var(--pk);--x:50%;--y:8%">Awareness</span>
+      <span style="--i:1;--c:var(--bl);--x:90%;--y:37%">Considération</span>
+      <span style="--i:2;--c:var(--mt);--x:75%;--y:84%">Conversion</span>
+      <span style="--i:3;--c:var(--yl);--x:25%;--y:84%">Expérience</span>
+      <span style="--i:4;--c:#fff;--x:10%;--y:37%" class="adv">Advocacy</span>
+    </div>
+    <div>
+      <p class="loopline" style="--i:0"><small>1</small>Lou, la Pop, poste son custom sur TikTok.</p>
+      <p class="loopline" style="--i:1"><small>2</small>Une autre fille le voit dans son fil.</p>
+      <p class="loopline" style="--i:2"><small>3</small>Elle entre en <em>Awareness.</em></p>
+      <p class="lead" style="margin-top:3vh;animation:rise .7s 1.8s both">L'advocacy d'une cliente, c'est l'awareness de la suivante.</p>
+    </div>
+  </div>
 </section>
 
 <script src="deck.js"></script>

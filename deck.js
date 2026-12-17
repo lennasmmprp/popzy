@@ -43,10 +43,16 @@
 
   let i = Math.min(slides.length, Math.max(1, parseInt(location.hash.slice(1)) || 1)) - 1;
   /* changement de diapo : la nouvelle s'ouvre comme une bulle depuis le point d'où on vient (clic, flèche droite ou gauche) */
+  /* diapo à étapes (data-steps="N") : → révèle l'étape suivante avant de changer de diapo ; les éléments [data-step=k] reçoivent .act (étape en cours) ou .done */
+  function setAt(s, k) {
+    s.dataset.at = k;
+    s.querySelectorAll('[data-step]').forEach(e => { e.classList.toggle('act', +e.dataset.step === k); e.classList.toggle('done', +e.dataset.step < k); });
+  }
   function show(n, from) {
-    const old = slides[i];
+    const old = slides[i], prev = i;
     i = Math.max(0, Math.min(slides.length - 1, n));
     const cur = slides[i];
+    if (cur.dataset.steps && cur !== old) setAt(cur, i < prev ? +cur.dataset.steps : 0);
     slides.forEach((s, k) => s.classList.toggle('on', k === i));
     if (from && old !== cur) {
       old.classList.add('leaving');
@@ -61,8 +67,9 @@
     $('dProg').style.width = `${(i + 1) / slides.length * 100}%`;
     history.replaceState(null, '', '#' + (i + 1));
   }
-  const forward = (from = ['92%', '88%']) => (i === slides.length - 1 && next) ? location.href = next[0] : show(i + 1, from);
-  const back = () => (i === 0 && at > 0) ? location.href = PAGES[at - 1][0] + '#99' : show(i - 1, ['8%', '88%']);
+  const stepAt = () => +slides[i].dataset.at || 0;
+  const forward = (from = ['92%', '88%']) => stepAt() < (+slides[i].dataset.steps || 0) ? setAt(slides[i], stepAt() + 1) : (i === slides.length - 1 && next) ? location.href = next[0] : show(i + 1, from);
+  const back = () => stepAt() > 0 ? setAt(slides[i], stepAt() - 1) : (i === 0 && at > 0) ? location.href = PAGES[at - 1][0] + '#99' : show(i - 1, ['8%', '88%']);
   const fullscreen = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
   $('dNext').onclick = () => forward();
@@ -87,6 +94,7 @@
       <circle cx="100" cy="100" r="46"/><text><textPath href="#sealPath" textLength="474">T'ES IN ? T'ES POPZY ! ✺ T'ES IN ? T'ES POPZY ! ✺</textPath></text></svg>`));
   // un lien vers #n dans une diapo (ex. les facettes du prisme) y amène directement
   addEventListener('hashchange', () => show((parseInt(location.hash.slice(1)) || 1) - 1, ['50%', '50%']));
+  if (slides[i].dataset.steps) setAt(slides[i], 0);
   show(i);
 })();
 
