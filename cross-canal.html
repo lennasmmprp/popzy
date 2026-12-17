@@ -18,17 +18,18 @@
 .duo h3{margin:0;font:900 clamp(30px,min(3.6vw,6vh),60px)/1 var(--display);letter-spacing:-.05em}
 .duo p{margin:0;font-size:clamp(17px,min(1.6vw,2.8vh),26px);font-weight:600}
 
-/* 3. le relais : 6 canaux reliés par une ligne qui se dessine */
-.relay{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.2vw,18px);position:relative}
-.relay::before{content:"";position:absolute;left:6%;right:6%;top:clamp(26px,2.6vw,40px);height:6px;border-radius:9px;background:#fff;transform-origin:left;animation:draw 1.6s .2s cubic-bezier(.65,0,.25,1) both}
-@keyframes draw{from{scale:0 1}}
-.relay li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;animation:pop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.35s + var(--i) * .25s)}
+/* 3. le relais : 6 cartes (3 + 3), une par canal, qui arrivent dans l'ordre */
+.relay{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.8vw,26px)}
+.relay li{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px clamp(12px,1.2vw,18px);background:#fff;border-radius:24px;padding:clamp(14px,2vh,22px) clamp(16px,1.6vw,24px);
+  box-shadow:6px 7px 0 var(--c);animation:pop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.25s + var(--i) * .2s)}
 .relay li:nth-child(1){--i:0}.relay li:nth-child(2){--i:1}.relay li:nth-child(3){--i:2}.relay li:nth-child(4){--i:3}.relay li:nth-child(5){--i:4}.relay li:nth-child(6){--i:5}
-.relay b{display:grid;place-items:center;width:clamp(54px,5.2vw,80px);aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px #fff,4px 6px 0 6px var(--hot);
-  font:900 clamp(18px,1.8vw,28px)/1 var(--display);letter-spacing:-.04em;margin-bottom:8px}
-.relay h3{margin:0;font:900 clamp(15px,min(1.45vw,2.6vh),24px)/1.05 var(--display);letter-spacing:-.04em;text-wrap:balance}
-.relay strong{font-size:clamp(15px,min(1.4vw,2.5vh),23px);line-height:1.15;color:var(--hot-ink)}
-.relay small{font-size:clamp(12px,min(1vw,1.9vh),16px);line-height:1.3;opacity:.8}
+.relay b{display:grid;place-items:center;width:clamp(40px,3.6vw,58px);aspect-ratio:1;border-radius:50%;background:var(--c);font:900 clamp(15px,1.4vw,22px)/1 var(--display);letter-spacing:-.04em}
+.relay h3{margin:0;font:900 clamp(17px,min(1.7vw,3vh),28px)/1.05 var(--display);letter-spacing:-.04em}
+.relay strong,.relay small,.relay .when{grid-column:1/-1}
+.relay strong{font-size:clamp(18px,min(1.75vw,3.1vh),30px);line-height:1.15;color:var(--hot-ink)}
+.relay small{font-size:clamp(14px,min(1.2vw,2.2vh),19px);line-height:1.3;font-weight:600;opacity:.75}
+.relay .when{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.relay .when span{font:800 clamp(12px,1vw,15px)/1 var(--body);background:var(--hot);color:#fff;padding:7px 11px;border-radius:999px}
 
 /* 4 et 6. tuiles numérotées, deux par ligne */
 
@@ -45,27 +46,44 @@
 .dates span{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:4px 5px 0 var(--hot);font-size:clamp(15px,min(1.4vw,2.5vh),22px);font-weight:700}
 .dates b{background:var(--hot);color:#fff;border-radius:999px;padding:.45em .8em;font:900 clamp(14px,min(1.3vw,2.4vh),21px)/1 var(--display);letter-spacing:-.03em}
 
-/* 7. données : un tableau en lignes, lisible de loin */
-.data{display:grid;gap:clamp(6px,1vh,10px)}
-.data>div{display:grid;grid-template-columns:1fr 1.25fr 1.35fr;gap:clamp(10px,1.6vw,26px);align-items:center;background:#fff;border-radius:18px;padding:clamp(10px,1.5vh,16px) clamp(16px,1.8vw,26px);
-  font-size:clamp(15px,min(1.35vw,2.4vh),22px);font-weight:600;line-height:1.25;box-shadow:5px 6px 0 var(--c,var(--pk))}
-.data>div:nth-child(3n+2){--c:var(--bl)}.data>div:nth-child(3n){--c:var(--mt)}
-.data strong{font:900 clamp(15px,min(1.45vw,2.6vh),24px)/1.1 var(--display);letter-spacing:-.03em}
-.data>.head{background:none;box-shadow:none;padding-block:0;font:800 clamp(11px,.95vw,14px)/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--hot-ink);animation:none}
-.warn{margin:0;display:flex;gap:16px;align-items:center;background:var(--yl);border-radius:20px;padding:clamp(12px,1.8vh,18px) clamp(16px,1.8vw,26px);font-size:clamp(14px,min(1.25vw,2.3vh),20px);font-weight:600;
-  animation:slidein .7s 1.6s cubic-bezier(.3,1.5,.5,1) both}
+/* 7. données : pas de cartes, une liste typographique (canal ——→ ce qu'on apprend), comme une page de magazine */
+.data{list-style:none;margin:0;padding:0;display:grid}
+.data li{display:grid;grid-template-columns:minmax(0,1fr) minmax(40px,.5fr) minmax(0,1.3fr);gap:clamp(12px,1.6vw,26px);align-items:center;padding:clamp(10px,1.7vh,18px) 0;
+  border-bottom:2px solid #3a0a221f;animation:slidein .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.25s + var(--i) * .25s)}
+.data li:first-child{border-top:2px solid #3a0a221f}
+.data li:nth-child(1){--i:0}.data li:nth-child(2){--i:1}.data li:nth-child(3){--i:2}.data li:nth-child(4){--i:3}.data li:nth-child(5){--i:4}
+.data strong{font:900 clamp(20px,min(2.2vw,3.9vh),38px)/1 var(--display);letter-spacing:-.05em}
+.data small{display:block;margin-top:6px;font-size:clamp(13px,min(1.1vw,2vh),17px);font-weight:600;opacity:.65}
+.data i{height:4px;border-radius:9px;background:var(--hot);position:relative;transform-origin:left;animation:grow-x .7s cubic-bezier(.65,0,.25,1) both;animation-delay:calc(.55s + var(--i) * .25s)}
+.data i::after{content:"";position:absolute;right:-2px;top:50%;width:14px;height:14px;border:solid var(--hot);border-width:4px 4px 0 0;translate:0 -50%;rotate:45deg}
+@keyframes grow-x{from{scale:0 1}}
+.data span{font:italic 400 clamp(24px,min(2.8vw,5vh),48px)/1.05 var(--serif);color:var(--hot-ink)}
+.warn{margin:0;display:flex;gap:16px;align-items:center;font-size:clamp(15px,min(1.35vw,2.4vh),21px);font-weight:600;
+  animation:slidein .7s 1.7s cubic-bezier(.3,1.5,.5,1) both}
 .warn b{flex-shrink:0;font:900 clamp(12px,1vw,15px)/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--hot);color:#fff;padding:9px 12px;border-radius:999px}
 
+/* 4. point de vente : pas de cartes, 4 idées en grille ouverte, gros numéros en italique, trait qui se dessine au-dessus */
+.open{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.4vh,40px) clamp(30px,5vw,80px)}
+.open>div{position:relative;display:grid;grid-template-columns:clamp(64px,6.4vw,112px) 1fr;gap:4px clamp(14px,1.6vw,24px);align-items:start;padding-top:clamp(14px,2vh,22px);
+  animation:slidein .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.25s + var(--i) * .3s)}
+.open>div:nth-child(2){--i:1}.open>div:nth-child(3){--i:2}.open>div:nth-child(4){--i:3}
+.open>div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:9px;background:var(--txt);opacity:.25;transform-origin:left;animation:grow-x .8s cubic-bezier(.65,0,.25,1) both;animation-delay:inherit}
+.open b{grid-row:span 2;font:italic 400 clamp(54px,6vw,104px)/.8 var(--serif);color:var(--hot-ink);transform-origin:30% 70%;
+  animation:numin .8s cubic-bezier(.3,1.8,.5,1) both,swing 3s ease-in-out infinite alternate;animation-delay:calc(.4s + var(--i,0) * .3s),calc(1.4s + var(--i,0) * .4s)}
+@keyframes numin{from{opacity:0;scale:0;rotate:-40deg}}
+@keyframes swing{from{rotate:-6deg}to{rotate:6deg}}
+/* coup de surligneur jaune sous le titre, après l'arrivée */
+.open h3 span{background:linear-gradient(transparent 58%,var(--yl) 58% 92%,transparent 92%) no-repeat 0 0/0 100%;animation:mark .7s cubic-bezier(.65,0,.25,1) forwards;animation-delay:calc(.9s + var(--i,0) * .3s)}
+.open>div:hover b{color:var(--hot);scale:1.15;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}
+.open h3{margin:0;font:900 clamp(22px,min(2.4vw,4.2vh),40px)/1.05 var(--display);letter-spacing:-.05em}
+.open p{margin:0;font-size:clamp(17px,min(1.6vw,2.8vh),26px);font-weight:600;line-height:1.3}
 @media (max-width:760px){
+  .open{grid-template-columns:1fr}
   .duo,.tiles{grid-template-columns:1fr}
-  .relay{grid-template-columns:1fr;gap:18px}
-  .relay::before{left:clamp(26px,2.6vw,40px);right:auto;top:0;bottom:0;width:6px;height:auto;transform-origin:top;animation-name:drawv}
-  .relay li{display:grid;grid-template-columns:auto 1fr;text-align:left;align-items:start;gap:2px 16px}
-  .relay b{grid-row:span 3;margin:0}
+  .relay{grid-template-columns:1fr}
   .stations{grid-template-columns:1fr 1fr}.stations>div,.stations>div:nth-child(even){min-height:0}
-  .data>div{grid-template-columns:1fr}.data>.head{display:none}
+  .data li{grid-template-columns:1fr}.data i{display:none}
 }
-@keyframes drawv{from{scale:1 0}}
 </style>
 </head>
 <body class="bp">
@@ -101,23 +119,23 @@
   <p class="kicker">Les canaux choisis</p>
   <h2>Un rôle <em>par canal</em></h2>
   <ol class="relay">
-    <li><b style="--c:var(--pk)">01</b><h3>Réseaux sociaux</h3><strong>Faire connaître et désirer</strong><small>TikTok, Snapchat, Instagram, YouTube Shorts, mini-série YouTube</small></li>
-    <li><b style="--c:var(--yl)">02</b><h3>Médias traditionnels</h3><strong>Rassurer le parent</strong><small>Affichage bus et métro, spot TV, pré-roll YouTube</small></li>
-    <li><b style="--c:var(--mt)">03</b><h3>Point de vente</h3><strong>L'achat d'impulsion en caisse</strong><small>Grandes surfaces, Relay</small></li>
-    <li><b style="--c:var(--lc)">04</b><h3>Pop-up store</h3><strong>Le moment fort à vivre et à filmer</strong></li>
-    <li><b style="--c:var(--pk)">05</b><h3>Site web</h3><strong>Récolter la donnée</strong><small>La vitrine, le jeu, le Chew Club</small></li>
-    <li><b style="--c:var(--yl)">06</b><h3>Après-vente</h3><strong>Faire revenir</strong><small>Recharges, éditions limitées, notifications Snap</small></li>
+    <li style="--c:var(--pk)"><b>01</b><h3>Réseaux sociaux</h3><strong>Faire connaître et désirer</strong><small>TikTok, Snapchat, Instagram, YouTube Shorts, mini-série YouTube</small></li>
+    <li style="--c:var(--yl)"><b>02</b><h3>Médias traditionnels</h3><strong>Rassurer le parent</strong><small>Affichage bus et métro, spot TV, pré-roll YouTube</small></li>
+    <li style="--c:var(--mt)"><b>03</b><h3>Point de vente</h3><strong>L'achat d'impulsion en caisse</strong><small>Grandes surfaces, Relay</small></li>
+    <li style="--c:var(--lc)"><b>04</b><h3>Pop-up store</h3><strong>Le moment fort à vivre et à filmer</strong><p class="when"><span>20 mars</span><span>30 juillet</span></p></li>
+    <li style="--c:var(--pk)"><b>05</b><h3>Site web</h3><strong>Récolter la donnée</strong><small>La vitrine, le jeu, le Gummy Club</small></li>
+    <li style="--c:var(--yl)"><b>06</b><h3>Après-vente</h3><strong>Faire revenir</strong><small>Recharges, éditions limitées, notifications Snap</small></li>
   </ol>
 </section>
 
 <section class="slide lc">
   <p class="kicker">Focus · point de vente</p>
   <h2>Gagner la bataille <em>de la caisse</em></h2>
-  <div class="tiles stag">
-    <div style="--c:var(--pk)"><b>01</b><h3>PLV en caisse</h3><p>Un présentoir en forme de capsule géante, à hauteur d'ado, à côté des bonbons.</p></div>
-    <div style="--c:var(--yl)"><b>02</b><h3>Tête de gondole</h3><p>Lors des drops et éditions limitées : la collection complète, visible de loin.</p></div>
-    <div style="--c:var(--mt)"><b>03</b><h3>Recharges</h3><p>Sachets papier à petit prix, compatibles avec l'argent de poche.</p></div>
-    <div style="--c:var(--bl)"><b>04</b><h3>QR code sur pack</h3><p>Il renvoie vers un épisode de la mini-série YouTube : le magasin alimente le digital.</p></div>
+  <div class="open">
+    <div><b>01</b><h3><span>PLV en caisse</span></h3><p>Un présentoir en forme de capsule géante, à hauteur d'ado, à côté des bonbons.</p></div>
+    <div><b>02</b><h3><span>Tête de gondole</span></h3><p>Lors des drops et éditions limitées : la collection complète, visible de loin.</p></div>
+    <div><b>03</b><h3><span>Recharges</span></h3><p>Sachets papier à petit prix, compatibles avec l'argent de poche.</p></div>
+    <div><b>04</b><h3><span>QR code sur pack</span></h3><p>Il renvoie vers un épisode de la mini-série YouTube : le magasin alimente le digital.</p></div>
   </div>
 </section>
 
@@ -130,7 +148,7 @@
     <div style="--c:var(--pk)"><b>01</b><h3>Atelier strass</h3><p>On customise sa capsule avec des strass.</p></div>
     <div style="--c:var(--yl)"><b>02</b><h3>Concours de bulle</h3><p>Le jeu du site en vrai : record du jour affiché sur écran.</p></div>
     <div style="--c:var(--bl)"><b>03</b><h3>Mur photo</h3><p>Pensé pour la story : on poste, on tague #GotChew.</p></div>
-    <div style="--c:var(--lc)"><b>04</b><h3>Inscription</h3><p>Chew Club sur place pour gagner une édition limitée.</p></div>
+    <div style="--c:var(--lc)"><b>04</b><h3>Inscription</h3><p>Gummy Club sur place pour gagner une édition limitée.</p></div>
   </div>
 </section>
 
@@ -141,22 +159,21 @@
     <div style="--c:var(--yl)"><b>01</b><h3>Vitrine</h3><p>Saveurs, capsule, éditions limitées. Lien en bio Instagram.</p></div>
     <div style="--c:var(--bl)"><b>02</b><h3>Jeu de la bulle</h3><p>On joue, on bat son record, on le partage.</p></div>
     <div style="--c:var(--mt)"><b>03</b><h3>Mur de stickers</h3><p>On compose, on capture, on poste.</p></div>
-    <div style="--c:var(--lc)"><b>04</b><h3>Chew Club</h3><p>Drops en avant-première et saveurs secrètes contre une inscription.</p></div>
+    <div style="--c:var(--lc)"><b>04</b><h3>Gummy Club</h3><p>Drops en avant-première et saveurs secrètes contre une inscription.</p></div>
   </div>
 </section>
 
 <section class="slide sf">
   <p class="kicker">Collecte de données</p>
   <h2>Ce qu'on apprend, <em>et où</em></h2>
-  <div class="data stag">
-    <div class="head"><span>Canal</span><span>Donnée collectée</span><span>À quoi elle sert</span></div>
-    <div><strong>QR code sur pack</strong><span>Lieu d'achat, saveur achetée, épisode regardé</span><span>Savoir quels magasins et saveurs marchent</span></div>
-    <div><strong>Site / Chew Club</strong><span>Email, saveur préférée, « t'es quelle Popzy&nbsp;?&nbsp;»</span><span>Prévenir des drops, personnaliser les messages</span></div>
-    <div><strong>Jeu de la bulle</strong><span>Scores, partages</span><span>Mesurer l'engagement</span></div>
-    <div><strong>Pop-up</strong><span>Inscriptions, photos taguées</span><span>Mesurer le trafic et l'UGC</span></div>
-    <div><strong>Réseaux sociaux</strong><span>Vues, partages, mentions</span><span>Notoriété et préférence</span></div>
-  </div>
-  <p class="warn"><b>RGPD</b><span>Cible de moins de 15 ans : en France, le consentement d'un parent est obligatoire pour traiter ses données. L'inscription au Chew Club passe donc par un email parent.</span></p>
+  <ol class="data">
+    <li><div><strong>QR code sur pack</strong><small>Où elle achète, quelle saveur, quel épisode</small></div><i></i><span>ce qui marche</span></li>
+    <li><div><strong>Gummy Club</strong><small>Son email et sa saveur préférée</small></div><i></i><span>la prévenir des drops</span></li>
+    <li><div><strong>Jeu de la bulle</strong><small>Ses scores et ses partages</small></div><i></i><span>l'engagement</span></li>
+    <li><div><strong>Pop-up</strong><small>Inscriptions et photos</small></div><i></i><span>le trafic et l'UGC</span></li>
+    <li><div><strong>Réseaux sociaux</strong><small>Vues et partages</small></div><i></i><span>la notoriété</span></li>
+  </ol>
+  <p class="warn"><b>RGPD</b><span>Moins de 15 ans : il faut l'accord d'un parent. On s'inscrit au Gummy Club avec l'email du parent.</span></p>
 </section>
 
 <script src="deck.js"></script>

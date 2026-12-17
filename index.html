@@ -579,7 +579,7 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
 <footer>
   <div class="wrap">
     <div class="club">
-      <h2>Rejoins le<br><em>Chew Club.</em></h2>
+      <h2>Rejoins le<br><em>Gummy Club.</em></h2>
       <div>
         <form id="form">
           <label for="mail" style="position:absolute;left:-9999px">Ton email</label>
@@ -763,7 +763,7 @@ $$('.stk',board).forEach(s=>{let ox,oy,sx,sy;
   const end=()=>s.classList.remove('drag');s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end)});
 
 /* form */
-$('#form').addEventListener('submit',e=>{e.preventDefault();say('Bienvenue au Chew Club. (Maquette : rien n\'est envoyé.)');pop(1);e.target.reset()});
+$('#form').addEventListener('submit',e=>{e.preventDefault();say('Bienvenue au Gummy Club. (Maquette : rien n\'est envoyé.)');pop(1);e.target.reset()});
 
 /* reveals */
 if(!reduce&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target)}}),{threshold:.15});
