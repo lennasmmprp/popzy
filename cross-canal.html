@@ -6,86 +6,157 @@
 <title>Popzy · Stratégie cross-canal</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
 <link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="clair.css">
+<style>
+
+/* 2. objectif : deux personnes, un déclencheur */
+.goal{font-size:clamp(26px,min(3.6vw,6.4vh),62px)}
+.goal em{color:var(--hot-ink)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,36px)}
+.duo>div{border-radius:28px;padding:clamp(18px,2.2vw,32px);display:flex;flex-direction:column;gap:10px;background:#fff}
+.duo>div:first-child{box-shadow:8px 9px 0 var(--hot)}.duo>div:last-child{box-shadow:8px 9px 0 var(--bl)}
+.duo h3{margin:0;font:900 clamp(30px,min(3.6vw,6vh),60px)/1 var(--display);letter-spacing:-.05em}
+.duo p{margin:0;font-size:clamp(17px,min(1.6vw,2.8vh),26px);font-weight:600}
+
+/* 3. le relais : 6 canaux reliés par une ligne qui se dessine */
+.relay{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(8px,1.2vw,18px);position:relative}
+.relay::before{content:"";position:absolute;left:6%;right:6%;top:clamp(26px,2.6vw,40px);height:6px;border-radius:9px;background:#fff;transform-origin:left;animation:draw 1.6s .2s cubic-bezier(.65,0,.25,1) both}
+@keyframes draw{from{scale:0 1}}
+.relay li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;animation:pop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.35s + var(--i) * .25s)}
+.relay li:nth-child(1){--i:0}.relay li:nth-child(2){--i:1}.relay li:nth-child(3){--i:2}.relay li:nth-child(4){--i:3}.relay li:nth-child(5){--i:4}.relay li:nth-child(6){--i:5}
+.relay b{display:grid;place-items:center;width:clamp(54px,5.2vw,80px);aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 0 0 6px #fff,4px 6px 0 6px var(--hot);
+  font:900 clamp(18px,1.8vw,28px)/1 var(--display);letter-spacing:-.04em;margin-bottom:8px}
+.relay h3{margin:0;font:900 clamp(15px,min(1.45vw,2.6vh),24px)/1.05 var(--display);letter-spacing:-.04em;text-wrap:balance}
+.relay strong{font-size:clamp(15px,min(1.4vw,2.5vh),23px);line-height:1.15;color:var(--hot-ink)}
+.relay small{font-size:clamp(12px,min(1vw,1.9vh),16px);line-height:1.3;opacity:.8}
+
+/* 4 et 6. tuiles numérotées, deux par ligne */
+
+/* 5. pop-up : 4 stations côte à côte */
+.stations{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.8vw,26px);align-items:end}
+.stations>div{border-radius:28px 28px 28px 8px;padding:clamp(18px,2vw,28px);background:var(--c);min-height:min(34vh,300px);display:flex;flex-direction:column;justify-content:flex-end;gap:10px;box-shadow:7px 8px 0 #fff}
+.stations>div:nth-child(odd){rotate:-1.5deg}.stations>div:nth-child(even){rotate:1.5deg;min-height:min(38vh,340px)}
+.stations b{font:900 clamp(44px,5vw,88px)/.85 var(--display);letter-spacing:-.06em;color:#fff;-webkit-text-stroke:2.5px var(--hot);paint-order:stroke fill;margin-bottom:auto}
+.stations h3{margin:0;font:900 clamp(19px,min(2vw,3.6vh),34px)/1.05 var(--display);letter-spacing:-.04em}
+.stations p{margin:0;font-size:clamp(15px,min(1.4vw,2.5vh),23px);font-weight:600;line-height:1.3}
+.where{margin:0;font-size:clamp(17px,min(1.7vw,3vh),28px);font-weight:600}
+.where b{background:#fff;padding:.05em .35em;border-radius:.3em}
+.dates{display:flex;flex-wrap:wrap;gap:12px 18px;animation:pop .6s .3s cubic-bezier(.3,1.6,.5,1) both}
+.dates span{display:flex;align-items:center;gap:12px;background:#fff;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:4px 5px 0 var(--hot);font-size:clamp(15px,min(1.4vw,2.5vh),22px);font-weight:700}
+.dates b{background:var(--hot);color:#fff;border-radius:999px;padding:.45em .8em;font:900 clamp(14px,min(1.3vw,2.4vh),21px)/1 var(--display);letter-spacing:-.03em}
+
+/* 7. données : un tableau en lignes, lisible de loin */
+.data{display:grid;gap:clamp(6px,1vh,10px)}
+.data>div{display:grid;grid-template-columns:1fr 1.25fr 1.35fr;gap:clamp(10px,1.6vw,26px);align-items:center;background:#fff;border-radius:18px;padding:clamp(10px,1.5vh,16px) clamp(16px,1.8vw,26px);
+  font-size:clamp(15px,min(1.35vw,2.4vh),22px);font-weight:600;line-height:1.25;box-shadow:5px 6px 0 var(--c,var(--pk))}
+.data>div:nth-child(3n+2){--c:var(--bl)}.data>div:nth-child(3n){--c:var(--mt)}
+.data strong{font:900 clamp(15px,min(1.45vw,2.6vh),24px)/1.1 var(--display);letter-spacing:-.03em}
+.data>.head{background:none;box-shadow:none;padding-block:0;font:800 clamp(11px,.95vw,14px)/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--hot-ink);animation:none}
+.warn{margin:0;display:flex;gap:16px;align-items:center;background:var(--yl);border-radius:20px;padding:clamp(12px,1.8vh,18px) clamp(16px,1.8vw,26px);font-size:clamp(14px,min(1.25vw,2.3vh),20px);font-weight:600;
+  animation:slidein .7s 1.6s cubic-bezier(.3,1.5,.5,1) both}
+.warn b{flex-shrink:0;font:900 clamp(12px,1vw,15px)/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--hot);color:#fff;padding:9px 12px;border-radius:999px}
+
+@media (max-width:760px){
+  .duo,.tiles{grid-template-columns:1fr}
+  .relay{grid-template-columns:1fr;gap:18px}
+  .relay::before{left:clamp(26px,2.6vw,40px);right:auto;top:0;bottom:0;width:6px;height:auto;transform-origin:top;animation-name:drawv}
+  .relay li{display:grid;grid-template-columns:auto 1fr;text-align:left;align-items:start;gap:2px 16px}
+  .relay b{grid-row:span 3;margin:0}
+  .stations{grid-template-columns:1fr 1fr}.stations>div,.stations>div:nth-child(even){min-height:0}
+  .data>div{grid-template-columns:1fr}.data>.head{display:none}
+}
+@keyframes drawv{from{scale:1 0}}
+</style>
 </head>
-<body>
+<body class="bp">
 
 <section class="slide cover">
   <p class="kicker">Étape 3</p>
-  <h1>Stratégie <em>cross-canal</em></h1>
+  <h1>Stratégie <span>cross-canal</span></h1>
   <p class="lead">Comment les canaux se passent le relais, sans rupture.</p>
-  <span class="num" aria-hidden="true">03</span>
+  <div class="bubbles" aria-hidden="true">
+    <i style="--c:var(--bl);--d:.2s;width:clamp(120px,18vw,300px);aspect-ratio:1;right:7%;top:8%"></i>
+    <i style="--c:var(--yl);--d:.4s;width:clamp(70px,9vw,150px);aspect-ratio:1;right:31%;top:20%"></i>
+    <i style="--c:var(--lc);--d:.6s;width:clamp(70px,8vw,140px);aspect-ratio:1;right:3%;top:44%"></i>
+    <i style="--c:var(--mt);--d:.8s;width:clamp(50px,6vw,100px);aspect-ratio:1;right:22%;top:64%"></i>
+    <i style="--c:#fff;--d:1s;width:clamp(30px,3.5vw,56px);aspect-ratio:1;right:40%;top:66%"></i>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Réseaux sociaux</span><span>Médias traditionnels</span><span>Point de vente</span><span>Pop-up store</span><span>Site web</span><span>Après-vente</span>
+    <span>Réseaux sociaux</span><span>Médias traditionnels</span><span>Point de vente</span><span>Pop-up store</span><span>Site web</span><span>Après-vente</span>
+  </div></div>
 </section>
 
-<section class="slide">
+<section class="slide yl">
   <p class="kicker">L'objectif</p>
-  <p class="big">Un parcours <em>fluide</em>, sans rupture, qui collecte de la donnée à chaque étape.</p>
-  <div class="cards cols2">
-    <div class="card p"><h3>Deux personnes, deux discours</h3><p><b>L'ado</b> consomme et réclame : on lui parle sur les réseaux.</p><p><b>Le parent</b> achète : on le rassure par les médias traditionnels.</p></div>
-    <div class="card b"><h3>Qui déclenche l'achat ?</h3><p>L'ado qui réclame en caisse. Tous les canaux poussent vers ce moment-là.</p></div>
+  <p class="big goal">Un parcours <em>fluide</em>, sans rupture, qui collecte de la donnée à chaque étape.</p>
+  <div class="duo stag">
+    <div><h3>L'ado</h3><p>Consomme et réclame.</p><span class="pill">On lui parle sur les réseaux</span></div>
+    <div><h3>Le parent</h3><p>Achète.</p><span class="pill" style="--c:var(--bl)">On le rassure par les médias traditionnels</span></div>
   </div>
+  <p class="trigger"><b>Qui déclenche l'achat ?</b> L'ado qui réclame en caisse. Tous les canaux poussent vers ce moment-là.</p>
 </section>
 
-<section class="slide">
+<section class="slide bl">
   <p class="kicker">Les canaux choisis</p>
-  <h2>Un rôle par canal</h2>
-  <div class="cards">
-    <div class="card p"><span class="ico">📱</span><h3>Réseaux sociaux</h3><p>TikTok, Snapchat, Instagram. Faire connaître et faire désirer.</p></div>
-    <div class="card y"><span class="ico">🚏</span><h3>Médias traditionnels</h3><p>Affichage bus et métro, spot TV, pré-roll YouTube. Rassurer le parent.</p></div>
-    <div class="card b"><span class="ico">🛒</span><h3>Point de vente</h3><p>Grandes surfaces, tabac-presse, Relay. L'achat d'impulsion en caisse.</p></div>
-    <div class="card l"><span class="ico">🎪</span><h3>Pop-up store</h3><p>Le moment fort à vivre et à filmer.</p></div>
-    <div class="card p"><span class="ico">💻</span><h3>Site web</h3><p>La vitrine, le jeu, le Chew Club. Là où on récolte la donnée.</p></div>
-    <div class="card b"><span class="ico">🔁</span><h3>Après-vente</h3><p>Recharges, éditions limitées, notifications Snap. Faire revenir.</p></div>
-  </div>
+  <h2>Un rôle <em>par canal</em></h2>
+  <ol class="relay">
+    <li><b style="--c:var(--pk)">01</b><h3>Réseaux sociaux</h3><strong>Faire connaître et désirer</strong><small>TikTok, Snapchat, Instagram, YouTube Shorts, mini-série YouTube</small></li>
+    <li><b style="--c:var(--yl)">02</b><h3>Médias traditionnels</h3><strong>Rassurer le parent</strong><small>Affichage bus et métro, spot TV, pré-roll YouTube</small></li>
+    <li><b style="--c:var(--mt)">03</b><h3>Point de vente</h3><strong>L'achat d'impulsion en caisse</strong><small>Grandes surfaces, Relay</small></li>
+    <li><b style="--c:var(--lc)">04</b><h3>Pop-up store</h3><strong>Le moment fort à vivre et à filmer</strong></li>
+    <li><b style="--c:var(--pk)">05</b><h3>Site web</h3><strong>Récolter la donnée</strong><small>La vitrine, le jeu, le Chew Club</small></li>
+    <li><b style="--c:var(--yl)">06</b><h3>Après-vente</h3><strong>Faire revenir</strong><small>Recharges, éditions limitées, notifications Snap</small></li>
+  </ol>
 </section>
 
-<section class="slide">
+<section class="slide lc">
   <p class="kicker">Focus · point de vente</p>
   <h2>Gagner la bataille <em>de la caisse</em></h2>
-  <div class="cards">
-    <div class="card p"><span class="ico">🧲</span><h3>PLV en caisse</h3><p>Un présentoir en forme de capsule géante, à hauteur d'ado, à côté des bonbons.</p></div>
-    <div class="card b"><span class="ico">🏷️</span><h3>Tête de gondole</h3><p>Lors des drops et éditions limitées : la collection complète, visible de loin.</p></div>
-    <div class="card y"><span class="ico">📄</span><h3>Recharges</h3><p>Sachets papier à petit prix, compatibles avec l'argent de poche.</p></div>
-    <div class="card l"><span class="ico">📲</span><h3>QR code sur pack</h3><p>Il renvoie vers le site et le Chew Club : le magasin alimente le digital.</p></div>
+  <div class="tiles stag">
+    <div style="--c:var(--pk)"><b>01</b><h3>PLV en caisse</h3><p>Un présentoir en forme de capsule géante, à hauteur d'ado, à côté des bonbons.</p></div>
+    <div style="--c:var(--yl)"><b>02</b><h3>Tête de gondole</h3><p>Lors des drops et éditions limitées : la collection complète, visible de loin.</p></div>
+    <div style="--c:var(--mt)"><b>03</b><h3>Recharges</h3><p>Sachets papier à petit prix, compatibles avec l'argent de poche.</p></div>
+    <div style="--c:var(--bl)"><b>04</b><h3>QR code sur pack</h3><p>Il renvoie vers un épisode de la mini-série YouTube : le magasin alimente le digital.</p></div>
   </div>
 </section>
 
-<section class="slide">
+<section class="slide mt">
   <p class="kicker">Focus · pop-up store</p>
   <h2>Le pop-up : <em>vivre</em> Popzy</h2>
-  <p class="lead">En centre commercial, là où les ados sortent en groupe le samedi.</p>
-  <div class="cards">
-    <div class="card p"><h3>Bar à custom</h3><p>On décore sa capsule avec les stickers des 3 héroïnes.</p></div>
-    <div class="card b"><h3>Concours de bulle</h3><p>Le jeu du site en vrai : record du jour affiché sur écran.</p></div>
-    <div class="card y"><h3>Mur photo</h3><p>Pensé pour la story : on poste, on tague #GotChew.</p></div>
-    <div class="card l"><h3>Inscription</h3><p>Chew Club sur place pour gagner une édition limitée.</p></div>
+  <p class="where">En <b>centre commercial</b>, là où les ados sortent en groupe le samedi.</p>
+  <div class="dates"><span><b>20 mars</b>Journée du bonheur</span><span><b>30 juillet</b>Journée de l'amitié</span></div>
+  <div class="stations stag">
+    <div style="--c:var(--pk)"><b>01</b><h3>Atelier strass</h3><p>On customise sa capsule avec des strass.</p></div>
+    <div style="--c:var(--yl)"><b>02</b><h3>Concours de bulle</h3><p>Le jeu du site en vrai : record du jour affiché sur écran.</p></div>
+    <div style="--c:var(--bl)"><b>03</b><h3>Mur photo</h3><p>Pensé pour la story : on poste, on tague #GotChew.</p></div>
+    <div style="--c:var(--lc)"><b>04</b><h3>Inscription</h3><p>Chew Club sur place pour gagner une édition limitée.</p></div>
   </div>
 </section>
 
 <section class="slide">
   <p class="kicker">Focus · site web</p>
-  <h2>Le site : le point de ralliement</h2>
-  <div class="cards">
-    <div class="card p"><span class="ico">🛍️</span><h3>Vitrine</h3><p>Saveurs, capsule, éditions limitées. Lien en bio Instagram.</p></div>
-    <div class="card b"><span class="ico">🎮</span><h3>Jeu de la bulle</h3><p>On joue, on bat son record, on le partage.</p></div>
-    <div class="card y"><span class="ico">⭐</span><h3>Mur de stickers</h3><p>On compose, on capture, on poste.</p></div>
-    <div class="card l"><span class="ico">💌</span><h3>Chew Club</h3><p>Drops en avant-première et saveurs secrètes contre une inscription.</p></div>
+  <h2>Le site : <em>le point de ralliement</em></h2>
+  <div class="tiles stag">
+    <div style="--c:var(--yl)"><b>01</b><h3>Vitrine</h3><p>Saveurs, capsule, éditions limitées. Lien en bio Instagram.</p></div>
+    <div style="--c:var(--bl)"><b>02</b><h3>Jeu de la bulle</h3><p>On joue, on bat son record, on le partage.</p></div>
+    <div style="--c:var(--mt)"><b>03</b><h3>Mur de stickers</h3><p>On compose, on capture, on poste.</p></div>
+    <div style="--c:var(--lc)"><b>04</b><h3>Chew Club</h3><p>Drops en avant-première et saveurs secrètes contre une inscription.</p></div>
   </div>
 </section>
 
-<section class="slide">
+<section class="slide sf">
   <p class="kicker">Collecte de données</p>
-  <h2>Ce qu'on apprend, et où</h2>
-  <table class="tbl">
-    <thead><tr><th>Canal</th><th>Donnée collectée</th><th>À quoi elle sert</th></tr></thead>
-    <tbody>
-      <tr><th>QR code sur pack</th><td>Lieu d'achat, saveur achetée</td><td>Savoir quels magasins et saveurs marchent</td></tr>
-      <tr><th>Site / Chew Club</th><td>Email, saveur préférée, « t'es quelle Popzy ? »</td><td>Prévenir des drops, personnaliser les messages</td></tr>
-      <tr><th>Jeu de la bulle</th><td>Scores, partages</td><td>Mesurer l'engagement</td></tr>
-      <tr><th>Pop-up</th><td>Inscriptions, photos taguées</td><td>Mesurer le trafic et l'UGC</td></tr>
-      <tr><th>Réseaux sociaux</th><td>Vues, partages, mentions</td><td>Notoriété et préférence</td></tr>
-    </tbody>
-  </table>
-  <p class="note">⚠️ Cible de moins de 15 ans : en France, le consentement d'un parent est obligatoire pour traiter ses données (RGPD). L'inscription au Chew Club passe donc par un email parent.</p>
+  <h2>Ce qu'on apprend, <em>et où</em></h2>
+  <div class="data stag">
+    <div class="head"><span>Canal</span><span>Donnée collectée</span><span>À quoi elle sert</span></div>
+    <div><strong>QR code sur pack</strong><span>Lieu d'achat, saveur achetée, épisode regardé</span><span>Savoir quels magasins et saveurs marchent</span></div>
+    <div><strong>Site / Chew Club</strong><span>Email, saveur préférée, « t'es quelle Popzy&nbsp;?&nbsp;»</span><span>Prévenir des drops, personnaliser les messages</span></div>
+    <div><strong>Jeu de la bulle</strong><span>Scores, partages</span><span>Mesurer l'engagement</span></div>
+    <div><strong>Pop-up</strong><span>Inscriptions, photos taguées</span><span>Mesurer le trafic et l'UGC</span></div>
+    <div><strong>Réseaux sociaux</strong><span>Vues, partages, mentions</span><span>Notoriété et préférence</span></div>
+  </div>
+  <p class="warn"><b>RGPD</b><span>Cible de moins de 15 ans : en France, le consentement d'un parent est obligatoire pour traiter ses données. L'inscription au Chew Club passe donc par un email parent.</span></p>
 </section>
 
 <script src="deck.js"></script>

@@ -6,31 +6,8 @@
 <title>Popzy · Bénéfice produit</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
 <link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="clair.css">
 <style>
-/* ===== DA bénéfice produit : palette du logo en aplats clairs, aucun fond sombre, typo géante ===== */
-.bp{--pk:#FABBCB;--yl:#FFE671;--bl:#BCE1F2;--mt:#A8E6CF;--lc:#D4B2D8;--hot:#FF2D87;--txt:#3A0A22;--soft:#FFF6F9}
-.bp .slide{--bg:var(--pk);background:var(--bg);color:var(--txt)}
-.bp .slide::before,.bp .seal,.bp .cover .num{display:none}
-.bp .slide.yl{--bg:var(--yl)}.bp .slide.bl{--bg:var(--bl)}.bp .slide.lc{--bg:var(--lc)}.bp .slide.sf{--bg:var(--soft)}
-.bp .kicker{display:inline-block;align-self:flex-start;padding:9px 16px;border-radius:999px;background:#fff;color:var(--hot-ink);letter-spacing:.14em;box-shadow:3px 4px 0 var(--hot)}
-.bp .slide h1 em,.bp .slide h2 em{color:var(--hot-ink)}
-.bp .next-page{background:var(--hot);color:#fff;box-shadow:4px 5px 0 #fff}
-.bp .next-page:hover{background:#fff;color:var(--hot-ink)}
-
-/* 1. couverture : typo géante, bulles de couleur qui flottent, bandeau qui défile */
-.bp .cover{padding-bottom:150px;overflow:hidden}
-.bp .cover h1{font-size:clamp(54px,min(11vw,17vh),210px);line-height:.86;margin:14px 0 18px}
-.bp .cover h1 span{display:block;color:#fff;-webkit-text-stroke:4px var(--hot);paint-order:stroke fill;text-shadow:8px 9px 0 var(--hot)}
-.bp .cover .lead{font-size:clamp(18px,min(1.9vw,3.2vh),32px)}
-.bubbles{position:absolute;inset:0;z-index:-1;pointer-events:none;animation:none}
-.bubbles i{position:absolute;border-radius:50%;background:var(--c);animation:pop .8s var(--d) cubic-bezier(.3,1.7,.5,1) both,floaty 6s calc(var(--d) + .8s) ease-in-out infinite alternate}
-.bubbles i::after{content:"";position:absolute;left:22%;top:18%;width:22%;height:22%;border-radius:50%;background:#ffffffaa}
-@keyframes floaty{to{translate:0 -22px}}
-.marquee{position:absolute;left:-2%;right:-2%;bottom:84px;overflow:hidden;background:var(--hot);color:#fff;rotate:-2deg;padding:14px 0;animation:none}
-.marquee div{display:flex;width:max-content;animation:roll 22s linear infinite}
-.marquee span{font:900 clamp(16px,1.6vw,24px)/1 var(--display);letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;padding-right:1.4em;display:flex;align-items:center;gap:1.4em}
-.marquee span::after{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--yl)}
-@keyframes roll{to{transform:translateX(-50%)}}
 
 /* 2. promesse ≠ bénéfice : la diapo coupée en deux aplats rose / jaune */
 .bp .slide.full{padding:0}

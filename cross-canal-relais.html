@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Popzy · Les canaux se parlent</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="clair.css">
+<style>
+/* 2. la boucle : 6 canaux autour de la mini-série, un anneau en pointillés qui tourne = le relais */
+.loop-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,4vw,70px);align-items:center}
+.loop{position:relative;width:min(100%,56vh);aspect-ratio:1;justify-self:center;--r:39%}
+.loop::before{content:"";position:absolute;inset:11%;border-radius:50%;border:5px dashed #fff;animation:turn 30s linear infinite}
+@keyframes turn{to{rotate:360deg}}
+.loop .hub{position:absolute;inset:31%;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-content:center;text-align:center;gap:4px;padding:8px;
+  box-shadow:0 0 0 10px #ffffff88;animation:pop .8s .2s cubic-bezier(.3,1.7,.5,1) both,pulse 2.4s 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 22px #ffffff44}}
+.loop .hub b{font:900 clamp(15px,min(1.7vw,3vh),28px)/1 var(--display);letter-spacing:-.04em}
+.loop .hub small{font:700 clamp(10px,.9vw,14px)/1.1 var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.node{position:absolute;left:var(--x);top:var(--y);width:0;height:0}
+.node i{position:absolute;left:0;top:0;transform:translate(-50%,-50%);
+  font:900 clamp(11px,min(1.1vw,2vh),17px)/1.1 var(--display);font-style:normal;letter-spacing:-.03em;text-align:center;width:max-content;max-width:9.5em;
+  background:#fff;padding:.7em .9em;border-radius:999px;box-shadow:4px 5px 0 var(--c);animation:popin .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.6s + var(--n) * .2s)}
+@keyframes popin{from{opacity:0;scale:.4}}
+.loop-txt{display:grid;gap:clamp(12px,2vh,22px)}
+.loop-txt p{margin:0;font-size:clamp(18px,min(1.8vw,3.1vh),30px);font-weight:600;line-height:1.3}
+.loop-txt p b{color:var(--hot-ink)}
+
+/* 3 et 4. les passages de relais : de → vers, et comment */
+.hand{display:grid;gap:clamp(8px,1.4vh,14px)}
+.hand>div{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.6fr);gap:clamp(12px,2vw,32px);align-items:center;background:#fff;border-radius:22px;padding:clamp(12px,1.8vh,18px) clamp(16px,1.8vw,26px);box-shadow:6px 7px 0 var(--c,var(--hot))}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.route em{font:900 clamp(13px,min(1.25vw,2.3vh),20px)/1 var(--display);font-style:normal;letter-spacing:-.03em;padding:.55em .8em;border-radius:999px;background:var(--from,var(--pk))}
+.route em+em{background:var(--to,var(--bl))}
+.route em+em::before{content:"→ ";color:var(--hot)}
+.hand p{margin:0;font-size:clamp(16px,min(1.5vw,2.7vh),25px);font-weight:600;line-height:1.3}
+.hand p b{color:var(--hot-ink)}
+
+/* 5. une semaine dans la vie de la cible : la frise */
+.week{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(8px,1vw,14px);position:relative}
+.week::before{content:"";position:absolute;left:0;right:0;top:clamp(17px,1.6vw,24px);height:5px;border-radius:9px;background:var(--hot);transform-origin:left;animation:draw 2.4s .2s cubic-bezier(.65,0,.25,1) both}
+@keyframes draw{from{scale:0 1}}
+.week li{position:relative;display:flex;flex-direction:column;gap:8px;animation:pop .6s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.3s + var(--n) * .3s)}
+.week li>b{align-self:flex-start;font:900 clamp(11px,1vw,15px)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;background:#fff;color:var(--hot-ink);padding:10px 12px;border-radius:999px;box-shadow:0 0 0 4px var(--bg)}
+.week li>div{flex:1;background:#fff;border-radius:20px;padding:clamp(10px,1.2vw,16px);display:flex;flex-direction:column;gap:6px;box-shadow:5px 6px 0 var(--c)}
+.week strong{font:900 clamp(12px,min(1.15vw,2.1vh),18px)/1.1 var(--display);letter-spacing:-.03em}
+.week p{margin:0;font-size:clamp(13px,min(1.15vw,2.1vh),18px);line-height:1.3;font-weight:600}
+
+/* 6. les 3 règles */
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,30px)}
+.rules>div{background:#fff;border-radius:28px;padding:clamp(18px,2.2vw,32px);display:flex;flex-direction:column;gap:10px;box-shadow:8px 9px 0 var(--c)}
+.rules b{font:900 clamp(44px,5vw,90px)/.85 var(--display);letter-spacing:-.06em;color:var(--c);-webkit-text-stroke:2.5px var(--hot);paint-order:stroke fill}
+.rules h3{margin:0;font:900 clamp(19px,min(2vw,3.6vh),34px)/1.05 var(--display);letter-spacing:-.04em}
+.rules p{margin:0;font-size:clamp(15px,min(1.4vw,2.5vh),23px);font-weight:600;line-height:1.3}
+
+@media (max-width:760px){
+  .loop-wrap,.hand>div,.rules{grid-template-columns:1fr}
+  .loop{width:min(100%,340px)}
+  .week{grid-template-columns:1fr}.week::before{display:none}
+}
+</style>
+</head>
+<body class="bp">
+
+<section class="slide cover">
+  <p class="kicker">Étape 3 · suite</p>
+  <h1>Les canaux <span>se parlent</span></h1>
+  <p class="lead">Comment chaque canal passe le relais au suivant, avec la mini-série YouTube au centre.</p>
+  <div class="bubbles" aria-hidden="true">
+    <i style="--c:var(--yl);--d:.2s;width:clamp(120px,18vw,300px);aspect-ratio:1;right:6%;top:8%"></i>
+    <i style="--c:var(--mt);--d:.4s;width:clamp(70px,9vw,150px);aspect-ratio:1;right:30%;top:16%"></i>
+    <i style="--c:var(--bl);--d:.6s;width:clamp(70px,8vw,140px);aspect-ratio:1;right:3%;top:46%"></i>
+    <i style="--c:var(--lc);--d:.8s;width:clamp(50px,6vw,100px);aspect-ratio:1;right:22%;top:64%"></i>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Je vois</span><span>Je regarde</span><span>Je réclame</span><span>Je scanne</span><span>Je m'inscris</span><span>Je viens</span><span>Je poste</span><span>Je reviens</span>
+    <span>Je vois</span><span>Je regarde</span><span>Je réclame</span><span>Je scanne</span><span>Je m'inscris</span><span>Je viens</span><span>Je poste</span><span>Je reviens</span>
+  </div></div>
+</section>
+
+<section class="slide bl">
+  <p class="kicker">La boucle</p>
+  <h2>Un cercle, <em>pas une ligne droite</em></h2>
+  <div class="loop-wrap">
+    <div class="loop" aria-hidden="true">
+      <div class="hub"><small>Au centre</small><b>Mini-série YouTube</b></div>
+      <div class="node" style="--x:50%;--y:11%;--n:0"><i style="--c:var(--yl)">Médias traditionnels</i></div>
+      <div class="node" style="--x:84%;--y:30.5%;--n:1"><i style="--c:var(--pk)">Réseaux sociaux</i></div>
+      <div class="node" style="--x:84%;--y:69.5%;--n:2"><i style="--c:var(--mt)">Point de vente</i></div>
+      <div class="node" style="--x:50%;--y:89%;--n:3"><i style="--c:var(--lc)">Site · Chew Club</i></div>
+      <div class="node" style="--x:16%;--y:69.5%;--n:4"><i style="--c:var(--yl)">Pop-up store</i></div>
+      <div class="node" style="--x:16%;--y:30.5%;--n:5"><i style="--c:var(--pk)">Après-vente</i></div>
+    </div>
+    <div class="loop-txt stag">
+      <p>Chaque canal <b>renvoie vers un autre</b> : un lien, un QR code, un hashtag.</p>
+      <p>La <b>mini-série YouTube</b> est le point de passage : on y arrive depuis les réseaux et depuis le magasin.</p>
+      <p>À la fin de la boucle, on <b>recommence</b> : nouvelle saveur, nouvel épisode.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide yl">
+  <p class="kicker">Les relais · 1/2</p>
+  <h2>De la découverte <em>à la caisse</em></h2>
+  <div class="hand stag">
+    <div style="--c:var(--yl)"><p class="route"><em style="--from:var(--yl)">Médias traditionnels</em><em style="--to:var(--pk)">Réseaux sociaux</em></p><p>L'affiche et le spot TV montrent le <b>#GotChew</b> : l'ado va le chercher sur TikTok. Le parent, lui, est rassuré.</p></div>
+    <div style="--c:var(--pk)"><p class="route"><em>Réseaux sociaux</em><em style="--to:var(--hot);color:#fff">Mini-série</em></p><p>Les Shorts et TikTok sont des <b>extraits des épisodes</b>. Pour connaître la suite, on va sur YouTube.</p></div>
+    <div style="--c:var(--hot)"><p class="route"><em style="--from:var(--hot);color:#fff">Mini-série</em><em style="--to:var(--mt)">Point de vente</em></p><p>Chaque épisode se termine sur la <b>saveur du moment, dispo en caisse</b>. L'ado la réclame au parent.</p></div>
+    <div style="--c:var(--mt)"><p class="route"><em style="--from:var(--mt)">Point de vente</em><em style="--to:var(--hot);color:#fff">Mini-série</em></p><p>Le <b>QR code sur le pack</b> ouvre un épisode bonus, réservé à celles qui ont la capsule.</p></div>
+  </div>
+</section>
+
+<section class="slide lc">
+  <p class="kicker">Les relais · 2/2</p>
+  <h2>De la caisse <em>au retour</em></h2>
+  <div class="hand stag">
+    <div style="--c:var(--lc)"><p class="route"><em style="--from:var(--hot);color:#fff">Mini-série</em><em style="--to:var(--lc)">Site · Chew Club</em></p><p>Le lien sous la vidéo : <b>s'inscrire pour voir l'épisode suivant avant tout le monde</b> (avec l'email d'un parent).</p></div>
+    <div style="--c:var(--yl)"><p class="route"><em style="--from:var(--lc)">Site · Chew Club</em><em style="--to:var(--yl)">Pop-up store</em></p><p>Les membres reçoivent <b>les dates du pop-up</b> et une invitation à venir en groupe.</p></div>
+    <div style="--c:var(--pk)"><p class="route"><em style="--from:var(--yl)">Pop-up store</em><em style="--to:var(--pk)">Réseaux sociaux</em></p><p>Le mur photo est pensé pour la story : on <b>poste et on tague #GotChew</b>. Le contenu des ados nourrit les réseaux.</p></div>
+    <div style="--c:var(--mt)"><p class="route"><em style="--from:var(--pk)">Après-vente</em><em style="--to:var(--mt)">Point de vente</em></p><p>Notification Snap et email Chew Club : <b>nouvelle recharge, édition limitée</b>. Retour en caisse.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <p class="kicker">Le relais en action</p>
+  <h2>Une semaine <em>de la cible</em></h2>
+  <ol class="week">
+    <li style="--n:0"><b>Lundi</b><div style="--c:var(--yl)"><strong>Métro</strong><p>Elle voit l'affiche Popzy.</p></div></li>
+    <li style="--n:1"><b>Mardi</b><div style="--c:var(--pk)"><strong>TikTok</strong><p>Un extrait de la mini-série tourne. Elle veut la suite.</p></div></li>
+    <li style="--n:2"><b>Mercredi</b><div style="--c:var(--hot)"><strong>YouTube</strong><p>Elle regarde l'épisode, qui finit sur la nouvelle saveur.</p></div></li>
+    <li style="--n:3"><b>Jeudi</b><div style="--c:var(--mt)"><strong>En caisse</strong><p>Elle réclame Popzy. Elle scanne le QR code : épisode bonus.</p></div></li>
+    <li style="--n:4"><b>Vendredi</b><div style="--c:var(--lc)"><strong>Chew Club</strong><p>Elle s'inscrit, avec l'email de sa mère.</p></div></li>
+    <li style="--n:5"><b>Samedi</b><div style="--c:var(--yl)"><strong>Pop-up</strong><p>Elle y va avec ses potes et poste une story #GotChew.</p></div></li>
+    <li style="--n:6"><b>Dimanche</b><div style="--c:var(--bl)"><strong>Snap</strong><p>Notif : nouvelle recharge la semaine prochaine.</p></div></li>
+  </ol>
+</section>
+
+<section class="slide mt">
+  <p class="kicker">À retenir</p>
+  <h2>Trois règles <em>pour que ça marche</em></h2>
+  <div class="rules stag">
+    <div style="--c:var(--pk)"><b>01</b><h3>Toujours une porte de sortie</h3><p>Chaque contenu renvoie ailleurs : lien, QR code ou hashtag.</p></div>
+    <div style="--c:var(--yl)"><b>02</b><h3>La mini-série au centre</h3><p>Elle relie le magasin au digital, dans les deux sens.</p></div>
+    <div style="--c:var(--bl)"><b>03</b><h3>Une donnée à chaque passage</h3><p>Scan, vue, inscription, post : on sait ce qui marche.</p></div>
+  </div>
+</section>
+
+<script src="deck.js"></script>
+</body>
+</html>

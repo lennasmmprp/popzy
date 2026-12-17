@@ -5,6 +5,7 @@
     ['nom.html', 'Présentation de la marque'],
     ['benefice.html', 'Bénéfice produit'],
     ['cross-canal.html', 'Stratégie cross-canal'],
+    ['cross-canal-relais.html', 'Les canaux se parlent', true],
     ['parcours.html', 'Parcours client'],
     ['social-media.html', 'Stratégie social media'],
   ];
