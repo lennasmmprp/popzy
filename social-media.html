@@ -6,87 +6,369 @@
 <title>Popzy · Stratégie social media</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
 <link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="clair.css">
+<style>
+/* couleurs fixes : piliers et plateformes gardent la même couleur sur toutes les diapos */
+.bp{--prod:var(--pk);--comm:var(--yl);--marq:var(--bl);--tt:var(--pk);--ig:var(--mt);--sc:var(--yl);--yt:var(--bl)}
+.lab{font:800 clamp(11px,.95vw,14px)/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:8px 14px;border-radius:999px;background:var(--c,#fff);font:800 clamp(13px,1.15vw,18px)/1 var(--body);box-shadow:0 3px 0 #3a0a2222;animation:pop .5s cubic-bezier(.3,1.7,.5,1) both;animation-delay:calc(.6s + var(--i,0) * .12s)}
+.chips span:nth-child(2){--i:1}.chips span:nth-child(3){--i:2}.chips span:nth-child(4){--i:3}.chips span:nth-child(5){--i:4}
+
+/* 2. les 3 piliers : une barre 45 / 35 / 20 qui se remplit */
+.mix{display:grid;grid-template-columns:45fr 35fr 20fr;gap:10px;margin-top:3vh}
+.mix>div{display:flex;flex-direction:column;gap:10px}
+.mix .bar{height:clamp(70px,13vh,130px);border-radius:22px;background:var(--c);display:flex;align-items:center;padding:0 clamp(14px,1.6vw,26px);font:900 clamp(34px,4vw,72px)/1 var(--display);letter-spacing:-.05em;
+  box-shadow:inset -8px -10px 0 #3a0a2212;transform-origin:left;animation:grow-x .9s cubic-bezier(.65,0,.25,1) both;animation-delay:calc(.3s + var(--i) * .3s)}
+@keyframes grow-x{from{transform:scaleX(0)}}
+.mix h3{margin:0;font:900 clamp(20px,2.1vw,36px)/1 var(--display);letter-spacing:-.05em}
+.mix p{margin:0;font-size:clamp(14px,min(1.3vw,2.3vh),21px);font-weight:600;line-height:1.3;animation:rise .6s both;animation-delay:calc(1s + var(--i) * .3s)}
+.mix p b{color:var(--hot-ink)}
+.foot{margin:auto 0 0;font:italic 400 clamp(22px,2.2vw,38px)/1.1 var(--serif);color:var(--hot-ink);animation:rise .7s 2s both}
+
+/* 3-5. un pilier : visuel + % à gauche, promesse et preuves à droite */
+.pil{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4.5vw,80px);align-items:center;flex:1}
+@property --v{syntax:'<integer>';inherits:true;initial-value:0}
+/* jauge : l'anneau se remplit jusqu'au % du pilier, le chiffre compte en même temps */
+.pct{justify-self:center;position:relative;width:min(26vw,46vh);aspect-ratio:1;display:grid;place-content:center;text-align:center;border-radius:50%;background:#fff;box-shadow:0 18px 0 -4px var(--hot),inset -16px -20px 0 #3a0a220d;counter-reset:n var(--v);animation:pop .7s cubic-bezier(.3,1.7,.5,1) both,fill 1.6s .5s cubic-bezier(.3,0,.2,1) both}
+.pct::before{content:"";position:absolute;inset:7%;border-radius:50%;background:conic-gradient(var(--hot) calc(var(--v) * 1%),#3a0a2212 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - clamp(16px,2.2vw,30px)),#000 calc(100% - clamp(15px,2.1vw,29px)));mask:radial-gradient(farthest-side,transparent calc(100% - clamp(16px,2.2vw,30px)),#000 calc(100% - clamp(15px,2.1vw,29px)))}
+.pct b{position:relative;font:900 clamp(56px,6.4vw,118px)/1 var(--display);letter-spacing:-.06em}
+.pct b::before{content:counter(n)}
+.pct b small{font-size:.5em;color:var(--hot)}
+.pct span{position:relative;margin-top:6px;font:italic 400 clamp(18px,1.7vw,28px)/1 var(--serif);color:var(--hot-ink)}
+@keyframes fill{from{--v:0}to{--v:var(--p)}}
+.prom{margin:0;font:900 clamp(28px,min(3.4vw,6vh),60px)/1 var(--display);letter-spacing:-.05em;text-wrap:balance;animation:rise .7s .2s both}
+.prom::before{content:"« ";color:var(--hot)}.prom::after{content:" »";color:var(--hot)}
+.pil .chips{margin:8px 0 0}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.2vh,22px) clamp(18px,2.4vw,40px);margin-top:clamp(16px,3vh,32px)}
+.grid4 p{margin:0;font-size:clamp(15px,min(1.35vw,2.4vh),22px);font-weight:600;line-height:1.3;padding-top:10px;border-top:2px solid #3a0a2226;animation:rise .6s both;animation-delay:calc(1s + var(--i,0) * .15s)}
+.grid4 p:nth-child(2){--i:1}.grid4 p:nth-child(3){--i:2}.grid4 p:nth-child(4){--i:3}
+.grid4 .lab{display:block;margin-bottom:6px}
+.warn{margin:clamp(12px,2.2vh,22px) 0 0;padding:12px 18px;border-radius:18px;background:#fff;font-size:clamp(14px,min(1.25vw,2.2vh),20px);font-weight:700;box-shadow:4px 5px 0 var(--hot);animation:rise .6s 1.8s both}
+
+/* 6. entonnoir : une plateforme par étage */
+.funnel{display:grid;gap:10px;justify-items:center;margin-top:3vh}
+.funnel div{width:var(--w);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:clamp(12px,2vh,20px) clamp(18px,2vw,32px);border-radius:24px;background:var(--c);box-shadow:inset -8px -10px 0 #3a0a2212;
+  animation:drop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(.3s + var(--i) * .3s)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px)}}
+.funnel .lab{color:var(--txt)}
+.funnel h3{margin:0;font:900 clamp(20px,2.2vw,38px)/1 var(--display);letter-spacing:-.05em;text-align:center}
+.funnel em{justify-self:end;font:italic 400 clamp(20px,1.9vw,32px)/1 var(--serif);color:var(--hot-ink)}
+.funnel .snap{outline:4px solid var(--hot);outline-offset:4px}
+
+/* 7. tableau des plateformes */
+.tab{display:grid;grid-template-columns:clamp(110px,10vw,160px) repeat(4,1fr);margin-top:2vh;font-size:clamp(13px,min(1.15vw,2.1vh),19px);font-weight:600;line-height:1.25}
+.tab>*{padding:clamp(7px,1.2vh,12px) 10px;border-top:2px solid #3a0a2218;animation:rise .5s both;animation-delay:calc(.3s + var(--r,0) * .12s)}
+.tab h3{margin:0;border:0;padding:12px;border-radius:18px 18px 0 0;background:var(--c);font:900 clamp(15px,1.5vw,25px)/1 var(--display);letter-spacing:-.04em;text-align:center}
+.tab b{font:800 clamp(10px,.85vw,13px)/1.4 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink)}
+.tab .big2{font:900 clamp(15px,1.4vw,23px)/1.1 var(--display);letter-spacing:-.04em}
+.tab .rule{font-style:italic;color:var(--hot-ink);font-weight:700}
+
+/* 8. YouTube : 3 arguments */
+.yt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,70px);align-items:center;flex:1}
+.reco{margin:0;padding:clamp(20px,3vh,34px);border-radius:30px;background:#fff;box-shadow:10px 12px 0 var(--hot);rotate:-2deg;animation:pop .7s .2s cubic-bezier(.3,1.6,.5,1) both}
+.reco .lab{display:block;margin-bottom:10px}
+.reco strong{display:block;font:900 clamp(26px,3vw,52px)/1 var(--display);letter-spacing:-.05em}
+.reco em{display:block;margin-top:12px;font:italic 400 clamp(20px,2vw,34px)/1.1 var(--serif);color:var(--hot-ink)}
+.args{list-style:none;margin:0;padding:0;display:grid;gap:clamp(12px,2.4vh,26px);counter-reset:a}
+.args li{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;animation:slidein .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.5s + var(--i,0) * .3s)}
+.args li:nth-child(2){--i:1}.args li:nth-child(3){--i:2}
+.args li::before{counter-increment:a;content:counter(a);grid-row:span 2;display:grid;place-items:center;width:clamp(40px,3.4vw,56px);aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 4px 0 var(--txt);font:900 clamp(18px,1.7vw,28px)/1 var(--display)}
+.args h3{margin:0;font:900 clamp(18px,1.8vw,30px)/1.1 var(--display);letter-spacing:-.04em}
+.args p{margin:0;font-size:clamp(14px,min(1.3vw,2.3vh),21px);font-weight:600;line-height:1.3}
+.yt .chips{margin-top:clamp(14px,2.6vh,28px)}
+
+/* 9. rythme : une journée de 7h à 23h */
+.day{position:relative;margin-top:3vh;display:grid;gap:10px}
+.hours{display:grid;grid-template-columns:repeat(16,1fr);font:800 clamp(10px,.85vw,13px)/1 var(--body);opacity:.6}
+.lane{position:relative;height:clamp(40px,6vh,56px);border-radius:999px;background:#ffffff99}
+.lane span{position:absolute;top:0;bottom:0;left:calc((var(--a) - 7) / 16 * 100%);width:calc((var(--b) - var(--a)) / 16 * 100%);border-radius:999px;background:var(--c);display:flex;align-items:center;justify-content:center;
+  font:900 clamp(11px,1vw,16px)/1 var(--display);letter-spacing:-.03em;white-space:nowrap;box-shadow:inset -4px -5px 0 #3a0a2214;transform-origin:left;animation:grow-x .7s cubic-bezier(.65,0,.25,1) both;animation-delay:calc(.4s + var(--i) * .25s)}
+.lane .thin{top:30%;bottom:30%;opacity:.7}
+.freq{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2vw,30px);margin-top:clamp(18px,3.4vh,36px)}
+.freq div{border-top:6px solid var(--c);padding-top:12px;animation:rise .6s both;animation-delay:calc(1.4s + var(--i) * .2s)}
+.freq h3{margin:0;font:900 clamp(17px,1.6vw,27px)/1 var(--display);letter-spacing:-.04em}
+.freq strong{display:block;margin:8px 0 4px;font:italic 400 clamp(20px,1.9vw,32px)/1 var(--serif);color:var(--hot-ink)}
+.freq p{margin:0;font-size:clamp(13px,min(1.2vw,2.1vh),19px);font-weight:600;line-height:1.3}
+
+/* 10. phasage : la barre bascule */
+.phase{display:grid;gap:clamp(18px,3.6vh,40px);margin-top:3vh}
+.phase>div{display:grid;grid-template-columns:clamp(130px,13vw,210px) 1fr;align-items:center;gap:20px}
+.phase h3{margin:0;font:900 clamp(18px,1.8vw,30px)/1 var(--display);letter-spacing:-.04em}
+.phase h3 small{display:block;margin-top:6px;font:800 clamp(11px,.95vw,14px)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink)}
+.seg{display:flex;gap:6px;height:clamp(60px,10vh,96px)}
+.seg span{flex:var(--p);border-radius:18px;background:var(--c);display:flex;flex-direction:column;justify-content:center;padding:0 16px;font:900 clamp(22px,2.4vw,42px)/1 var(--display);letter-spacing:-.05em;
+  box-shadow:inset -6px -8px 0 #3a0a2212;transform-origin:left;animation:grow-x .8s cubic-bezier(.65,0,.25,1) both;animation-delay:calc(.4s + var(--i,0) * .2s)}
+.seg small{font:800 clamp(10px,.85vw,13px)/1.2 var(--body);letter-spacing:.06em;text-transform:uppercase}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,50px);margin-top:clamp(18px,3.4vh,36px)}
+.why p{margin:0;font-size:clamp(15px,min(1.35vw,2.4vh),22px);font-weight:600;line-height:1.3;animation:rise .6s 1.6s both}
+.why b{color:var(--hot-ink)}
+
+/* 11. KPI : 4 colonnes, une par objectif */
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,24px);margin-top:3vh}
+.kpi>div{display:flex;flex-direction:column;gap:10px;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.3s + var(--i) * .2s)}
+.kpi h3{margin:0;padding:clamp(14px,2.2vh,22px) 16px;border-radius:22px;background:var(--c);font:900 clamp(18px,1.8vw,30px)/1 var(--display);letter-spacing:-.05em;box-shadow:inset -6px -8px 0 #3a0a2212}
+.kpi h3 small{display:block;margin-top:8px;font:800 clamp(10px,.85vw,13px)/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.kpi ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kpi li{font-size:clamp(14px,min(1.25vw,2.2vh),20px);font-weight:700;line-height:1.25;padding-left:22px;position:relative}
+.kpi li::before{content:"";position:absolute;left:0;top:.3em;width:12px;aspect-ratio:1;border-radius:50%;background:var(--hot)}
+.kpi li small{display:block;font-weight:600;opacity:.7}
+
+/* 12. règles : un manifeste */
+.rules{display:grid;gap:clamp(12px,2.6vh,28px);margin-top:3vh}
+.rules p{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px clamp(16px,2vw,30px);align-items:center;animation:slidein .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.3s + var(--i) * .3s)}
+.rules p:nth-child(even){margin-left:clamp(30px,6vw,110px)}
+.rules b{grid-row:span 2;display:grid;place-items:center;width:clamp(50px,4.6vw,76px);aspect-ratio:1;border-radius:50%;background:var(--c);font:900 clamp(22px,2.2vw,38px)/1 var(--display);box-shadow:inset -5px -7px 0 #3a0a2214,0 6px 0 var(--txt)}
+.rules span{font:900 clamp(20px,min(2.4vw,4.2vh),42px)/1.05 var(--display);letter-spacing:-.05em}
+.rules small{font-size:clamp(14px,min(1.3vw,2.3vh),21px);font-weight:600}
+
+/* 13. le parent */
+.par{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,70px);align-items:center;flex:1}
+.par .big{animation:rise .7s .2s both}
+.media{display:grid;gap:12px}
+.media span{display:flex;align-items:center;gap:14px;padding:14px 20px;border-radius:20px;background:#fff;font:900 clamp(16px,1.6vw,26px)/1 var(--display);letter-spacing:-.04em;box-shadow:5px 6px 0 var(--c);animation:slidein .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.6s + var(--i) * .25s)}
+.media .ig{background:var(--hot);color:#fff;box-shadow:5px 6px 0 var(--txt)}
+
+@media (max-width:760px){
+  .mix,.pil,.yt,.par,.why,.grid4{grid-template-columns:1fr}
+  .tab{grid-template-columns:repeat(4,1fr);font-size:12px}.tab>b,.tab>span:first-child{grid-column:1/-1}
+  .freq,.kpi{grid-template-columns:1fr 1fr}.funnel div{width:100%!important}.pct{width:50vw}
+  .phase>div{grid-template-columns:1fr}.plats{grid-template-columns:1fr 1fr}
+}
+
+/* révélation au clic : sur les diapos à étapes, chaque bloc apparaît quand on appuie sur → */
+[data-steps] .rv{opacity:.12;filter:blur(3px);animation:none!important;transition:opacity .4s,filter .4s,scale .4s}
+[data-steps] .rv.done{opacity:1;filter:none}
+[data-steps] .rv.act{opacity:1;filter:none;animation:pop .55s cubic-bezier(.3,1.6,.5,1) both!important}
+/* piliers : 4 lignes courtes */
+.pts{display:grid;gap:clamp(12px,2.2vh,22px);margin-top:clamp(16px,3vh,32px)}
+.pts>*{margin:0;font-size:clamp(16px,min(1.45vw,2.6vh),24px);font-weight:600;line-height:1.25}
+.pts .lab{display:block;margin-bottom:6px}
+.pts strong{font:900 clamp(19px,min(1.9vw,3.4vh),32px)/1.1 var(--display);letter-spacing:-.04em}
+.pts p strong:only-of-type{color:var(--txt)}
+/* plateformes : 4 cartes révélées une à une */
+.plats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.4vw,22px);margin-top:3vh;align-items:start}
+.plats>div{background:#fff;border-radius:26px;overflow:hidden;box-shadow:6px 8px 0 var(--c);padding-bottom:16px}
+.plats h3{margin:0;padding:14px 18px;background:var(--c);font:900 clamp(16px,1.6vw,26px)/1 var(--display);letter-spacing:-.04em}
+.plats strong{display:block;padding:14px 18px 6px;font:italic 400 clamp(24px,2.4vw,40px)/1 var(--serif);color:var(--hot-ink)}
+.plats p{margin:0;padding:6px 18px;font-size:clamp(14px,min(1.25vw,2.2vh),20px);font-weight:700;line-height:1.25}
+.plats p .lab{display:block;font-size:clamp(10px,.8vw,12px)}
+.plats em{display:block;margin:10px 18px 0;padding-top:10px;border-top:2px dashed #3a0a2222;font-size:clamp(13px,min(1.15vw,2vh),18px);font-weight:700;color:var(--hot-ink)}
+/* rythme : une aiguille qui balaie la journée */
+.now{position:absolute;top:22px;bottom:-6px;width:4px;border-radius:9px;background:var(--hot);box-shadow:0 0 0 4px #ff2d8733;animation:sweep 8s 1.5s linear infinite}
+.now::before{content:"";position:absolute;top:-8px;left:50%;width:16px;aspect-ratio:1;border-radius:50%;background:var(--hot);translate:-50% 0}
+@keyframes sweep{from{left:0}to{left:100%}}
+/* phasage : une seule barre qui bascule au clic */
+.when{margin:3vh 0 0;font:900 clamp(20px,2.2vw,36px)/1 var(--display);letter-spacing:-.04em;color:var(--hot-ink)}
+.bp .seg{margin-top:2vh;height:clamp(90px,16vh,150px)}
+.bp .seg span{transition:flex 1.1s cubic-bezier(.65,0,.25,1)}
+.bp .seg b{font:900 clamp(30px,3.6vw,64px)/1 var(--display);letter-spacing:-.05em}
+[data-at="1"] .seg span{flex:var(--q)}
+.l1{display:none}[data-at="1"] .l1{display:inline;animation:rise .5s both}[data-at="1"] .seg .l1{display:block}[data-at="1"] .l0{display:none}
+.say2{margin:clamp(18px,3.6vh,40px) 0 0;max-width:46ch;font:900 clamp(22px,min(2.6vw,4.6vh),44px)/1.1 var(--display);letter-spacing:-.04em}
+.hint2{margin:auto 0 0;font-weight:700;opacity:.55}
+</style>
 </head>
-<body>
+<body class="bp">
 
 <section class="slide cover">
   <p class="kicker">Étape 5</p>
-  <h1>Stratégie <em>social media</em></h1>
-  <p class="lead">Comment les réseaux servent la stratégie cross-canal.</p>
-  <span class="num" aria-hidden="true">05</span>
+  <h1>Stratégie <span>social media</span></h1>
+  <p class="lead">Ce que Popzy publie, où, à quel rythme, et comment on mesure.</p>
+  <div class="bubbles" aria-hidden="true">
+    <i style="--c:var(--yl);--d:.2s;width:clamp(120px,18vw,300px);aspect-ratio:1;right:6%;top:8%"></i>
+    <i style="--c:var(--mt);--d:.4s;width:clamp(70px,9vw,150px);aspect-ratio:1;right:30%;top:16%"></i>
+    <i style="--c:var(--bl);--d:.6s;width:clamp(70px,8vw,140px);aspect-ratio:1;right:3%;top:46%"></i>
+    <i style="--c:#fff;--d:.8s;width:clamp(50px,6vw,100px);aspect-ratio:1;right:22%;top:64%"></i>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Produit 45 %</span><span>Communauté 35 %</span><span>Marque 20 %</span><span>TikTok</span><span>Instagram</span><span>Snapchat</span><span>YouTube Shorts</span>
+    <span>Produit 45 %</span><span>Communauté 35 %</span><span>Marque 20 %</span><span>TikTok</span><span>Instagram</span><span>Snapchat</span><span>YouTube Shorts</span>
+  </div></div>
 </section>
 
-<section class="slide">
+<section class="slide sf">
   <p class="kicker">Les 3 piliers de contenu</p>
-  <h2>Chaque pilier lève un frein</h2>
-  <div class="cards">
-    <div class="card p"><h3>1. Le produit · 45 %</h3><p>« Tu n'as jamais mâché ça. »</p><p>Découverte, désir. Porté par <b>Lou</b>.</p><span class="tag">Instagram · TikTok</span></div>
-    <div class="card y"><h3>2. La communauté · 35 %</h3><p>« T'es pas la seule à l'avoir. »</p><p>Préférence, preuve sociale. Porté par <b>Nour</b>.</p><span class="tag">Snapchat · TikTok</span></div>
-    <div class="card b"><h3>3. La marque · 20 %</h3><p>« Ce n'est pas un bonbon de gamine. »</p><p>Mémorisation, légitimité. Porté par <b>Romy</b>.</p><span class="tag">Instagram · TikTok</span></div>
+  <h2>3 piliers, <em>3 freins levés</em></h2>
+  <div class="mix">
+    <div style="--i:0"><span class="bar" style="--c:var(--prod);--i:0">45 %</span><h3>Produit</h3>
+      <p><b>Lève</b> « déjà vu, encore un bonbon »</p><p><b>Persona</b> Lou · <b>Rôle</b> notoriété</p></div>
+    <div style="--i:1"><span class="bar" style="--c:var(--comm);--i:1">35 %</span><h3>Communauté</h3>
+      <p><b>Lève</b> « je serais la seule à l'avoir »</p><p><b>Persona</b> Nour · <b>Rôle</b> preuve sociale</p></div>
+    <div style="--i:2"><span class="bar" style="--c:var(--marq);--i:2">20 %</span><h3>Marque</h3>
+      <p><b>Prévient</b> « je ne veux pas passer pour une gamine »</p><p><b>Persona</b> Romy · <b>Rôle</b> mémorisation</p></div>
+  </div>
+  <p class="foot">Les piliers viennent des freins de la cible, pas de nos envies.</p>
+</section>
+
+<section class="slide pk" data-steps="4">
+  <p class="kicker">Pilier 1 · Produit · « Le moment où ça change »</p>
+  <div class="pil">
+    <div class="pct" style="--p:45" role="img" aria-label="45 % du contenu"><b><small>%</small></b><span>du contenu</span></div>
+    <div>
+      <p class="prom">Tu n'as jamais mâché ça.</p>
+      <div class="pts">
+        <div class="rv" data-step="1"><span class="lab">Ce qu'on publie</span><div class="chips"><span>Réaction au goût</span><span>POV</span><span>ASMR</span><span>Drops</span><span>Packshots en ads</span></div></div>
+        <p class="rv" data-step="2"><span class="lab">Frein levé</span><strong>« Déjà vu, encore un bonbon »</strong></p>
+        <p class="rv" data-step="3"><span class="lab">Portée par</span><strong>Lou, la Pop</strong> · elle lance les trends</p>
+        <p class="rv" data-step="4"><span class="lab">Pourquoi 45 %</span>Pas encore de notoriété : <strong>on fait d'abord découvrir.</strong></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="slide">
-  <p class="kicker">Pilier 1 · Le produit</p>
-  <h2>Le moment <em>où ça change</em></h2>
-  <div class="cards">
-    <div class="card p"><h3>L'idée</h3><p>Le seul argument que personne d'autre n'a : le bi-goût, filmé pile au moment où il bascule.</p></div>
-    <div class="card b"><h3>Contenus</h3><p>Réactions en gros plan, POV, ASMR, annonces de drops, packshots déclinés en ads.</p></div>
-    <div class="card y"><h3>Frein levé</h3><p>« Déjà vu, encore un bonbon. »</p></div>
-  </div>
-  <p class="note">Le pilier le plus lourd au lancement : pas encore de notoriété, donc on fait d'abord découvrir.</p>
-</section>
-
-<section class="slide">
-  <p class="kicker">Pilier 2 · La communauté</p>
-  <h2>On est <em>des Popzy</em></h2>
-  <div class="cards">
-    <div class="card p"><h3>L'idée</h3><p>Au lancement, on ne fédère pas une communauté qui n'existe pas : on prouve que d'autres l'ont déjà.</p></div>
-    <div class="card b"><h3>Contenus</h3><p>UGC, POV cour de récré, sondages Snap « t'es quelle Popzy ? », duos, customs repartagés.</p></div>
-    <div class="card y"><h3>Frein levé</h3><p>« Je serais la seule à l'avoir. »</p></div>
+<section class="slide yl" data-steps="4">
+  <p class="kicker">Pilier 2 · Communauté · « On est des Popzy »</p>
+  <div class="pil">
+    <div class="pct" style="--p:35" role="img" aria-label="35 % du contenu"><b><small>%</small></b><span>du contenu</span></div>
+    <div>
+      <p class="prom">T'es pas la seule à l'avoir.</p>
+      <div class="pts">
+        <div class="rv" data-step="1"><span class="lab">Ce qu'on publie</span><div class="chips"><span>UGC</span><span>POV cour de récré</span><span>« T'es quelle Popzy ? »</span><span>Duos</span><span>Customs repartagés</span></div></div>
+        <p class="rv" data-step="2"><span class="lab">Frein levé</span><strong>« Je serais la seule à l'avoir »</strong></p>
+        <p class="rv" data-step="3"><span class="lab">Portée par</span><strong>Nour, la Cool</strong> · si elle valide, le groupe suit</p>
+        <p class="rv" data-step="4"><span class="lab">Pourquoi 35 %</span>La communauté n'existe pas encore : <strong>on prouve que d'autres l'ont.</strong></p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="slide">
-  <p class="kicker">Pilier 3 · La marque</p>
-  <h2>L'univers <em>Popzy</em></h2>
-  <div class="cards">
-    <div class="card p"><h3>L'idée</h3><p>À 13 ans, « marque » ne veut pas dire corporate : ça veut dire le ton, les couleurs, les codes, les personnages.</p></div>
-    <div class="card b"><h3>Contenus</h3><p>Codes visuels, personnages, mini-séries, collabs créateurs.</p></div>
-    <div class="card y"><h3>Frein levé</h3><p>« C'est un truc de petits » : le frein n°1 de la cible.</p></div>
+<section class="slide bl" data-steps="4">
+  <p class="kicker">Pilier 3 · Marque · « L'univers Popzy »</p>
+  <div class="pil">
+    <div class="pct" style="--p:20" role="img" aria-label="20 % du contenu"><b><small>%</small></b><span>du contenu</span></div>
+    <div>
+      <p class="prom">Ce n'est pas un bonbon de gamine.</p>
+      <div class="pts">
+        <div class="rv" data-step="1"><span class="lab">Ce qu'on publie</span><div class="chips"><span>Codes visuels</span><span>Les 3 héroïnes</span><span>Mini-série</span><span>Collabs</span></div></div>
+        <p class="rv" data-step="2"><span class="lab">Risque prévenu</span><strong>« Je ne veux pas passer pour une gamine »</strong></p>
+        <p class="rv" data-step="3"><span class="lab">Portée par</span><strong>Romy, la Futée</strong> · elle collectionne l'univers</p>
+        <p class="rv" data-step="4"><span class="lab">Pourquoi 20 %</span>Le plus léger, mais <strong>le garde-fou contre l'enfantin.</strong> Et pas corporate : à 13 ans, personne ne regarde les valeurs.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="slide">
-  <p class="kicker">Les plateformes</p>
-  <h2>Une même idée, trois montages</h2>
-  <table class="tbl">
-    <thead><tr><th></th><th>🔥 TikTok</th><th>🛍️ Instagram</th><th>👻 Snapchat</th></tr></thead>
-    <tbody>
-      <tr><th>Rôle</th><td>Viralité</td><td>Vitrine</td><td>Rassemblement</td></tr>
-      <tr><th>Objectif</th><td>Faire connaître</td><td>Vendre</td><td>Faire revenir</td></tr>
-      <tr><th>Format roi</th><td>Reels natifs, duos, UGC</td><td>Posts soignés, carrousels, Reels produit</td><td>Stories, sondages, notifications</td></tr>
-      <tr><th>Pilier dominant</th><td>Produit + communauté</td><td>Produit + marque</td><td>Communauté</td></tr>
-      <tr><th>Média payant</th><td>Peu, on mise sur l'organique</td><td>Oui, le terrain des ads</td><td>Non</td></tr>
-    </tbody>
-  </table>
+<section class="slide sf" data-steps="4">
+  <p class="kicker">Arbitrage 1 · qui fait quoi</p>
+  <h2>Une plateforme, <em>un seul job</em></h2>
+  <div class="funnel">
+    <div class="rv" data-step="1" style="--w:100%;--c:var(--tt)"><span class="lab">Acquisition</span><h3>TikTok</h3><em>elle découvre</em></div>
+    <div class="rv" data-step="2" style="--w:88%;--c:var(--ig)"><span class="lab">Conversion</span><h3>Instagram</h3><em>elle et son parent achètent</em></div>
+    <div class="rv" data-step="3" style="--w:76%;--c:var(--yt)"><span class="lab">Expérience</span><h3>YouTube Shorts</h3><em>elle s'attache</em></div>
+    <div class="rv snap" data-step="4" style="--w:64%;--c:var(--sc)"><span class="lab">Rétention</span><h3>Snapchat</h3><em>elle revient</em></div>
+  </div>
+  <p class="foot rv" data-step="4">On ne recrute pas sur Snap : il prévient et rassemble.</p>
 </section>
 
-<section class="slide">
-  <p class="kicker">Quatre règles pour tenir la ligne</p>
-  <h2>Nos règles</h2>
-  <div class="cards">
-    <div class="card p"><h3>Les % bougent</h3><p>Au lancement, le produit domine. À M+6, la communauté prend le relais.</p></div>
-    <div class="card b"><h3>Un pilier = une preuve</h3><p>Sans contenu concret derrière, ce n'est pas un pilier, c'est un slogan.</p></div>
-    <div class="card y"><h3>Chaque pilier lève un frein</h3><p>Les piliers viennent de la cible, pas de notre imagination.</p></div>
-    <div class="card l"><h3>Un contenu, une plateforme</h3><p>On ne reposte jamais un TikTok brut sur Instagram.</p></div>
+<section class="slide sf" data-steps="4">
+  <p class="kicker">Le rôle de chaque plateforme</p>
+  <h2>Même idée, <em>quatre montages</em></h2>
+  <div class="plats">
+    <div class="rv" data-step="1" style="--c:var(--tt)"><h3>TikTok</h3><strong>La viralité</strong>
+      <p><span class="lab">Pour</span>Faire connaître</p><p><span class="lab">Piliers</span>Produit + Communauté</p><p><span class="lab">Payant</span>Peu, on mise sur l'organique</p>
+      <em>Le produit passe en second, sinon ça sent la pub.</em></div>
+    <div class="rv" data-step="2" style="--c:var(--ig)"><h3>Instagram</h3><strong>La vitrine</strong>
+      <p><span class="lab">Pour</span>Vendre</p><p><span class="lab">Piliers</span>Produit + Marque</p><p><span class="lab">Payant</span>Oui, le seul terrain du payant</p>
+      <em>Un bon post est une ad pas encore boostée.</em></div>
+    <div class="rv" data-step="3" style="--c:var(--sc)"><h3>Snapchat</h3><strong>Le rassemblement</strong>
+      <p><span class="lab">Pour</span>Faire revenir</p><p><span class="lab">Piliers</span>Communauté</p><p><span class="lab">Payant</span>Non</p>
+      <em>Il prévient, il ne convainc pas.</em></div>
+    <div class="rv" data-step="4" style="--c:var(--yt)"><h3>YouTube Shorts</h3><strong>L'attachement</strong>
+      <p><span class="lab">Pour</span>Faire rester</p><p><span class="lab">Piliers</span>Marque + Communauté</p><p><span class="lab">Payant</span>Non</p>
+      <em>Un rendez-vous fixe, comme une série.</em></div>
   </div>
 </section>
 
-<section class="slide">
+<section class="slide bl" data-steps="3">
+  <p class="kicker">Arbitrage 2 · YouTube Shorts</p>
+  <div class="yt">
+    <p class="reco"><span class="lab">Notre choix</span><strong>On l'intègre comme 4e plateforme.</strong><em>Son rôle : faire rester.</em></p>
+    <div>
+      <ol class="args">
+        <li class="rv" data-step="1"><h3>Il porte déjà la mini-série</h3><p>Le QR code du pack renvoie vers un épisode.</p></li>
+        <li class="rv" data-step="2"><h3>C'est le seul créneau long</h3><p>Entre 21h et 23h, elle regarde des formats longs.</p></li>
+        <li class="rv" data-step="3"><h3>Sinon, Romy n'a pas de plateforme</h3><p>Tutos custom, unboxings, épisodes : c'est là qu'elle les regarde.</p></li>
+      </ol>
+      <div class="chips rv" data-step="3"><span style="--c:#fff">Pas d'acquisition</span><span style="--c:#fff">Pas de payant</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide sf">
+  <p class="kicker">Rythme de publication</p>
+  <h2>Publier <em>quand elle regarde</em></h2>
+  <div class="day" aria-label="Créneaux de publication de 7h à 23h">
+    <div class="hours"><span>7h</span><span>8h</span><span>9h</span><span>10h</span><span>11h</span><span>12h</span><span>13h</span><span>14h</span><span>15h</span><span>16h</span><span>17h</span><span>18h</span><span>19h</span><span>20h</span><span>21h</span><span>22h</span></div>
+    <div class="lane"><span style="--a:7;--b:8.5;--c:var(--sc);--i:0">Snap</span></div>
+    <div class="lane"><span style="--a:12;--b:14;--c:var(--tt);--i:1">TikTok</span><span style="--a:17;--b:19;--c:var(--tt);--i:2">TikTok</span></div>
+    <div class="lane"><span style="--a:9;--b:21;--c:var(--ig);--i:3">Instagram : la vitrine, consultée toute la journée</span></div>
+    <div class="lane"><span style="--a:21;--b:23;--c:var(--yt);--i:4">YouTube</span></div>
+    <i class="now" aria-hidden="true"></i>
+  </div>
+  <div class="freq">
+    <div style="--c:var(--tt);--i:0"><h3>TikTok</h3><strong>1 par jour</strong><p>La régularité fait tourner.</p></div>
+    <div style="--c:var(--ig);--i:1"><h3>Instagram</h3><strong>3 à 4 posts / sem.</strong><p>Soigné plutôt que beaucoup.</p></div>
+    <div style="--c:var(--sc);--i:2"><h3>Snapchat</h3><strong>Chaque matin</strong><p>Une notif seulement pour un drop.</p></div>
+    <div style="--c:var(--yt);--i:3"><h3>YouTube</h3><strong>1 épisode / sem.</strong><p>Un rendez-vous fixe.</p></div>
+  </div>
+</section>
+
+<section class="slide yl" data-steps="1">
+  <p class="kicker">Phasage</p>
+  <h2>Le ratio <em>bascule</em></h2>
+  <p class="when"><span class="l0">Lancement · M0 à M3</span><span class="l1">Croisière · à partir de M+6</span></p>
+  <div class="seg">
+    <span style="--p:45;--q:30;--c:var(--prod)"><b class="l0">45 %</b><b class="l1">30 %</b><small>Produit</small></span>
+    <span style="--p:35;--q:50;--c:#fff"><b class="l0">35 %</b><b class="l1">50 %</b><small>Communauté</small></span>
+    <span style="--p:20;--q:20;--c:var(--marq)"><b>20 %</b><small>Marque</small></span>
+  </div>
+  <p class="say2"><span class="l0">On fait d'abord découvrir le produit.</span><span class="l1">La communauté existe : ses vidéos prennent le relais. La marque ne bouge pas, c'est le garde-fou.</span></p>
+  <p class="hint2 l0">→ pour voir la bascule</p>
+</section>
+
+<section class="slide sf" data-steps="4">
+  <p class="kicker">KPI par objectif</p>
+  <h2>Ce qu'on <em>mesure</em></h2>
+  <div class="kpi">
+    <div class="rv" data-step="1"><h3 style="--c:var(--tt)">Notoriété<small>TikTok</small></h3><ul>
+      <li>Vues à 3 secondes<small>Elle s'arrête.</small></li><li>Taux de complétion<small>Elle regarde jusqu'au bout.</small></li><li>Reach par persona<small>Les bonnes filles, pas juste du volume.</small></li></ul></div>
+    <div class="rv" data-step="2"><h3 style="--c:var(--yl)">Engagement<small>TikTok · Snapchat</small></h3><ul>
+      <li>Taux d'engagement<small>Elle réagit.</small></li><li>UGC générés<small>Elle poste à son tour.</small></li></ul></div>
+    <div class="rv" data-step="3"><h3 style="--c:var(--ig)">Conversion<small>Instagram · magasin</small></h3><ul>
+      <li>Clics boutique<small>Elle cherche où acheter.</small></li><li>Drive-to-store<small>Elle réclame en caisse, le rayon se vide.</small></li></ul></div>
+    <div class="rv" data-step="4"><h3 style="--c:var(--bl)">Rétention<small>Snapchat · YouTube</small></h3><ul>
+      <li>Abonnés Snap<small>Celles qu'on peut prévenir.</small></li><li>Retour sur les drops<small>Elle revient quand on l'appelle.</small></li><li>Épisodes vus en entier<small>Elle suit la série.</small></li></ul></div>
+  </div>
+</section>
+
+<section class="slide pk" data-steps="4">
+  <p class="kicker">Ligne éditoriale</p>
+  <h2>4 règles <em>pour tenir la ligne</em></h2>
+  <div class="rules">
+    <p class="rv" data-step="1" style="--c:#fff"><b>1</b><span>Les % se défendent.</span><small>Produit au lancement, communauté à M+6.</small></p>
+    <p class="rv" data-step="2" style="--c:var(--yl)"><b>2</b><span>Un pilier = une preuve.</span><small>Sans contenu concret, c'est un slogan.</small></p>
+    <p class="rv" data-step="3" style="--c:var(--bl)"><b>3</b><span>Chaque pilier lève un frein.</span><small>Un frein de la cible, pas une idée de l'équipe.</small></p>
+    <p class="rv" data-step="4" style="--c:var(--mt)"><b>4</b><span>Un contenu, une plateforme.</span><small>Jamais un TikTok brut reposté sur Instagram.</small></p>
+  </div>
+</section>
+
+<section class="slide mt">
   <p class="kicker">Et le parent ?</p>
-  <p class="big">Il n'est pas sur nos réseaux, mais il <em>vérifie</em> sur Instagram.</p>
-  <p class="lead">On le touche par l'affichage métro et bus, le spot TV et le pré-roll YouTube. Quand il tape « Popzy » avant d'acheter, le feed Instagram doit tenir debout tout seul.</p>
+  <div class="par">
+    <div>
+      <p class="big">Il n'est pas sur nos réseaux, mais il <em>vérifie</em> sur Instagram.</p>
+      <p class="lead" style="margin-top:3vh;animation:rise .7s 1s both">Donc le feed Instagram doit tenir debout tout seul : composition claire, ton rassurant.</p>
+    </div>
+    <div class="media">
+      <p class="lab" style="margin:0">On le touche par</p>
+      <span style="--c:var(--yl);--i:0">Affichage métro et bus</span>
+      <span style="--c:var(--pk);--i:1">Spot TV</span>
+      <span style="--c:var(--bl);--i:2">Pré-roll YouTube</span>
+      <p class="lab" style="margin:10px 0 0">Il vérifie sur</p>
+      <span class="ig" style="--i:3">Instagram</span>
+    </div>
+  </div>
 </section>
 
 <script src="deck.js"></script>
