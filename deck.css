@@ -417,3 +417,5 @@ body.y2k .slide h1,body.y2k .slide h2,body.y2k .stairs .n{background-size:100% 1
 .vstart:hover{background:var(--hot)}
 @keyframes vpulse{50%{transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){.vstart{animation:none}}
+.dbar #vPlay{font-size:15px;line-height:1}
+.vprog.hold i{background:#2a061466}
