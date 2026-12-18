@@ -67,6 +67,7 @@
     $('dNext').disabled = i === slides.length - 1 && !next;
     $('dProg').style.width = `${(i + 1) / slides.length * 100}%`;
     history.replaceState(null, '', '#' + (i + 1));
+    document.dispatchEvent(new CustomEvent('deck:slide', { detail: { i } }));
   }
   const stepAt = () => +slides[i].dataset.at || 0;
   const veiled = () => slides[i].matches('.later:not(.open)');
@@ -101,6 +102,11 @@
   });
   // un lien vers #n dans une diapo (ex. les facettes du prisme) y amène directement
   addEventListener('hashchange', () => show((parseInt(location.hash.slice(1)) || 1) - 1, ['50%', '50%']));
+  /* API utilisée par voix.js (voix off + enchaînement automatique) */
+  window.deck = { page: here, slides, setAt, show, forward, back,
+    get i() { return i; },
+    nextSlide() { if (i < slides.length - 1) show(i + 1, ['92%', '88%']); else if (next) location.href = next[0]; } };
+
   if (slides[i].dataset.steps) setAt(slides[i], 0);
   show(i);
 })();

@@ -404,3 +404,16 @@ body.y2k .slide h1,body.y2k .slide h2,body.y2k .stairs .n{background-size:100% 1
 .later-veil:hover .cta{scale:1.08}
 @keyframes bob-cta{to{transform:translateY(-6px) rotate(-2deg)}}
 .slide.later.open .later-veil{clip-path:circle(0 at 50% 50%);pointer-events:none}
+
+/* ---------- voix off (voix.js) ---------- */
+.dbar #vTog{font-size:17px;line-height:1}
+.dbar #vTog[aria-pressed="false"]{opacity:.45}
+.vprog{position:fixed;left:0;top:0;width:100%;height:4px;z-index:92;pointer-events:none;opacity:0;transition:opacity .3s}
+.vprog.go{opacity:1}
+.vprog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--hot),var(--butter))}
+.vstart{position:fixed;z-index:95;left:50%;top:50%;translate:-50% -50%;border:0;cursor:pointer;
+  background:var(--cherry);color:var(--milk);font:800 clamp(16px,2.2vw,22px)/1 var(--display);letter-spacing:-.02em;
+  padding:22px 34px;border-radius:999px;box-shadow:0 22px 50px -18px #2a0614aa;animation:vpulse 2.2s ease-in-out infinite}
+.vstart:hover{background:var(--hot)}
+@keyframes vpulse{50%{transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.vstart{animation:none}}
