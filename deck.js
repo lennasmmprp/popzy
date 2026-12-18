@@ -8,6 +8,7 @@
     ['cross-canal-relais.html', 'Les canaux se parlent', true],
     ['parcours.html', 'Parcours client'],
     ['social-media.html', 'Stratégie social media'],
+    ['resultat.html', 'Le résultat'],
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
   const at = PAGES.findIndex(p => p[0] === here);
@@ -76,7 +77,7 @@
   $('dPrev').onclick = () => back();
   $('dFs').onclick = fullscreen;
   document.addEventListener('keydown', e => {
-    if (e.target.closest('input,textarea')) return;
+    if (e.target.closest('input,textarea') || document.querySelector('dialog[open]')) return;
     if (['ArrowRight', 'ArrowDown', ' ', 'PageDown', 'Enter'].includes(e.key)) { e.preventDefault(); forward(); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); back(); }
     else if (e.key === 'f' || e.key === 'F') fullscreen();
@@ -84,7 +85,7 @@
     else if (e.key === 'End') show(slides.length - 1);
   });
   // clic n'importe où sur la diapo = suivante (pratique avec une télécommande ou un pavé tactile)
-  document.addEventListener('click', e => { if (e.target.closest('a,button,.pmenu,.dbar')) return;
+  document.addEventListener('click', e => { if (e.target.closest('a,button,dialog,.pmenu,.dbar')) return;
     const r = slides[i].getBoundingClientRect();
     forward([e.clientX - r.left + 'px', e.clientY - r.top + 'px']);
   });
@@ -92,6 +93,11 @@
   document.querySelectorAll('.slide.cover').forEach(s => s.insertAdjacentHTML('beforeend',
     `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
       <circle cx="100" cy="100" r="46"/><text><textPath href="#sealPath" textLength="474">T'ES IN ? T'ES POPZY ! ✺ T'ES IN ? T'ES POPZY ! ✺</textPath></text></svg>`));
+  /* diapo « à découvrir » (class="slide later") : cachée sous un voile, un clic sur le voile l'ouvre */
+  document.querySelectorAll('.slide.later').forEach(s => {
+    s.insertAdjacentHTML('beforeend', `<button type="button" class="later-veil"><span class="tag">À découvrir</span><b>${s.querySelector('.kicker')?.textContent || ''}</b><span class="cta">Clique pour lire 👀</span></button>`);
+    s.querySelector('.later-veil').onclick = () => s.classList.add('open');
+  });
   // un lien vers #n dans une diapo (ex. les facettes du prisme) y amène directement
   addEventListener('hashchange', () => show((parseInt(location.hash.slice(1)) || 1) - 1, ['50%', '50%']));
   if (slides[i].dataset.steps) setAt(slides[i], 0);
