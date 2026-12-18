@@ -27,7 +27,7 @@
   if (!deck) return;
 
   const base = deck.page.replace(/\.html$/, '');
-  const EXT = ['mp3', 'm4a'];
+  const EXT = ['m4a', 'mp3'];
   const KEY = 'popzy-voix';
   let auto = sessionStorage.getItem(KEY) !== 'off';
   let paused = sessionStorage.getItem(KEY + '-pause') === '1';
