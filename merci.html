@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Popzy · Merci</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
+<link rel="stylesheet" href="deck.css">
+<link rel="stylesheet" href="clair.css">
+<style>
+/* 1. les 4 raisons : tuiles qui se soulèvent au survol, numéros qui rebondissent */
+.tiles>div{transition:transform .35s cubic-bezier(.3,1.8,.5,1),box-shadow .35s}
+.tiles>div:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:11px 13px 0 var(--c,var(--hot))}
+.tiles b{display:inline-block;animation:hop 2.4s ease-in-out infinite;animation-delay:calc(1.5s + var(--i,0) * .3s)}
+@keyframes hop{0%,70%,100%{transform:none}80%{transform:translateY(-10px) rotate(-8deg)}90%{transform:translateY(0) scale(1.08,.92)}}
+
+/* 2. l'appel : les mots arrivent un à un, « souffle » gonfle comme une bulle */
+.slide.ask{align-items:center;justify-content:center;text-align:center}
+.ask .big{font-size:clamp(34px,min(5.6vw,10vh),104px);line-height:1.08;max-width:16ch;margin:0}
+.ask .big span{display:inline-block;animation:pop .6s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(.8s + var(--i) * .14s)}
+.ask .big em{background:none;color:var(--hot-ink)}
+.ask .big .puff{animation:pop .6s cubic-bezier(.3,1.8,.5,1) both,puff 1.8s 2.4s ease-in-out infinite;animation-delay:calc(.8s + var(--i) * .14s),2.4s}
+@keyframes puff{50%{transform:scale(1.12) rotate(-3deg)}}
+.ask .lead{max-width:40ch;margin:0 auto;animation:rise .7s 2.2s both}
+.ask .logo-img{width:min(300px,60vw);animation:pop .7s .2s cubic-bezier(.3,1.6,.5,1) both,bob-logo 3s 1s ease-in-out infinite alternate}
+@keyframes bob-logo{to{transform:translateY(-10px) rotate(3deg)}}
+
+/* 3. merci : lettres qui sautent en vague, bulles à éclater, confettis */
+.bp .thanks h1 .w{display:inline-flex;color:inherit;-webkit-text-stroke:0;text-shadow:none}
+.thanks h1 .w i{font-style:normal;display:inline-block;animation:pop .6s cubic-bezier(.3,1.8,.5,1) both,wave 1.6s ease-in-out infinite;animation-delay:calc(.2s + var(--i) * .1s),calc(1s + var(--i) * .12s)}
+@keyframes wave{0%,60%,100%{transform:none}30%{transform:translateY(-.14em) rotate(-4deg)}}
+.thanks h1>span:not(.w){animation:pop .7s 1s cubic-bezier(.3,1.8,.5,1) both}
+.thanks .bubbles{pointer-events:none}
+.thanks .bubbles i{pointer-events:auto;cursor:pointer}
+.thanks .bubbles i.popped{animation:burst .35s ease-out forwards}
+@keyframes burst{to{transform:scale(1.6);opacity:0}}
+.thanks .hint3{margin:0;font:700 clamp(13px,1.1vw,16px)/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--hot-ink);animation:rise .6s 1.8s both}
+.confetti{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;animation:none}
+.confetti i{position:absolute;left:50%;top:45%;width:var(--s);aspect-ratio:1;border-radius:50%;background:var(--c);opacity:0;
+  animation:fly 1.4s cubic-bezier(.15,.7,.3,1) forwards;animation-delay:calc(.3s + var(--d))}
+@keyframes fly{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}80%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1)}}
+@media (prefers-reduced-motion:reduce){.thanks h1 .w i,.tiles b,.ask .big .puff,.ask .logo-img{animation-iteration-count:1}.confetti{display:none}}
+</style>
+</head>
+<body class="bp">
+
+<section class="slide yl">
+  <p class="kicker">Pourquoi Popzy</p>
+  <h2>Quatre raisons <em>d'y croire</em></h2>
+  <div class="tiles stag">
+    <div style="--c:var(--hot)"><b>01</b><h3>Un produit qui se raconte</h3><p>Le goût qui change en bouche, c'est l'effet « waouh » qu'on a envie de filmer et de faire goûter.</p></div>
+    <div style="--c:var(--bl);--i:1"><b>02</b><h3>Un achat qui revient</h3><p>La capsule se garde, accrochée au sac. Les recharges papier se rachètent en caisse, avec l'argent de poche.</p></div>
+    <div style="--c:var(--mt);--i:2"><b>03</b><h3>Une marque qui devient une tribu</h3><p>Lou, Nour et Romy. On n'achète pas un Popzy : on est une Popzy.</p></div>
+    <div style="--c:var(--lc);--i:3"><b>04</b><h3>Un plan déjà prêt</h3><p>Du point de vente aux réseaux sociaux, chaque étape du parcours a son levier et son KPI.</p></div>
+  </div>
+</section>
+
+<section class="slide pk ask">
+  <img class="logo-img" src="img/logo-popzy.png" alt="Logo Popzy" width="520" height="188">
+  <p class="big"><span style="--i:0">On</span> <span style="--i:1">a</span> <span style="--i:2">la</span> <span style="--i:3">bulle.</span> <em><span style="--i:4">Il</span> <span style="--i:5">nous</span> <span style="--i:6">manque</span> <span style="--i:7">votre</span> <span class="puff" style="--i:8">souffle.</span></em></p>
+  <p class="lead">Investir dans Popzy, c'est miser sur une marque que les collégiens vont porter, partager et réclamer.</p>
+</section>
+
+<section class="slide cover thanks">
+  <p class="kicker">Le mot de la fin</p>
+  <h1 aria-label="Merci à vous"><span class="w" aria-hidden="true"><i style="--i:0">M</i><i style="--i:1">e</i><i style="--i:2">r</i><i style="--i:3">c</i><i style="--i:4">i</i></span> <span aria-hidden="true">à vous</span></h1>
+  <p class="hint3">Éclate une bulle 👆</p>
+  <div class="confetti" aria-hidden="true"></div>
+  <div class="bubbles" aria-hidden="true">
+    <i style="--c:var(--yl);--d:.2s;width:clamp(120px,18vw,300px);aspect-ratio:1;right:8%;top:10%"></i>
+    <i style="--c:var(--bl);--d:.4s;width:clamp(70px,9vw,150px);aspect-ratio:1;right:30%;top:22%"></i>
+    <i style="--c:var(--mt);--d:.6s;width:clamp(90px,12vw,200px);aspect-ratio:1;right:16%;top:48%"></i>
+    <i style="--c:var(--lc);--d:.8s;width:clamp(40px,5vw,80px);aspect-ratio:1;right:4%;top:60%"></i>
+    <i style="--c:#fff;--d:1s;width:clamp(30px,3.5vw,56px);aspect-ratio:1;right:34%;top:56%"></i>
+  </div>
+  <div class="marquee" aria-hidden="true"><div>
+    <span>Merci</span><span>T'es in ? T'es Popzy !</span><span>Deux saveurs, une seule bulle</span>
+    <span>Merci</span><span>T'es in ? T'es Popzy !</span><span>Deux saveurs, une seule bulle</span>
+  </div></div>
+</section>
+
+<script src="sound.js"></script>
+<script>
+/* confettis : 40 pastilles aux couleurs Popzy qui partent du centre (l'animation se rejoue à chaque arrivée sur la diapo) */
+const C = ['var(--hot)', 'var(--yl)', 'var(--bl)', 'var(--mt)', 'var(--lc)', '#fff'];
+document.querySelector('.confetti').innerHTML = Array.from({ length: 40 }, (_, k) => {
+  const a = Math.random() * Math.PI * 2, r = 30 + Math.random() * 45;
+  return `<i style="--c:${C[k % C.length]};--s:${8 + Math.random() * 18}px;--x:${(Math.cos(a) * r).toFixed(1)}vw;--y:${(Math.sin(a) * r).toFixed(1)}vh;--d:${(Math.random() * .4).toFixed(2)}s"></i>`;
+}).join('');
+/* bulles à éclater : pop + son, elles reviennent après 2 s ; le clic ne fait pas changer de diapo */
+document.querySelectorAll('.thanks .bubbles i').forEach(b => b.addEventListener('click', e => {
+  e.stopPropagation();
+  if (b.classList.contains('popped')) return;
+  try { PopzySound.unlock(); PopzySound.bubblePop(); } catch (_) {}
+  b.classList.add('popped');
+  setTimeout(() => b.classList.remove('popped'), 2000);
+}));
+</script>
+<script src="deck.js"></script>
+</body>
+</html>

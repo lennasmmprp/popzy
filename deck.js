@@ -8,6 +8,7 @@
     ['cross-canal-relais.html', 'Les canaux se parlent', true],
     ['parcours.html', 'Parcours client'],
     ['social-media.html', 'Stratégie social media'],
+    ['merci.html', 'Merci'],
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
   const at = PAGES.findIndex(p => p[0] === here);
@@ -68,8 +69,9 @@
     history.replaceState(null, '', '#' + (i + 1));
   }
   const stepAt = () => +slides[i].dataset.at || 0;
-  const forward = (from = ['92%', '88%']) => stepAt() < (+slides[i].dataset.steps || 0) ? setAt(slides[i], stepAt() + 1) : (i === slides.length - 1 && next) ? location.href = next[0] : show(i + 1, from);
-  const back = () => stepAt() > 0 ? setAt(slides[i], stepAt() - 1) : (i === 0 && at > 0) ? location.href = PAGES[at - 1][0] + '#99' : show(i - 1, ['8%', '88%']);
+  const veiled = () => slides[i].matches('.later:not(.open)');
+  const forward = (from = ['92%', '88%']) => !veiled() && stepAt() < (+slides[i].dataset.steps || 0) ? setAt(slides[i], stepAt() + 1) : (i === slides.length - 1 && next) ? location.href = next[0] : show(i + 1, from);
+  const back = () => !veiled() && stepAt() > 0 ? setAt(slides[i], stepAt() - 1) : (i === 0 && at > 0) ? location.href = PAGES[at - 1][0] + '#99' : show(i - 1, ['8%', '88%']);
   const fullscreen = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
 
   $('dNext').onclick = () => forward();
@@ -92,9 +94,9 @@
   document.querySelectorAll('.slide.cover').forEach(s => s.insertAdjacentHTML('beforeend',
     `<svg class="seal" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="sealPath" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs>
       <circle cx="100" cy="100" r="46"/><text><textPath href="#sealPath" textLength="474">T'ES IN ? T'ES POPZY ! ✺ T'ES IN ? T'ES POPZY ! ✺</textPath></text></svg>`));
-  /* diapo « à découvrir » (class="slide later") : cachée sous un voile, un clic sur le voile l'ouvre */
+  /* diapo « à découvrir » (class="slide later") : cachée sous un voile, un clic l'ouvre ; titre du voile = data-later, sinon le kicker */
   document.querySelectorAll('.slide.later').forEach(s => {
-    s.insertAdjacentHTML('beforeend', `<button type="button" class="later-veil"><span class="tag">À découvrir</span><b>${s.querySelector('.kicker')?.textContent || ''}</b><span class="cta">Clique pour lire 👀</span></button>`);
+    s.insertAdjacentHTML('beforeend', `<button type="button" class="later-veil"><span class="tag">À découvrir</span><b>${s.dataset.later || s.querySelector('.kicker')?.textContent || ''}</b><span class="cta">Clique pour lire 👀</span></button>`);
     s.querySelector('.later-veil').onclick = () => s.classList.add('open');
   });
   // un lien vers #n dans une diapo (ex. les facettes du prisme) y amène directement
