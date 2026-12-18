@@ -105,20 +105,24 @@
     a.onplaying = () => { start.hidden = true; paint(); };
     a.onpause = paint;
 
+    /* le fichier est prêt : on lance. Passe aussi par ici quand la 1re extension
+       essayée n'existait pas et que c'est la 2e qui a répondu. */
+    a.oncanplay = () => {
+      if (!auto || paused || !a.paused) return;
+      a.play().then(() => {
+        unlocked = true;
+        sessionStorage.setItem(KEY + '-ok', '1');
+      }).catch(() => { if (!unlocked) start.hidden = false; });
+    };
+
     a.onended = () => {
       prog.classList.remove('go');
       if (auto && !paused) deck.nextSlide();
     };
 
     audio = a;
-    tryNext();
-
-    if (paused) { paint(); return; }   /* en pause : on charge, on ne lance pas */
-
-    a.play().then(() => {
-      unlocked = true;
-      sessionStorage.setItem(KEY + '-ok', '1');
-    }).catch(() => { if (!unlocked) start.hidden = false; });
+    tryNext();   /* la lecture part de oncanplay, une fois le bon fichier trouve */
+    paint();
   }
 
   const current = () => play(deck.i);
