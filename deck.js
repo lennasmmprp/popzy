@@ -8,7 +8,6 @@
     ['cross-canal-relais.html', 'Les canaux se parlent', true],
     ['parcours.html', 'Parcours client'],
     ['social-media.html', 'Stratégie social media'],
-    ['resultat.html', 'Le résultat'],
   ];
   const here = location.pathname.split('/').pop() || 'index.html';
   const at = PAGES.findIndex(p => p[0] === here);

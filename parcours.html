@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Popzy · Parcours client</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
 <link rel="stylesheet" href="deck.css">
 <link rel="stylesheet" href="clair.css">
@@ -130,11 +131,18 @@
 .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .ig-grid span{aspect-ratio:1;background:var(--c);border-radius:8px;display:flex;align-items:flex-end;padding:7px;font:800 clamp(10px,.85vw,13px)/1.1 var(--body);animation:pop .5s both;animation-delay:calc(.6s + var(--i) * .15s)}
 
-/* 3. conversion côté ado : le présentoir en caisse, les capsules arrivent une à une */
-.shelf{width:min(26vw,46vh);background:#fff;border-radius:28px;padding:clamp(16px,1.8vw,26px);box-shadow:12px 14px 0 var(--hot);rotate:-3deg;animation:pop .8s cubic-bezier(.3,1.6,.5,1) both}
-.shelf p{margin:0 0 14px;text-align:center;font:900 clamp(18px,1.8vw,30px)/1 var(--display);letter-spacing:-.04em}
-.shelf div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-bottom:14px;border-bottom:8px solid var(--txt)}
-.shelf i{aspect-ratio:3/4;border-radius:40% 40% 18px 18px;background:radial-gradient(circle at 30% 25%,#fff 0 10%,transparent 25%),var(--c);box-shadow:inset -6px -8px 0 #3a0a2214,0 0 0 3px var(--txt);animation:pop .5s cubic-bezier(.3,1.8,.5,1) both;animation-delay:calc(.6s + var(--i) * .15s)}
+/* 3. conversion côté ado : la caisse, le présentoir Popzy, les capsules s'accrochent une à une et se balancent */
+.till{color:var(--txt);display:block;width:min(30vw,52vh);height:auto;overflow:visible;filter:drop-shadow(10px 12px 0 var(--hot));animation:pop .8s cubic-bezier(.3,1.6,.5,1) both}
+.till .board{fill:#fff;stroke:var(--txt);stroke-width:5}
+.till .rail{stroke:var(--txt);stroke-width:5;stroke-linecap:round}
+.till .brand{font:900 24px/1 var(--display);letter-spacing:-.04em;fill:#fff}
+.till .price{font:800 11px/1 var(--display);fill:var(--mt)}
+.till .sign{font:900 26px/1 var(--display);letter-spacing:.02em;fill:var(--txt)}
+.till .hooks use{transform-box:fill-box;transform-origin:50% 0;animation:pop .5s cubic-bezier(.3,1.8,.5,1) both,swing 2.4s ease-in-out infinite alternate;
+  animation-delay:calc(.6s + var(--i) * .15s),calc(1.4s + var(--i) * .2s)}
+@keyframes swing{from{rotate:-5deg}to{rotate:5deg}}
+.till .belt{animation:belt 1.2s linear infinite}
+@keyframes belt{to{stroke-dashoffset:-28}}
 
 /* 5. checklist à 4 lignes */
 .todo-t{margin:0 0 10px;justify-self:start;font:800 clamp(12px,1vw,15px)/1 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--hot-ink)}
@@ -338,10 +346,36 @@
   <p class="kicker">3 · Conversion (1/2) · côté ado : elle réclame</p>
   <div class="two">
     <div class="vis">
-      <div class="shelf" aria-hidden="true">
-        <p>En caisse</p>
-        <div><i style="--c:var(--pk);--i:0"></i><i style="--c:var(--yl);--i:1"></i><i style="--c:var(--bl);--i:2"></i><i style="--c:var(--lc);--i:3"></i><i style="--c:var(--pk);--i:4"></i><i style="--c:#fff;--i:5"></i></div>
-      </div>
+      <svg class="till" viewBox="0 0 340 380" aria-hidden="true">
+        <defs>
+          <!-- la capsule Popzy (maquette) : ronde, clapet en haut, fenêtre sur les gommes, dragonne accrochée au crochet -->
+          <symbol id="cap" viewBox="-30 -58 60 88" overflow="visible">
+            <ellipse cx="0" cy="-38" rx="6" ry="13" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle r="26" style="fill:var(--c)" stroke="currentColor" stroke-width="3.5"/>
+            <path d="M-8-25v8a8 8 0 0 0 16 0v-8" fill="#ffffff80" stroke="currentColor" stroke-width="2"/>
+            <ellipse cx="0" cy="3" rx="14" ry="10" fill="#fff" stroke="currentColor" stroke-width="2.5"/>
+            <g style="fill:var(--c)" stroke="currentColor" stroke-width="1"><ellipse cx="-6" cy="4" rx="5" ry="3.2"/><ellipse cx="5" cy="1" rx="5" ry="3.2" transform="rotate(-25 5 1)"/><ellipse cx="3" cy="8" rx="4.5" ry="3"/></g>
+            <text y="21" text-anchor="middle" font-size="7.5" font-weight="900" fill="currentColor" opacity=".55">popzy</text>
+          </symbol>
+        </defs>
+        <!-- présentoir de caisse -->
+        <rect class="board" x="22" y="44" width="200" height="236" rx="22"/>
+        <rect x="62" y="22" width="120" height="42" rx="21" style="fill:var(--hot)" stroke="currentColor" stroke-width="4"/>
+        <text x="122" y="51" text-anchor="middle" class="brand">popzy</text>
+        <path class="rail" d="M44 96h156M44 192h156"/>
+        <g class="hooks"><use href="#cap" x="42" y="96" width="44" height="66" style="--c:var(--pk);--i:0"/><use href="#cap" x="100" y="96" width="44" height="66" style="--c:var(--yl);--i:1"/><use href="#cap" x="158" y="96" width="44" height="66" style="--c:var(--bl);--i:2"/>
+          <use href="#cap" x="42" y="192" width="44" height="66" style="--c:var(--lc);--i:3"/><use href="#cap" x="100" y="192" width="44" height="66" style="--c:var(--mt);--i:4"/><use href="#cap" x="158" y="192" width="44" height="66" style="--c:var(--pk);--i:5"/></g>
+        <!-- caisse enregistreuse -->
+        <g class="reg"><path d="M248 214l10-44h58l10 44z" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="262" y="180" width="50" height="22" rx="5" fill="currentColor"/><text x="287" y="196" text-anchor="middle" class="price">2,50 €</text>
+          <rect x="240" y="214" width="94" height="66" rx="10" style="fill:var(--yl)" stroke="currentColor" stroke-width="4"/>
+          <path d="M256 236h62M256 252h62" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 10"/></g>
+        <!-- comptoir + tapis -->
+        <rect x="6" y="280" width="328" height="20" rx="6" fill="currentColor"/>
+        <path d="M20 290h300" stroke="#fff" stroke-width="3" stroke-dasharray="14 14" class="belt"/>
+        <rect x="14" y="300" width="312" height="70" rx="8" fill="#fff" stroke="currentColor" stroke-width="4"/>
+        <text x="170" y="344" text-anchor="middle" class="sign">EN CAISSE</text>
+      </svg>
       <p class="emo up">Impatience</p>
     </div>
     <div>

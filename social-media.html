@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Popzy · Stratégie social media</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Serif:ital@0;1&family=Unbounded:wght@500;800;900&display=swap">
 <link rel="stylesheet" href="deck.css">
 <link rel="stylesheet" href="clair.css">
@@ -115,12 +116,6 @@
 .kpi li small{display:block;font-weight:600;opacity:.7}
 
 /* 12. règles : un manifeste */
-.rules{display:grid;gap:clamp(12px,2.6vh,28px);margin-top:3vh}
-.rules p{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px clamp(16px,2vw,30px);align-items:center;animation:slidein .7s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.3s + var(--i) * .3s)}
-.rules p:nth-child(even){margin-left:clamp(30px,6vw,110px)}
-.rules b{grid-row:span 2;display:grid;place-items:center;width:clamp(50px,4.6vw,76px);aspect-ratio:1;border-radius:50%;background:var(--c);font:900 clamp(22px,2.2vw,38px)/1 var(--display);box-shadow:inset -5px -7px 0 #3a0a2214,0 6px 0 var(--txt)}
-.rules span{font:900 clamp(20px,min(2.4vw,4.2vh),42px)/1.05 var(--display);letter-spacing:-.05em}
-.rules small{font-size:clamp(14px,min(1.3vw,2.3vh),21px);font-weight:600}
 
 /* 13. le parent */
 .par{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,70px);align-items:center;flex:1}
@@ -243,7 +238,7 @@
         <div class="rv" data-step="1"><span class="lab">Ce qu'on publie</span><div class="chips"><span>Codes visuels</span><span>Les 3 héroïnes</span><span>Mini-série</span><span>Collabs</span></div></div>
         <p class="rv" data-step="2"><span class="lab">Risque prévenu</span><strong>« Je ne veux pas passer pour une gamine »</strong></p>
         <p class="rv" data-step="3"><span class="lab">Portée par</span><strong>Romy, la Futée</strong> · elle collectionne l'univers</p>
-        <p class="rv" data-step="4"><span class="lab">Pourquoi 20 %</span>Le plus léger, mais <strong>le garde-fou contre l'enfantin.</strong> Et pas corporate : à 13 ans, personne ne regarde les valeurs.</p>
+        <p class="rv" data-step="4"><span class="lab">Pourquoi 20 %</span>Le plus léger, mais <strong>c'est lui qui évite le côté enfantin.</strong> Et pas corporate : à 13 ans, personne ne regarde les valeurs.</p>
       </div>
     </div>
   </div>
@@ -323,7 +318,7 @@
     <span style="--p:35;--q:50;--c:#fff"><b class="l0">35 %</b><b class="l1">50 %</b><small>Communauté</small></span>
     <span style="--p:20;--q:20;--c:var(--marq)"><b>20 %</b><small>Marque</small></span>
   </div>
-  <p class="say2"><span class="l0">On fait d'abord découvrir le produit.</span><span class="l1">La communauté existe : ses vidéos prennent le relais. La marque ne bouge pas, c'est le garde-fou.</span></p>
+  <p class="say2"><span class="l0">On fait d'abord découvrir le produit.</span><span class="l1">La communauté existe : ses vidéos prennent le relais. La marque reste à 20 % : c'est elle qui garde le ton.</span></p>
   <p class="hint2 l0">→ pour voir la bascule</p>
 </section>
 
@@ -332,24 +327,13 @@
   <h2>Ce qu'on <em>mesure</em></h2>
   <div class="kpi">
     <div class="rv" data-step="1"><h3 style="--c:var(--tt)">Notoriété<small>TikTok</small></h3><ul>
-      <li>Vues à 3 secondes<small>Elle s'arrête.</small></li><li>Taux de complétion<small>Elle regarde jusqu'au bout.</small></li><li>Reach par persona<small>Les bonnes filles, pas juste du volume.</small></li></ul></div>
+      <li>Vues à 3 secondes<small>Elle s'arrête.</small></li><li>Taux de complétion<small>Elle regarde jusqu'au bout.</small></li><li>Reach par persona<small>La bonne cible, pas juste du volume.</small></li></ul></div>
     <div class="rv" data-step="2"><h3 style="--c:var(--yl)">Engagement<small>TikTok · Snapchat</small></h3><ul>
       <li>Taux d'engagement<small>Elle réagit.</small></li><li>UGC générés<small>Elle poste à son tour.</small></li></ul></div>
     <div class="rv" data-step="3"><h3 style="--c:var(--ig)">Conversion<small>Instagram · magasin</small></h3><ul>
       <li>Clics boutique<small>Elle cherche où acheter.</small></li><li>Drive-to-store<small>Elle réclame en caisse, le rayon se vide.</small></li></ul></div>
     <div class="rv" data-step="4"><h3 style="--c:var(--bl)">Rétention<small>Snapchat · YouTube</small></h3><ul>
       <li>Abonnés Snap<small>Celles qu'on peut prévenir.</small></li><li>Retour sur les drops<small>Elle revient quand on l'appelle.</small></li><li>Épisodes vus en entier<small>Elle suit la série.</small></li></ul></div>
-  </div>
-</section>
-
-<section class="slide pk" data-steps="4">
-  <p class="kicker">Ligne éditoriale</p>
-  <h2>4 règles <em>pour tenir la ligne</em></h2>
-  <div class="rules">
-    <p class="rv" data-step="1" style="--c:#fff"><b>1</b><span>Les % se défendent.</span><small>Produit au lancement, communauté à M+6.</small></p>
-    <p class="rv" data-step="2" style="--c:var(--yl)"><b>2</b><span>Un pilier = une preuve.</span><small>Sans contenu concret, c'est un slogan.</small></p>
-    <p class="rv" data-step="3" style="--c:var(--bl)"><b>3</b><span>Chaque pilier lève un frein.</span><small>Un frein de la cible, pas une idée de l'équipe.</small></p>
-    <p class="rv" data-step="4" style="--c:var(--mt)"><b>4</b><span>Un contenu, une plateforme.</span><small>Jamais un TikTok brut reposté sur Instagram.</small></p>
   </div>
 </section>
 

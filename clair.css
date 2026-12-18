@@ -37,3 +37,12 @@
 .tiles h3{margin:0;font:900 clamp(20px,min(2.1vw,3.8vh),36px)/1.05 var(--display);letter-spacing:-.04em}
 .tiles p{margin:0;font-size:clamp(16px,min(1.5vw,2.7vh),25px);font-weight:600;line-height:1.3}
 @media (max-width:760px){.tiles{grid-template-columns:1fr}}
+
+/* diapo « à découvrir » en DA claire : le voile prend la couleur de la diapo, bulles, titre contouré comme la couverture */
+.bp .later-veil{color:var(--txt);
+  background:radial-gradient(circle at 14% 22%,var(--pk) 0 9%,transparent 9.2%),radial-gradient(circle at 86% 18%,var(--yl) 0 6%,transparent 6.2%),
+    radial-gradient(circle at 80% 82%,var(--mt) 0 11%,transparent 11.2%),radial-gradient(circle at 20% 84%,var(--lc) 0 5%,transparent 5.2%),var(--bg)}
+.bp .later-veil .tag{padding:9px 16px;border-radius:999px;background:#fff;color:var(--hot-ink);box-shadow:3px 4px 0 var(--hot)}
+.bp .later-veil b{color:#fff;-webkit-text-stroke:3px var(--hot);paint-order:stroke fill;text-shadow:6px 7px 0 var(--hot)}
+.bp .later-veil .cta{background:var(--hot);color:#fff;border:0;box-shadow:4px 5px 0 #fff}
+.bp .later-veil:hover .cta{background:#fff;color:var(--hot-ink);box-shadow:4px 5px 0 var(--hot)}
