@@ -75,7 +75,7 @@
     if (!auto) return;
 
     const slide = deck.slides[n];
-    if (!slide || slide.matches('.later:not(.open)')) return;
+    if (!slide) return;
 
     let ext = 0;
     const a = new Audio();
@@ -102,7 +102,13 @@
       if (+slide.dataset.steps && done !== (+slide.dataset.at || 0)) deck.setAt(slide, done);
     };
 
-    a.onplaying = () => { start.hidden = true; paint(); };
+    a.onplaying = () => {
+      start.hidden = true;
+      /* diapo « À découvrir » : la voix la commente, on leve donc le voile
+         des que la voix part. Sans voix, le voile reste et attend le clic. */
+      slide.classList.add('open');
+      paint();
+    };
     a.onpause = paint;
 
     /* le fichier est prêt : on lance. Passe aussi par ici quand la 1re extension
@@ -139,8 +145,8 @@
   /* ---------- branchements ---------- */
   document.addEventListener('deck:slide', e => play(e.detail.i));
 
-  /* diapo « À découvrir » : elle est sous un voile, on ne joue rien tant qu'il
-     est fermé. Le clic qui l'ouvre lance la voix. */
+  /* diapo « À découvrir » : le voile se leve tout seul quand la voix part.
+     Si la voix est coupee ou en pause, le clic sur le voile la lance. */
   document.addEventListener('click', e => {
     if (e.target.closest('.later-veil')) setTimeout(() => play(deck.i), 0);
   });
