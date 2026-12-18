@@ -139,6 +139,12 @@
   /* ---------- branchements ---------- */
   document.addEventListener('deck:slide', e => play(e.detail.i));
 
+  /* diapo « À découvrir » : elle est sous un voile, on ne joue rien tant qu'il
+     est fermé. Le clic qui l'ouvre lance la voix. */
+  document.addEventListener('click', e => {
+    if (e.target.closest('.later-veil')) setTimeout(() => play(deck.i), 0);
+  });
+
   if (vPlay) vPlay.onclick = () => setPaused(!paused);
 
   if (vTog) vTog.onclick = () => {
@@ -168,6 +174,8 @@
   addEventListener('pointerdown', unlock, { once: true });
   addEventListener('keydown', unlock, { once: true });
 
+  /* le bouton « Lancer » n'apparait que si une vraie lecture a ete refusee
+     par le navigateur (voir le .catch), jamais sur une diapo sans voix. */
   paint();
-  if (auto) { if (!unlocked && !paused) start.hidden = false; current(); }
+  if (auto) current();
 })();
