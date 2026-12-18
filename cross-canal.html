@@ -69,27 +69,27 @@
 .warn b{flex-shrink:0;font:900 clamp(12px,1vw,15px)/1 var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--hot);color:#fff;padding:9px 12px;border-radius:999px}
 
 /* 4. point de vente : pas de cartes, 4 idées en grille ouverte, gros numéros en italique, trait qui se dessine au-dessus */
-.open{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.4vh,40px) clamp(30px,5vw,80px)}
-.open>div{position:relative;display:grid;grid-template-columns:clamp(64px,6.4vw,112px) 1fr;gap:4px clamp(14px,1.6vw,24px);align-items:start;padding-top:clamp(14px,2vh,22px);
+.idees{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3.4vh,40px) clamp(30px,5vw,80px)}
+.idees>div{position:relative;display:grid;grid-template-columns:clamp(64px,6.4vw,112px) 1fr;gap:4px clamp(14px,1.6vw,24px);align-items:start;padding-top:clamp(14px,2vh,22px);
   animation:slidein .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(.25s + var(--i) * .3s)}
-.open>div:nth-child(2){--i:1}.open>div:nth-child(3){--i:2}.open>div:nth-child(4){--i:3}
-.open>div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:9px;background:var(--txt);opacity:.25;transform-origin:left;animation:grow-x .8s cubic-bezier(.65,0,.25,1) both;animation-delay:inherit}
-.open b{grid-row:span 2;font:italic 400 clamp(54px,6vw,104px)/.8 var(--serif);color:var(--hot-ink);transform-origin:30% 70%;
+.idees>div:nth-child(2){--i:1}.idees>div:nth-child(3){--i:2}.idees>div:nth-child(4){--i:3}
+.idees>div::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:9px;background:var(--txt);opacity:.25;transform-origin:left;animation:grow-x .8s cubic-bezier(.65,0,.25,1) both;animation-delay:inherit}
+.idees b{grid-row:span 2;font:italic 400 clamp(54px,6vw,104px)/.8 var(--serif);color:var(--hot-ink);transform-origin:30% 70%;
   animation:numin .8s cubic-bezier(.3,1.8,.5,1) both,swing 3s ease-in-out infinite alternate;animation-delay:calc(.4s + var(--i,0) * .3s),calc(1.4s + var(--i,0) * .4s)}
 @keyframes numin{from{opacity:0;scale:0;rotate:-40deg}}
 @keyframes swing{from{rotate:-6deg}to{rotate:6deg}}
 /* coup de surligneur jaune sous le titre, après l'arrivée */
-.open h3 span{background:linear-gradient(transparent 58%,var(--yl) 58% 92%,transparent 92%) no-repeat 0 0/0 100%;animation:mark .7s cubic-bezier(.65,0,.25,1) forwards;animation-delay:calc(.9s + var(--i,0) * .3s)}
-.open>div:hover b{color:var(--hot);scale:1.15;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}
-.open h3{margin:0;font:900 clamp(22px,min(2.4vw,4.2vh),40px)/1.05 var(--display);letter-spacing:-.05em}
-.open p{margin:0;font-size:clamp(17px,min(1.6vw,2.8vh),26px);font-weight:600;line-height:1.3}
+.idees h3 span{background:linear-gradient(transparent 58%,var(--yl) 58% 92%,transparent 92%) no-repeat 0 0/0 100%;animation:mark .7s cubic-bezier(.65,0,.25,1) forwards;animation-delay:calc(.9s + var(--i,0) * .3s)}
+.idees>div:hover b{color:var(--hot);scale:1.15;transition:scale .3s cubic-bezier(.3,1.8,.5,1)}
+.idees h3{margin:0;font:900 clamp(22px,min(2.4vw,4.2vh),40px)/1.05 var(--display);letter-spacing:-.05em}
+.idees p{margin:0;font-size:clamp(17px,min(1.6vw,2.8vh),26px);font-weight:600;line-height:1.3}
 /* 4. point de vente : fond clair avec du relief (bulles floues, mot géant en fond, chiffres en 3D) */
 .deco{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;animation:none}
 .deco span{position:absolute;right:-2vw;bottom:6vh;font:900 clamp(120px,22vw,360px)/.8 var(--display);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:2px #ff2d8726;rotate:-6deg;animation:floaty 8s ease-in-out infinite alternate}
 .deco i{position:absolute;aspect-ratio:1;border-radius:50%;background:var(--c);filter:blur(2px);opacity:.75;box-shadow:inset -18px -24px 40px #3a0a2218;animation:floaty 7s ease-in-out infinite alternate}
-.pdv .open b{color:var(--hot);text-shadow:1px 1px 0 var(--hot-ink),2px 2px 0 var(--hot-ink),3px 3px 0 var(--hot-ink),4px 4px 0 var(--hot-ink),5px 5px 0 var(--hot-ink),8px 12px 14px #3a0a2244}
+.pdv .idees b{color:var(--hot);text-shadow:1px 1px 0 var(--hot-ink),2px 2px 0 var(--hot-ink),3px 3px 0 var(--hot-ink),4px 4px 0 var(--hot-ink),5px 5px 0 var(--hot-ink),8px 12px 14px #3a0a2244}
 @media (max-width:760px){
-  .open{grid-template-columns:1fr}
+  .idees{grid-template-columns:1fr}
   .duo,.tiles{grid-template-columns:1fr}
   .relay{flex-wrap:wrap;justify-content:center}.relay li{flex:0 0 45%;margin-top:0!important}.ball{width:min(40vw,180px)}
   .stations{grid-template-columns:1fr 1fr}.stations>div,.stations>div:nth-child(even){min-height:0}
@@ -143,7 +143,7 @@
   <p class="kicker">Focus · point de vente</p>
   <h2>Gagner la bataille <em>de la caisse</em></h2>
   <div class="deco" aria-hidden="true"><span>CAISSE</span><i style="--c:var(--yl);width:26vw;right:-6vw;top:-8vh"></i><i style="--c:var(--pk);width:18vw;left:-6vw;bottom:-6vh"></i><i style="--c:var(--lc);width:9vw;right:22vw;bottom:8vh"></i></div>
-  <div class="open">
+  <div class="idees">
     <div><b>01</b><h3><span>PLV en caisse</span></h3><p>Un présentoir en forme de capsule géante, à hauteur d'ado, à côté des bonbons.</p></div>
     <div><b>02</b><h3><span>Tête de gondole</span></h3><p>Lors des drops et éditions limitées : la collection complète, visible de loin.</p></div>
     <div><b>03</b><h3><span>Recharges</span></h3><p>Sachets papier à petit prix, compatibles avec l'argent de poche.</p></div>
