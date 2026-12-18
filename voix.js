@@ -117,10 +117,9 @@
 
     a.onended = () => {
       prog.classList.remove('go');
-      /* diapo « À découvrir » encore sous son voile : on ne passe pas a la
-         suite, sinon le secret disparaitrait sans avoir ete montre. On
-         attend le clic qui leve le voile. */
-      if (slide.matches('.later:not(.open)')) return;
+      /* diapo « À découvrir » : la voix se joue par-dessus le voile ferme,
+         qui ne se leve jamais tout seul. A la fin de la voix on enchaine
+         comme sur n'importe quelle diapo. */
       if (auto && !paused) deck.nextSlide();
     };
 
