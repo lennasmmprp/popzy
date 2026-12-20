@@ -150,6 +150,24 @@ body.up .band div{animation-direction:reverse}body.up .band.b div{animation-dire
 .who b{display:block;margin-top:4px;font:600 12px/1 var(--body);font-style:normal;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips span{font:600 13px/1 var(--body);border:1.5px solid currentColor;padding:8px 12px;border-radius:999px}
+.add{display:block;margin-top:14px;border:0;background:var(--cherry);color:var(--milk);font:800 14px/1 var(--display);padding:14px 20px;border-radius:999px;cursor:pointer}
+.add:hover{background:var(--hot)}
+#cart b{display:inline-block;min-width:20px;margin-left:6px;padding:3px 6px;border-radius:999px;background:var(--hot);color:var(--milk);font-size:12px}
+#bag{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(420px,100vw);border:0;border-left:1.5px solid var(--cherry);padding:24px;background:var(--milk);color:var(--cherry);display:none;flex-direction:column;gap:16px}
+#bag[open]{display:flex}
+#bag{cursor:auto}#bag button{cursor:pointer}
+#bag::backdrop{background:#2a061466}
+.bag-head{display:flex;justify-content:space-between;align-items:center}
+.bag-head h2{margin:0;font:900 32px/1 var(--display);letter-spacing:-.04em}
+#bagClose{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--cherry);background:none;font-size:22px;cursor:pointer;color:inherit}
+#bagList{list-style:none;margin:0;padding:0;flex:1;overflow:auto}
+#bagList li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #2a061422;font:600 15px/1.3 var(--body)}
+#bagList li span{flex:1}
+#bagList li.empty{opacity:.6;border:0}
+#bagList button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--cherry);background:none;cursor:pointer;color:inherit}
+.bag-foot{display:flex;justify-content:space-between;font:800 20px/1 var(--display)}
+#bag .add{width:100%;margin:0}
+#bag .note{margin:0;font-size:13px;opacity:.7;text-align:center}
 .hint{font:600 13px/1 var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
 
 /* ---------- la capsule (packaging rechargeable) ---------- */
@@ -442,6 +460,7 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
       </div>
     </details>
     <a href="#bulle" class="keep">Le jeu</a>
+    <button id="cart" type="button" aria-live="polite">Panier<b>0</b></button>
     <button id="snd" aria-pressed="false" type="button">Son</button>
   </div>
 </nav>
@@ -498,6 +517,7 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
           <li><b>À customiser</b><span>Un couvercle plat pour tes stickers, un miroir à l'intérieur, et des éditions limitées à collectionner.</span></li>
         </ul>
         <button class="openbtn" id="openCap" type="button">Ouvre-la. Il y a une surprise.</button>
+        <button class="add" id="addCap" type="button">Ajouter la capsule au panier · 9,90 €</button>
       </div>
     </div>
   </section>
@@ -623,6 +643,13 @@ form button{border:0;background:var(--gum);color:var(--cherry);font:800 15px/1 v
   </div>
 </div>
 <div id="toast" role="status"></div>
+<dialog id="bag" aria-labelledby="bagTitle">
+  <div class="bag-head"><h2 id="bagTitle">Ton panier</h2><button type="button" id="bagClose" aria-label="Fermer le panier">×</button></div>
+  <ul id="bagList"></ul>
+  <div class="bag-foot"><span>Total</span><b id="bagTotal">0,00 €</b></div>
+  <button type="button" class="add" id="bagPay">Passer commande</button>
+  <p class="note">Maquette : rien n'est vendu.</p>
+</dialog>
 
 <script>
 (()=>{
@@ -673,9 +700,21 @@ const flavors=[
 const track=$('#track');
 track.innerHTML=flavors.map((f,i)=>`<article class="slide">
   <div class="pk"><div class="tin" style="--c1:${f.c1};--c2:${f.c2}" tabindex="0" role="button" aria-label="Ouvrir la capsule ${f.n}" data-hover><span class="ring"></span><div class="base"><span class="mirror"></span><span class="pel p1"></span><span class="pel p2"></span><span class="pel p3"></span></div><div class="lid"><span class="emb">popzy</span><span class="ms">${f.m}</span><span class="rf">${f.n}</span></div></div><img class="av" src="img/${f.g}.jpg" alt="${f.who}" width="260" height="260" loading="lazy"></div>
-  <div><h3>${f.n}<em>${f.s}</em></h3><p>${f.d}</p><p class="who">« ${f.q} »<b>Le goût de ${f.who}</b></p><div class="chips">${f.chips.map(c=>`<span>${c}</span>`).join('')}</div></div></article>`).join('');
+  <div><h3>${f.n}<em>${f.s}</em></h3><p>${f.d}</p><p class="who">« ${f.q} »<b>Le goût de ${f.who}</b></p><div class="chips">${f.chips.map(c=>`<span>${c}</span>`).join('')}</div><button class="add" type="button" data-add="Recharge ${f.n}">Ajouter au panier · 2,50 €</button></div></article>`).join('');
 document.addEventListener('click',e=>{const t=e.target.closest('.tin');if(t&&t.id==='capTin'&&window.PopzyReveal&&window.PopzyReveal.open(getComputedStyle(t).getPropertyValue('--c1').trim()))return;if(t){t.classList.toggle('open');pop(t.classList.contains('open')?1.4:.9)}});
 document.addEventListener('keydown',e=>{const t=e.target.closest&&e.target.closest('.tin');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();t.click()}});
+/* panier (maquette : rien n'est vendu) */
+const cart=[],bag=$('#bag'),eur=n=>n.toFixed(2).replace('.',',')+' €';
+function drawCart(){$('#cart b').textContent=cart.length;
+  $('#bagList').innerHTML=cart.length?cart.map((it,i)=>`<li><span>${it.n}</span><b>${eur(it.p)}</b><button type="button" data-rm="${i}" aria-label="Retirer ${it.n}">×</button></li>`).join(''):'<li class="empty">Ton panier est vide.</li>';
+  $('#bagTotal').textContent=eur(cart.reduce((t,it)=>t+it.p,0))}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add],#addCap');if(!b)return;
+  cart.push(b.id==='addCap'?{n:'Capsule '+rfName.textContent,p:9.9}:{n:b.dataset.add,p:2.5});drawCart();pop(1.3);bag.showModal()});
+$('#cart').addEventListener('click',()=>{drawCart();bag.showModal()});
+$('#bagList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cart.splice(+b.dataset.rm,1);drawCart();pop(.9)}});
+$('#bagClose').addEventListener('click',()=>bag.close());
+bag.addEventListener('click',e=>{const r=bag.getBoundingClientRect();if(e.target===bag&&e.clientX<r.left)bag.close()});
+$('#bagPay').addEventListener('click',()=>{const n=$('#bag .note');n.textContent='C\'est une maquette : la commande n\'est pas envoyée.';n.style.opacity=1;pop(1.1)});
 /* capsule : choix de la couleur */
 const cap=$('#capTin'),capStage=$('#capStage'),rfName=$('#rfName');
 $('#picker').innerHTML=flavors.map((f,i)=>`<button type="button" style="--sw:${f.c1}" aria-pressed="${i===0}" data-i="${i}">${f.n}</button>`).join('');
